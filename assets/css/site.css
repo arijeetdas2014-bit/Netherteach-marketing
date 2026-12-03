@@ -585,3 +585,5 @@ body.drawer-lock { overflow: hidden; }
 .kb-contact { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 70px; padding: 30px; border-radius: 5px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(106,3,250,.18), rgba(233,2,155,.1)); }
 .kb-contact h2 { margin: 0; font-size: 26px; } .kb-contact p { margin: 6px 0 0; color: var(--muted); }
 .link-arrow { font-weight: 600; color: #c9a6ff; } [data-theme="light"] .link-arrow { color: #6a03fa; } .link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-hero .center .lead { margin-inline: auto; }
+.page-help .kb { padding-top: 24px; }
