@@ -4,4 +4,45 @@
 document.querySelectorAll('.nav-dropdown').forEach(function(d){var b=d.querySelector('button'),p=d.querySelector('.dropdown-panel');b.addEventListener('click',function(e){e.stopPropagation();var o=p.hidden;document.querySelectorAll('.dropdown-panel').forEach(function(x){x.hidden=true});p.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
 document.addEventListener('click',function(){document.querySelectorAll('.dropdown-panel').forEach(function(x){x.hidden=true})});
 var t=document.querySelector('.mobile-toggle'),m=document.getElementById('mobile-navigation');if(t&&m){t.addEventListener('click',function(){m.hidden=!m.hidden})}
+
+(function(){
+  var groups={
+    'Core calling':['Inbound calling','Outbound calling','Virtual business numbers','Browser-based calling'],
+    'Call management':['Call forwarding','Call hold','Call transfer','Call activity and history'],
+    'Call operations':['Team extensions','IVR and call menus','Call routing','Queues and distribution'],
+    'Administration':['Team and user management','Extension management','Access and permissions','Subscription and account management']
+  };
+  document.querySelectorAll('.feature-tabs').forEach(function(tablist){
+    var tabs=Array.prototype.slice.call(tablist.querySelectorAll('.feature-tab'));
+    var panel=tablist.parentElement.querySelector('.feature-tab-content');
+    if(!panel||!tabs.length)return;
+    function activate(tab){
+      var label=tab.textContent.trim();
+      var items=groups[label];
+      if(!items)return;
+      tabs.forEach(function(item){var active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;});
+      panel.setAttribute('aria-labelledby',tab.id);
+      panel.innerHTML='';
+      items.forEach(function(name){
+        var line=document.createElement('div');line.className='feature-line';
+        var title=document.createElement('strong');title.textContent=name;
+        var status=document.createElement('span');status.textContent='Release status unconfirmed';
+        line.appendChild(title);line.appendChild(status);panel.appendChild(line);
+      });
+    }
+    tabs.forEach(function(tab,index){
+      tab.addEventListener('click',function(){activate(tab);});
+      tab.addEventListener('keydown',function(event){
+        if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft'&&event.key!=='Home'&&event.key!=='End')return;
+        event.preventDefault();var next=index;
+        if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+        if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+        if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;
+        tabs[next].focus();activate(tabs[next]);
+      });
+    });
+    var selected=tabs.find(function(tab){return tab.getAttribute('aria-selected')==='true';})||tabs[0];
+    activate(selected);
+  });
+})();
 </script></body></html>
