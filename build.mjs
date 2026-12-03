@@ -1,7 +1,7 @@
 // NetherTech marketing site builder. No dependencies: run `node build.mjs`.
 // Reads src/pages/*.html, wraps each in src/partials, fills {{tokens}} from site.json,
 // and writes the finished static pages to the repository root (the Hostinger document root).
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,6 +57,34 @@ const helpers = {
   headerPhone() {
     return site.contact.phone ? `<a class="nav__phone" href="tel:${esc(site.contact.phoneHref || site.contact.phone)}">${esc(site.contact.phone)}</a>` : '';
   },
+  blogHome() {
+    const [a, ...rest] = site.posts;
+    const card = (p, cls, i) => `
+      <article class="post-card ${cls} reveal" data-delay="${i}">
+        <div class="thumb"><img src="${p.image}" alt="" loading="lazy" width="1200" height="675"></div>
+        <div class="body">
+          <div class="meta"><span class="cat">${esc(p.category)}</span><span>${esc(p.dateLabel)} · ${esc(p.read)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.excerpt)}</p>
+          <span class="text-link">Read the article</span>
+        </div>
+        <a class="cover-link" href="/blog/${p.slug}" aria-label="${esc(p.title)}"></a>
+      </article>`;
+    return `<div class="blog-grid">${card(a, 'post-card--feature', 0)}<div class="blog-side">${rest.map((p, i) => card(p, 'post-card--row', i + 1)).join('')}</div></div>`;
+  },
+  blogList() {
+    return `<div class="blog-list">${site.posts.map((p, i) => `
+      <article class="post-card reveal" data-delay="${i % 3}">
+        <div class="thumb"><img src="${p.image}" alt="" loading="lazy" width="1200" height="675"></div>
+        <div class="body">
+          <div class="meta"><span class="cat">${esc(p.category)}</span><span>${esc(p.dateLabel)} · ${esc(p.read)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.excerpt)}</p>
+          <span class="text-link">Read the article</span>
+        </div>
+        <a class="cover-link" href="/blog/${p.slug}" aria-label="${esc(p.title)}"></a>
+      </article>`).join('')}</div>`;
+  },
   lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
   highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
 };
@@ -97,7 +125,7 @@ const organization = {
     : {}),
 };
 
-const pages = readdirSync(join(root, 'src/pages')).filter((f) => f.endsWith('.html'));
+const pages = readdirSync(join(root, 'src/pages'), { recursive: true }).filter((f) => f.endsWith('.html'));
 const sitemap = [];
 for (const file of pages) {
   const raw = readFileSync(join(root, 'src/pages', file), 'utf8');
@@ -110,10 +138,10 @@ for (const file of pages) {
   const graph = [organization, { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, isPartOf: { '@id': `${site.baseUrl}/#website` }, publisher: { '@id': `${site.baseUrl}/#organization` } }];
   if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, publisher: { '@id': `${site.baseUrl}/#organization` } });
   if (meta.path !== '/' && meta.crumb) {
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` },
-      { '@type': 'ListItem', position: 2, name: meta.crumb, item: url },
-    ] });
+    const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` }];
+    if (meta.post) items.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.baseUrl}/blog/` });
+    items.push({ '@type': 'ListItem', position: items.length + 1, name: meta.crumb, item: url });
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
   }
   if (meta.product) {
     graph.push({
@@ -127,11 +155,17 @@ for (const file of pages) {
       offers: site.plans.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: `${site.baseUrl}/pricing#${p.code}`, description: `Per user per month. ${p.users}, ${p.minutes} minutes per user, ${numbersText(p)}.` })),
     });
   }
+  if (meta.post) {
+    const p = site.posts.find((x) => x.slug === meta.post);
+    graph.push({ '@type': 'BlogPosting', headline: p.title, description: p.excerpt, image: `${site.baseUrl}${p.image}`, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.baseUrl}/#organization` }, mainEntityOfPage: url });
+    meta.image = p.image; meta.ogType = 'article';
+  }
   const faq = faqSchema(body);
   if (faq) graph.push(faq);
 
-  let html = fill(partial('layout'), { site, page: { ...meta, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
+  let html = fill(partial('layout'), { site, page: { ogType: 'website', image: '/assets/img/og.png', bodyClass: '', ...meta, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
+  mkdirSync(dirname(join(root, meta.out)), { recursive: true });
   writeFileSync(join(root, meta.out), html);
   if (!meta.noindex) sitemap.push(url);
   console.log(`built ${meta.out}`);

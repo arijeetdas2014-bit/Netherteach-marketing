@@ -49,5 +49,38 @@
       "maxUsers": 48,
       "recommended": false
     }
+  ],
+  "version": "3",
+  "posts": [
+    {
+      "slug": "what-is-a-cloud-pbx",
+      "title": "What is a cloud PBX? A plain-English guide for small businesses",
+      "excerpt": "Numbers, extensions and call routing without a phone cupboard. Here's what a cloud phone system actually does, and when it's worth switching.",
+      "category": "Guides",
+      "date": "2026-12-03",
+      "dateLabel": "3 Dec 2026",
+      "read": "6 min read",
+      "image": "/assets/img/blog/cloud-pbx.jpg"
+    },
+    {
+      "slug": "how-to-set-up-an-ivr-menu",
+      "title": "How to set up a phone menu (IVR) your callers won't hate",
+      "excerpt": "Keep it short, put the most common option first, and always give people a way out. A step-by-step guide with a ready-to-copy script.",
+      "category": "How-to",
+      "date": "2026-12-03",
+      "dateLabel": "3 Dec 2026",
+      "read": "7 min read",
+      "image": "/assets/img/blog/ivr-menu.jpg"
+    },
+    {
+      "slug": "us-business-number-for-teams-in-india",
+      "title": "How a team in India can answer a US business number",
+      "excerpt": "Give US customers a local number to call while your team works from India. What you need, how calls are routed, and what verification involves.",
+      "category": "India–US",
+      "date": "2026-12-03",
+      "dateLabel": "3 Dec 2026",
+      "read": "5 min read",
+      "image": "/assets/img/blog/us-number-india.jpg"
+    }
   ]
 }

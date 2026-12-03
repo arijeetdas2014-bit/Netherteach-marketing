@@ -1,58 +1,18 @@
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <a href="/" aria-label="NetherTech home"><img src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="27"></a>
-        <p class="footer__tagline">{{site.tagline}}</p>
-        <p class="footer__blurb">A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team, in one dashboard.</p>
-        <a class="btn btn--primary btn--sm" href="/pricing">See pricing</a>
-      </div>
-      <nav class="footer__cols" aria-label="Footer">
-        <div>
-          <h2 class="footer__heading">Product</h2>
-          <ul>
-            <li><a href="/business-phone">Business Phone</a></li>
-            <li><a href="/call-flows">Call Flows &amp; IVR</a></li>
-            <li><a href="/business-sms">Business SMS</a></li>
-            <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/roadmap">What's next</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer__heading">Solutions</h2>
-          <ul>
-            <li><a href="/solutions#small-business">Small businesses</a></li>
-            <li><a href="/solutions#sales">Sales teams</a></li>
-            <li><a href="/solutions#support">Support teams</a></li>
-            <li><a href="/solutions#bpo">BPOs &amp; call centres</a></li>
-            <li><a href="/solutions#india-us">India–US teams</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer__heading">Company</h2>
-          <ul>
-            <li><a href="/about">About</a></li>
-            <li><a href="/security">Security</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/faq">FAQs</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer__heading">Account</h2>
-          <ul>
-            <li><a href="{{site.loginUrl}}">Log in</a></li>
-            <li><a href="{{site.signupUrl}}">Create an account</a></li>
-          </ul>
-        </div>
-      </nav>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
+      <p class="tag">{{site.tagline}}</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
     </div>
-    <div class="footer__bottom">
-      <p>© {{site.year}} {{site.brand}} All rights reserved.</p>
-      <ul class="footer__legal">
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
-        <li><a href="/emergency-calling">Emergency calling</a></li>
-      </ul>
-    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
+      <div><h2>Learn</h2><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/blog/how-to-set-up-an-ivr-menu">Set up an IVR menu</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="/pricing#faq">FAQs</a></div>
+      <div><h2>Account</h2><a href="{{site.loginUrl}}">Log in</a><a href="{{site.signupUrl}}">Create account</a></div>
+    </nav>
   </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© {{site.year}} {{site.brand}} All rights reserved.</span><span>Made for teams who'd rather not miss a call.</span></div>
 </footer>

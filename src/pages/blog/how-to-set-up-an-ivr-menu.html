@@ -1,0 +1,66 @@
+<!--meta {
+  "title": "How to Set Up a Phone Menu (IVR) Your Callers Won't Hate | NetherTech",
+  "description": "A step-by-step guide to designing an IVR phone menu: keep it to four options, put the most common choice first, set business hours and always give callers a way out. Includes a script you can copy.",
+  "path": "/blog/how-to-set-up-an-ivr-menu",
+  "out": "blog/how-to-set-up-an-ivr-menu.html",
+  "nav": "blog",
+  "crumb": "How to set up an IVR menu",
+  "post": "how-to-set-up-an-ivr-menu",
+  "bodyClass": "page-post"
+} -->
+<article class="article">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / How-to</nav>
+    <h1>How to set up a phone menu (IVR) your callers won't hate</h1>
+    <div class="meta"><span>By the NetherTech team</span><span>3 Dec 2026</span><span>7 min read</span></div>
+    <div class="cover"><img src="/assets/img/blog/ivr-menu.jpg" alt="Illustration of a phone menu routing callers to Sales and Support" width="1200" height="675"></div>
+    <div class="answer-box"><b>The short answer</b><p>Keep your menu to four options or fewer, put the most common reason for calling first, check business hours before the menu plays, and always give callers a way to reach a person or leave a message.</p></div>
+    <div class="prose">
+      <h2>What an IVR menu is</h2>
+      <p>IVR stands for <strong>interactive voice response</strong>. It's the “press 1 for Sales, press 2 for Support” menu callers hear. A good one gets people to the right person faster. A bad one feels like a maze.</p>
+
+      <h2>Step 1: List why people call</h2>
+      <p>Look at the last few weeks of calls and group them by reason. Most businesses find two or three reasons cover nearly every call. Those become your menu options, in order of how often they happen.</p>
+
+      <h2>Step 2: Check business hours first</h2>
+      <p>Before the menu plays, decide whether you're open. If you're closed, skip the menu and send callers straight to voicemail with a greeting that says when you'll call back. Nobody wants to press 2 only to hear that Support has gone home.</p>
+
+      <h2>Step 3: Write a short greeting and menu</h2>
+      <p>Say who they've reached, then give the options. Here's a script you can copy:</p>
+      <p><em>“Thanks for calling Acme Supplies. For a new order, press 1. For help with an existing order, press 2. For accounts and invoices, press 3. To speak to the front desk, press 0.”</em></p>
+      <ul>
+        <li>Lead with the action (“for a new order”), then the key.</li>
+        <li>Four options at most. More than that and people forget the first one.</li>
+        <li>Make 0 reach a person. Callers try it anyway.</li>
+      </ul>
+
+      <h2>Step 4: Decide where each key goes</h2>
+      <table>
+        <thead><tr><th>Key</th><th>Goes to</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Ring group: Sales</td><td>Rings every rep at once so new leads are picked up fast</td></tr>
+          <tr><td>2</td><td>Queue: Support</td><td>Callers wait their turn instead of hearing an endless ring</td></tr>
+          <tr><td>3</td><td>Forward: accounts mobile</td><td>Reaches the one person who handles invoices</td></tr>
+          <tr><td>0</td><td>Extension: front desk</td><td>A human, for anything else</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Step 5: Plan for silence and no answer</h2>
+      <p>Decide what happens if the caller presses nothing (repeat the menu once, then send them to the front desk) and what happens if nobody answers a ring group or the queue wait gets too long (voicemail, emailed to the team).</p>
+
+      <h2>Step 6: Test it before you publish</h2>
+      <p>Call your own menu and try every key, including the wrong ones. Listen for long pauses and confusing words. Then publish and check again in a week.</p>
+
+      <h2>Doing this in NetherTech</h2>
+      <p>In the NetherTech dashboard you build this as a call flow: drag in <strong>Business hours</strong>, a <strong>Menu</strong>, then <strong>Ring group</strong>, <strong>Queue</strong>, <strong>Forward</strong> and <strong>Voicemail</strong> steps, and connect them. A test-call simulator lets you hear the result before you publish, and calls already in progress keep the version they started on. New to cloud phone systems? Start with <a href="/blog/what-is-a-cloud-pbx">what a cloud PBX is</a>.</p>
+    </div>
+  </div>
+</article>
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Build your menu in the dashboard.</h2><p>Drag, drop, test, publish. No IT team needed.</p></div>
+      <div class="cta-band__btns"><a class="btn btn--primary" href="/pricing">See pricing →</a><a class="btn btn--outline" href="/blog/">More articles</a></div>
+    </div>
+  </div>
+</section>

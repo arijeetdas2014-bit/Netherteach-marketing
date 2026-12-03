@@ -15,3 +15,8 @@
 - Sign-up: choose a plan, pick a number, pay, then complete carrier business verification (KYC) within 30 days; full refund if verification is rejected
 - Security: admin two-factor sign-in, audit log, per-company data isolation, account data stored in Mumbai, India
 - Dashboard: https://dashboard.netherteach.com
+
+## Guides
+- [What is a cloud PBX?](https://netherteach.com/blog/what-is-a-cloud-pbx): plain-English guide to cloud phone systems for small businesses
+- [How to set up a phone menu (IVR)](https://netherteach.com/blog/how-to-set-up-an-ivr-menu): step-by-step IVR setup and best practices
+- [How a team in India can answer a US business number](https://netherteach.com/blog/us-business-number-for-teams-in-india): local US numbers answered from India in the browser

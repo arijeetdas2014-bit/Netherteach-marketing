@@ -1,26 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
 <title>{{page.title}}</title>
 <meta name="description" content="{{page.description}}">
 <meta name="robots" content="{{page.robots}}">
 <link rel="canonical" href="{{page.url}}">
-<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="{{page.ogType}}">
 <meta property="og:site_name" content="{{site.name}}">
 <meta property="og:title" content="{{page.title}}">
 <meta property="og:description" content="{{page.description}}">
 <meta property="og:url" content="{{page.url}}">
-<meta property="og:image" content="{{site.baseUrl}}/assets/img/og.png">
+<meta property="og:image" content="{{site.baseUrl}}{{page.image}}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3a03b5">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v={{site.version}}">
 <script type="application/ld+json">{{page.schema}}</script>
 </head>
 <body class="{{page.bodyClass}}">
@@ -30,6 +42,13 @@
 {{page.body}}
 </main>
 {{> footer}}
-<script src="/assets/js/site.js" defer></script>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v={{site.version}}" defer></script>
 </body>
 </html>

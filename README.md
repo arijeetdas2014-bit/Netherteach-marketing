@@ -13,6 +13,15 @@ Deploy the contents of this repository's `main` branch to the document root for 
 - After any change, run `node build.mjs` (Node 18+, no packages) and commit both the sources and the generated `*.html` and `sitemap.xml` in the root.
 - Each page starts with a `<!--meta {...} -->` header (title, description, path, output file). Structured data (Organization, WebPage, breadcrumbs, product offers and FAQ) is generated from it, and FAQ markup is built from the page's `<details class="faq-item">` blocks.
 
+## Themes
+- The site has a dark and a light theme. On first visit it follows the visitor's device setting (`prefers-color-scheme`), and switches live if the device setting changes.
+- The floating button (bottom right) flips the theme; the choice is saved in the browser (`localStorage` key `nt-theme`) and wins over the device setting from then on.
+- Colours for both themes are CSS variables at the top of `assets/css/site.css`. Bump `version` in `site.json` after CSS/JS changes so browsers fetch the new files.
+
+## Blog
+- Posts are listed in `site.json` under `posts` (slug, title, excerpt, category, date, read time, thumbnail). The homepage shows the latest three; `/blog/` lists them all.
+- Each article is `src/pages/blog/<slug>.html` with `"post": "<slug>"` in its meta header (adds BlogPosting structured data). Thumbnails are 1200×675 JPGs in `assets/img/blog/`.
+
 ## Contact form
 `contact.php` emails form messages using PHP `mail()`. The recipient is kept out of Git: create `nethertech-contact-config.php` one folder above `public_html` (or `contact-config.php` next to `contact.php`) containing:
 
