@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard."},{"@type":"WebPage","@id":"https://netherteach.com/contact#webpage","url":"https://netherteach.com/contact","name":"Contact NetherTech | Talk to Sales or Get Support","description":"Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://netherteach.com/contact"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"Beeq Media Labs","url":"https://beeqmedialabs.com"},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/contact#webpage","url":"https://netherteach.com/contact","name":"Contact NetherTech | Talk to Sales or Get Support","description":"Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://netherteach.com/contact"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How quickly does NetherTech reply?","acceptedAnswer":{"@type":"Answer","text":"A real person replies to every message sent through the contact form within one business day."}},{"@type":"Question","name":"Is this form for sales or support?","acceptedAnswer":{"@type":"Answer","text":"Both. Use it for questions about plans and pricing, phone numbers, moving your business line to NetherTech, help with your account, or privacy and security requests."}},{"@type":"Question","name":"Where can I find answers right away?","acceptedAnswer":{"@type":"Answer","text":"The knowledge base answers common questions about setup, business verification, numbers, call flows, billing and security. Prices and plan details are on the pricing page."}}]}]}</script>
 </head>
 <body class="page-contact">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,12 +53,38 @@
     <div class="nav-actions">
       <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
       <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
       </button>
     </div>
   </nav>
 </header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="168" height="24">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="168" height="24">
+    </a>
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <a href="/#product"><span>01</span>Product</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/blog/"><span>04</span>Blog</a>
+    <a href="/help"><span>05</span>Knowledge base</a>
+    <a href="/contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="drawer__cta">
+    <a class="btn btn--primary" href="/pricing">Get started</a>
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+</aside>
 
 <main id="main">
 <section class="page-hero">
@@ -101,6 +127,17 @@
   </div>
 </section>
 
+<section class="section" aria-labelledby="contact-faq">
+  <div class="container">
+    <h2 class="h2 center" id="contact-faq" style="margin-bottom:32px">Before you <span class="serif">write.</span></h2>
+    <div class="faq">
+      <details class="faq-item"><summary>How quickly does NetherTech reply?</summary><div class="faq-a"><p>A real person replies to every message sent through the contact form within one business day.</p></div></details>
+      <details class="faq-item"><summary>Is this form for sales or support?</summary><div class="faq-a"><p>Both. Use it for questions about plans and pricing, phone numbers, moving your business line to NetherTech, help with your account, or privacy and security requests.</p></div></details>
+      <details class="faq-item"><summary>Where can I find answers right away?</summary><div class="faq-a"><p>The <a href="/help">knowledge base</a> answers common questions about setup, business verification, numbers, call flows, billing and security. Prices and plan details are on the <a href="/pricing">pricing page</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
 </main>
 <footer class="site-footer">
   <div class="foot-top">
@@ -109,16 +146,18 @@
       <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
       <p class="tag">Make every call count.</p>
       <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
       <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
-      <div><h2>Learn</h2><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/blog/how-to-set-up-an-ivr-menu">Set up an IVR menu</a></div>
-      <div><h2>Company</h2><a href="/contact">Contact</a><a href="/pricing#faq">FAQs</a></div>
+      <div><h2>Learn</h2><a href="/help">Knowledge base</a><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/pricing#faq">Pricing FAQs</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
       <div><h2>Account</h2><a href="https://dashboard.netherteach.com/login">Log in</a><a href="https://dashboard.netherteach.com/signup">Create account</a></div>
     </nav>
   </div>
   <div class="wordmark" aria-hidden="true">NetherTech</div>
-  <div class="foot-bottom"><span>© 2026 NetherTech™ All rights reserved.</span><span>Made for teams who'd rather not miss a call.</span></div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a></nav></div>
 </footer>
 
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
@@ -128,6 +167,6 @@
   </span>
   <span class="lbl" data-theme-label>Dark</span>
 </button>
-<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/site.js?v=4" defer></script>
 </body>
 </html>

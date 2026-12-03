@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Knowledge Base | NetherTech Help: Setup, Numbers, Call Flows and Billing</title>
+<meta name="description" content="Answers to common NetherTech questions: what you need to start, business verification, phone numbers, call flows and IVR, team roles, recordings, billing and security.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/help">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Knowledge Base | NetherTech Help: Setup, Numbers, Call Flows and Billing">
+<meta property="og:description" content="Answers to common NetherTech questions: what you need to start, business verification, phone numbers, call flows and IVR, team roles, recordings, billing and security.">
+<meta property="og:url" content="https://netherteach.com/help">
+<meta property="og:image" content="https://netherteach.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"Beeq Media Labs","url":"https://beeqmedialabs.com"},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/help#webpage","url":"https://netherteach.com/help","name":"Knowledge Base | NetherTech Help: Setup, Numbers, Call Flows and Billing","description":"Answers to common NetherTech questions: what you need to start, business verification, phone numbers, call flows and IVR, team roles, recordings, billing and security.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]},"about":[{"@type":"Thing","name":"NetherTech help"},{"@type":"Thing","name":"Cloud phone system setup"},{"@type":"Thing","name":"IVR call flows"},{"@type":"Thing","name":"Business phone numbers"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Knowledge base","item":"https://netherteach.com/help"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to use NetherTech?","acceptedAnswer":{"@type":"Answer","text":"You need a computer with Google Chrome or Microsoft Edge, a stable internet connection and a headset or microphone. There is nothing to install and no desk phone to buy. Your team signs in at dashboard.netherteach.com and takes calls in a browser tab."}},{"@type":"Question","name":"How do I sign up for NetherTech?","acceptedAnswer":{"@type":"Answer","text":"Choose a plan and the number of 3-user packs, pick your first business number, and pay. Then complete your business verification in the dashboard. Calling and SMS switch on once verification is approved."}},{"@type":"Question","name":"What happens to calls before I build a call flow?","acceptedAnswer":{"@type":"Answer","text":"A number without a published call flow rings extension 101. You can build and publish a call flow at any time to route calls by hours, menu choice or team."}},{"@type":"Question","name":"Why do I have to verify my business?","acceptedAnswer":{"@type":"Answer","text":"Phone carriers require every business to verify its identity before it can use local business numbers. This \"know your customer\" (KYC) check helps stop spam and fraud on the phone network."}},{"@type":"Question","name":"Which documents do I need for NetherTech verification?","acceptedAnswer":{"@type":"Answer","text":"You need business proof (such as GST, incorporation or US formation documents), a PAN for Indian businesses, and photo ID of the authorised person. For Aadhaar, upload a masked copy only. Address proof is optional. Files can be PDF, JPG or PNG up to 5 MB."}},{"@type":"Question","name":"How long do I have to complete verification?","acceptedAnswer":{"@type":"Answer","text":"You have 30 days from payment. Your number is reserved for you in the meantime. If nothing is submitted within 30 days, the number is released and your payment is refunded."}},{"@type":"Question","name":"What if my verification is rejected?","acceptedAnswer":{"@type":"Answer","text":"If verification is rejected, the reserved number is released and your payment is refunded in full through the original payment method. If the reviewer only asks for changes, you can fix and resubmit within the original 30 days."}},{"@type":"Question","name":"How many numbers come with a NetherTech plan?","acceptedAnswer":{"@type":"Answer","text":"Every 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise. You pick one number at checkout and the rest after your business is verified."}},{"@type":"Question","name":"Can I get an Indian phone number?","acceptedAnswer":{"@type":"Answer","text":"Yes, if your business is registered in India. Indian numbers come through Plivo, which must approve your KYC before the number is rented. Numbers in other countries, such as US local numbers, come through Twilio."}},{"@type":"Question","name":"Can a team in India answer a US number?","acceptedAnswer":{"@type":"Answer","text":"Yes. US customers dial a local US business number, and the call rings your team in India in their browser. Read the full guide: US number, team in India."}},{"@type":"Question","name":"What happens if we release a lot of numbers?","acceptedAnswer":{"@type":"Answer","text":"If a company releases 3 or more numbers within 30 days, calling, SMS and number changes are paused for a short review to prevent abuse. Your dashboard, data and recordings stay available, and you can answer the review from the dashboard."}},{"@type":"Question","name":"What is a call flow in NetherTech?","acceptedAnswer":{"@type":"Answer","text":"A call flow is the set of steps a call follows when someone dials your number. You build it by dragging boxes on a canvas in the dashboard. Each number uses one published flow."}},{"@type":"Question","name":"Which steps can a NetherTech call flow use?","acceptedAnswer":{"@type":"Answer","text":"A flow can use business hours (with time zone, several periods a day and holidays), an IVR menu (keys 0–9, * and #), ringing extensions, a department or a user group, a queue with hold music, voicemail, forwarding to an outside number, a played message and hang up."}},{"@type":"Question","name":"Can I test a call flow before it goes live?","acceptedAnswer":{"@type":"Answer","text":"Yes. The built-in test-call simulator walks a pretend call through your flow so you can check every branch. Drafts save automatically, and calls only follow a flow once an admin publishes it."}},{"@type":"Question","name":"Can I use my own greetings and hold music?","acceptedAnswer":{"@type":"Answer","text":"Yes. Greetings can be typed text read by a voice (English for India, the US or the UK, or Hindi) or an MP3 or WAV file you upload, up to 5 MB. Queues can use NetherTech's hold music or your own tune."}},{"@type":"Question","name":"How do I set up a good IVR menu?","acceptedAnswer":{"@type":"Answer","text":"Keep it to 3 or 4 options, put the most common choice first and always give callers a way to reach a person. Our step-by-step guide has a ready-to-copy script: how to set up an IVR menu."}},{"@type":"Question","name":"What roles are there in NetherTech?","acceptedAnswer":{"@type":"Answer","text":"There are three roles. A Company Admin manages the account, numbers, call flows and billing. A Supervisor looks after a team. An Agent makes and takes calls."}},{"@type":"Question","name":"What are user groups?","acceptedAnswer":{"@type":"Answer","text":"A user group is a named set of team members, such as \"Weekend support\". A call flow can ring a whole group, and every active member's phone rings. A company can have up to 50 groups of up to 200 members each."}},{"@type":"Question","name":"Does NetherTech record calls?","acceptedAnswer":{"@type":"Answer","text":"Only if you turn it on. Recording is off by default, and an admin can turn it on per company, user or call type. Callers hear a consent announcement before a recorded call."}},{"@type":"Question","name":"How long are recordings kept?","acceptedAnswer":{"@type":"Answer","text":"Recordings are stored in India and deleted after 30 days by default. Each company can choose a different retention period."}},{"@type":"Question","name":"Where does voicemail go?","acceptedAnswer":{"@type":"Answer","text":"Voicemail is emailed to the account owner or the admins you choose, and stored privately in the dashboard."}},{"@type":"Question","name":"How much does NetherTech cost?","acceptedAnswer":{"@type":"Answer","text":"NetherTech costs $25 to $99 per user per month: Starter $25, Business $49 and Enterprise $99, sold in packs of 3 users. See the pricing page for minutes and numbers per plan."}},{"@type":"Question","name":"Can I pay in rupees?","acceptedAnswer":{"@type":"Answer","text":"Yes. Customers in India pay in INR through Razorpay, with GST and a payment processing fee added at checkout. Customers outside India pay in US dollars through PayPal."}},{"@type":"Question","name":"How do I change my plan or add users?","acceptedAnswer":{"@type":"Answer","text":"Go to Settings → Billing → Change plan and choose the plan and the number of 3-user packs. An upgrade applies at once and you pay only the difference for the rest of the month. A downgrade applies at the end of the paid month."}},{"@type":"Question","name":"What happens when I run out of minutes?","acceptedAnswer":{"@type":"Answer","text":"Minutes are checked when each call starts. A call can be ended when the allowance runs out, so upgrade or add packs before you hit the limit."}},{"@type":"Question","name":"Where is my NetherTech data stored?","acceptedAnswer":{"@type":"Answer","text":"In India. Account data, recordings, voicemail and verification documents are stored in Mumbai, and each company can only see its own data. Read more on the data security page."}},{"@type":"Question","name":"Does NetherTech have two-factor sign-in?","acceptedAnswer":{"@type":"Answer","text":"Yes. Admins use two-factor sign-in, and it is required for sensitive actions such as publishing call flows and changing plans. Important actions are also written to an audit log."}},{"@type":"Question","name":"Can I call emergency services with NetherTech?","acceptedAnswer":{"@type":"Answer","text":"No. NetherTech is not a replacement for a regular phone line for emergency calls. Always keep another way to reach emergency services."}}]}]}</script>
+</head>
+<body class="page-help">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="150" height="21">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="150" height="21">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/#product" data-nav="product">Product</a>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/blog/" data-nav="blog">Blog</a>
+      <a href="/contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="168" height="24">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="168" height="24">
+    </a>
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <a href="/#product"><span>01</span>Product</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/blog/"><span>04</span>Blog</a>
+    <a href="/help"><span>05</span>Knowledge base</a>
+    <a href="/contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="drawer__cta">
+    <a class="btn btn--primary" href="/pricing">Get started</a>
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+</aside>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container center">
+    <p class="eyebrow">Knowledge base</p>
+    <h1>How can we <span class="serif">help?</span></h1>
+    <p class="lead">Straight answers about setting up and running NetherTech, the cloud phone system that works in your browser.</p>
+    <div class="kb-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label class="sr-only" for="kb-q">Search the knowledge base</label>
+      <input id="kb-q" type="search" placeholder="Search: numbers, refund, IVR, recording…" autocomplete="off" data-kb-search>
+    </div>
+    <nav class="kb-cats" aria-label="Topics">
+      <a href="#start">Getting started</a><a href="#verify">Verification</a><a href="#numbers">Numbers</a><a href="#flows">Call flows</a><a href="#team">Team</a><a href="#recordings">Recordings</a><a href="#billing">Billing</a><a href="#security">Security</a>
+    </nav>
+  </div>
+</section>
+
+<section class="section kb">
+  <div class="container kb-wrap">
+    <div class="answer-box"><b>NetherTech in one paragraph</b><p>NetherTech is a cloud phone system (cloud PBX) by Beeq Media Labs. Your team makes and answers business calls in Chrome or Edge, with no desk phones. You get business numbers, extensions, drag-and-drop call flows with IVR menus, queues, voicemail and business SMS, from $25 per user per month, sold in packs of 3 users.</p></div>
+
+    <div class="kb-group" id="start" data-kb-group>
+      <h2>Getting started</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>What do I need to use NetherTech?</summary><div class="faq-a"><p>You need a computer with Google Chrome or Microsoft Edge, a stable internet connection and a headset or microphone. There is nothing to install and no desk phone to buy. Your team signs in at dashboard.netherteach.com and takes calls in a browser tab.</p></div></details>
+        <details class="faq-item"><summary>How do I sign up for NetherTech?</summary><div class="faq-a"><p>Choose a plan and the number of 3-user packs, pick your first business number, and pay. Then complete your business verification in the dashboard. Calling and SMS switch on once verification is approved.</p></div></details>
+        <details class="faq-item"><summary>What happens to calls before I build a call flow?</summary><div class="faq-a"><p>A number without a published call flow rings extension 101. You can build and publish a call flow at any time to route calls by hours, menu choice or team.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="verify" data-kb-group>
+      <h2>Business verification (KYC)</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Why do I have to verify my business?</summary><div class="faq-a"><p>Phone carriers require every business to verify its identity before it can use local business numbers. This "know your customer" (KYC) check helps stop spam and fraud on the phone network.</p></div></details>
+        <details class="faq-item"><summary>Which documents do I need for NetherTech verification?</summary><div class="faq-a"><p>You need business proof (such as GST, incorporation or US formation documents), a PAN for Indian businesses, and photo ID of the authorised person. For Aadhaar, upload a masked copy only. Address proof is optional. Files can be PDF, JPG or PNG up to 5 MB.</p></div></details>
+        <details class="faq-item"><summary>How long do I have to complete verification?</summary><div class="faq-a"><p>You have 30 days from payment. Your number is reserved for you in the meantime. If nothing is submitted within 30 days, the number is released and your payment is refunded.</p></div></details>
+        <details class="faq-item"><summary>What if my verification is rejected?</summary><div class="faq-a"><p>If verification is rejected, the reserved number is released and your payment is refunded in full through the original payment method. If the reviewer only asks for changes, you can fix and resubmit within the original 30 days.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="numbers" data-kb-group>
+      <h2>Phone numbers</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>How many numbers come with a NetherTech plan?</summary><div class="faq-a"><p>Every 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise. You pick one number at checkout and the rest after your business is verified.</p></div></details>
+        <details class="faq-item"><summary>Can I get an Indian phone number?</summary><div class="faq-a"><p>Yes, if your business is registered in India. Indian numbers come through Plivo, which must approve your KYC before the number is rented. Numbers in other countries, such as US local numbers, come through Twilio.</p></div></details>
+        <details class="faq-item"><summary>Can a team in India answer a US number?</summary><div class="faq-a"><p>Yes. US customers dial a local US business number, and the call rings your team in India in their browser. Read the full guide: <a href="/blog/us-business-number-for-teams-in-india">US number, team in India</a>.</p></div></details>
+        <details class="faq-item"><summary>What happens if we release a lot of numbers?</summary><div class="faq-a"><p>If a company releases 3 or more numbers within 30 days, calling, SMS and number changes are paused for a short review to prevent abuse. Your dashboard, data and recordings stay available, and you can answer the review from the dashboard.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="flows" data-kb-group>
+      <h2>Call flows and IVR</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>What is a call flow in NetherTech?</summary><div class="faq-a"><p>A call flow is the set of steps a call follows when someone dials your number. You build it by dragging boxes on a canvas in the dashboard. Each number uses one published flow.</p></div></details>
+        <details class="faq-item"><summary>Which steps can a NetherTech call flow use?</summary><div class="faq-a"><p>A flow can use business hours (with time zone, several periods a day and holidays), an IVR menu (keys 0–9, * and #), ringing extensions, a department or a user group, a queue with hold music, voicemail, forwarding to an outside number, a played message and hang up.</p></div></details>
+        <details class="faq-item"><summary>Can I test a call flow before it goes live?</summary><div class="faq-a"><p>Yes. The built-in test-call simulator walks a pretend call through your flow so you can check every branch. Drafts save automatically, and calls only follow a flow once an admin publishes it.</p></div></details>
+        <details class="faq-item"><summary>Can I use my own greetings and hold music?</summary><div class="faq-a"><p>Yes. Greetings can be typed text read by a voice (English for India, the US or the UK, or Hindi) or an MP3 or WAV file you upload, up to 5 MB. Queues can use NetherTech's hold music or your own tune.</p></div></details>
+        <details class="faq-item"><summary>How do I set up a good IVR menu?</summary><div class="faq-a"><p>Keep it to 3 or 4 options, put the most common choice first and always give callers a way to reach a person. Our step-by-step guide has a ready-to-copy script: <a href="/blog/how-to-set-up-an-ivr-menu">how to set up an IVR menu</a>.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="team" data-kb-group>
+      <h2>Team and roles</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>What roles are there in NetherTech?</summary><div class="faq-a"><p>There are three roles. A Company Admin manages the account, numbers, call flows and billing. A Supervisor looks after a team. An Agent makes and takes calls.</p></div></details>
+        <details class="faq-item"><summary>What are user groups?</summary><div class="faq-a"><p>A user group is a named set of team members, such as "Weekend support". A call flow can ring a whole group, and every active member's phone rings. A company can have up to 50 groups of up to 200 members each.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="recordings" data-kb-group>
+      <h2>Recordings and voicemail</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Does NetherTech record calls?</summary><div class="faq-a"><p>Only if you turn it on. Recording is off by default, and an admin can turn it on per company, user or call type. Callers hear a consent announcement before a recorded call.</p></div></details>
+        <details class="faq-item"><summary>How long are recordings kept?</summary><div class="faq-a"><p>Recordings are stored in India and deleted after 30 days by default. Each company can choose a different retention period.</p></div></details>
+        <details class="faq-item"><summary>Where does voicemail go?</summary><div class="faq-a"><p>Voicemail is emailed to the account owner or the admins you choose, and stored privately in the dashboard.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="billing" data-kb-group>
+      <h2>Billing and plans</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>How much does NetherTech cost?</summary><div class="faq-a"><p>NetherTech costs $25 to $99 per user per month: Starter $25, Business $49 and Enterprise $99, sold in packs of 3 users. See the <a href="/pricing">pricing page</a> for minutes and numbers per plan.</p></div></details>
+        <details class="faq-item"><summary>Can I pay in rupees?</summary><div class="faq-a"><p>Yes. Customers in India pay in INR through Razorpay, with GST and a payment processing fee added at checkout. Customers outside India pay in US dollars through PayPal.</p></div></details>
+        <details class="faq-item"><summary>How do I change my plan or add users?</summary><div class="faq-a"><p>Go to Settings → Billing → Change plan and choose the plan and the number of 3-user packs. An upgrade applies at once and you pay only the difference for the rest of the month. A downgrade applies at the end of the paid month.</p></div></details>
+        <details class="faq-item"><summary>What happens when I run out of minutes?</summary><div class="faq-a"><p>Minutes are checked when each call starts. A call can be ended when the allowance runs out, so upgrade or add packs before you hit the limit.</p></div></details>
+      </div>
+    </div>
+
+    <div class="kb-group" id="security" data-kb-group>
+      <h2>Security and privacy</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Where is my NetherTech data stored?</summary><div class="faq-a"><p>In India. Account data, recordings, voicemail and verification documents are stored in Mumbai, and each company can only see its own data. Read more on the <a href="/security">data security</a> page.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech have two-factor sign-in?</summary><div class="faq-a"><p>Yes. Admins use two-factor sign-in, and it is required for sensitive actions such as publishing call flows and changing plans. Important actions are also written to an audit log.</p></div></details>
+        <details class="faq-item"><summary>Can I call emergency services with NetherTech?</summary><div class="faq-a"><p>No. NetherTech is not a replacement for a regular phone line for emergency calls. Always keep another way to reach emergency services.</p></div></details>
+      </div>
+    </div>
+
+    <p class="kb-empty" data-kb-empty hidden>No answers match that yet. <a href="/contact">Ask us directly</a> and we'll add it here.</p>
+
+    <div class="kb-contact">
+      <div><h2>Still stuck?</h2><p>Tell us what you're trying to do and we'll get back to you.</p></div>
+      <a class="btn btn--primary" href="/contact">Contact support</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
+      <div><h2>Learn</h2><a href="/help">Knowledge base</a><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/pricing#faq">Pricing FAQs</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
+      <div><h2>Account</h2><a href="https://dashboard.netherteach.com/login">Log in</a><a href="https://dashboard.netherteach.com/signup">Create account</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a></nav></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v=4" defer></script>
+</body>
+</html>

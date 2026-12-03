@@ -30,18 +30,52 @@
     });
   });
 
-  /* ---------- Mobile nav ---------- */
-  const nav = $('[data-nav]'), navBtn = $('[data-nav-toggle]');
-  if (nav && navBtn) navBtn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    navBtn.setAttribute('aria-expanded', String(open));
-  });
+  /* ---------- Mobile menu: drawer that slides in from the left ---------- */
+  const navBtn = $('[data-nav-toggle]'), drawer = $('[data-drawer]'), scrim = $('[data-drawer-scrim]');
+  if (navBtn && drawer && scrim) {
+    const setOpen = (open) => {
+      drawer.classList.toggle('open', open); scrim.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open)); navBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('drawer-lock', open);
+      if (open) { scrim.hidden = false; drawer.inert = false; setTimeout(() => $('[data-drawer-close]', drawer).focus(), 60); }
+      else { drawer.inert = true; setTimeout(() => { if (!drawer.classList.contains('open')) scrim.hidden = true; }, 400); navBtn.focus({ preventScroll: true }); }
+    };
+    drawer.inert = true;
+    navBtn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    scrim.addEventListener('click', () => setOpen(false));
+    $('[data-drawer-close]', drawer).addEventListener('click', () => setOpen(false));
+    $$('a', drawer).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false); });
+    matchMedia('(min-width: 901px)').addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
+  }
 
-  /* ---------- Scale fixed-size scenes to their container ---------- */
+  /* ---------- Scale fixed-size scenes to their container ----------
+     On narrow screens a scene would shrink until its text is unreadable, so it
+     switches to a "camera": the scene stays at a readable size and the view pans
+     to follow the action (the pointer, the block being dragged, the live call). */
   const stages = $$('[data-stage]');
+  const cams = new Map();
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const camApply = (st, snap) => {
+    const c = cams.get(st); if (!c) return;
+    const tx = clamp(c.x * c.s - c.W / 2, 0, c.w * c.s - c.W), ty = clamp(c.y * c.s - c.H / 2, c.top * c.s, c.h * c.s - c.H);
+    if (snap || c.ox == null || reduced) { c.ox = tx; c.oy = ty; } else { c.ox += (tx - c.ox) * 0.07; c.oy += (ty - c.oy) * 0.07; }
+    st.style.transform = `translate(${-c.ox.toFixed(1)}px,${-c.oy.toFixed(1)}px) scale(${c.s})`;
+  };
+  const focus = (st, x, y) => { const c = cams.get(st); if (!c) return; c.x = x; c.y = y; camApply(st); };
   const fit = () => stages.forEach((st) => {
-    const wrap = st.parentElement, w = +st.dataset.w;
-    st.style.transform = `scale(${wrap.clientWidth / w})`;
+    const wrap = st.parentElement, w = +st.dataset.w, h = +st.dataset.h, W = wrap.clientWidth, f = W / w;
+    if (f < +(st.dataset.camBelow || 0.62) && W > 0) {
+      const top = +(st.dataset.camTop || 0);
+      const s = Math.min(0.85, Math.max(f, W / 470));
+      const H = Math.min(Math.round((h - top) * s), Math.round(Math.max(340, W * 1.12)));
+      wrap.classList.add('cam'); wrap.style.aspectRatio = 'auto'; wrap.style.height = H + 'px';
+      const c = cams.get(st) || { x: w / 2, y: h / 2, ox: null, oy: null };
+      Object.assign(c, { s, W, H, w, h, top }); cams.set(st, c); camApply(st, true);
+    } else {
+      wrap.classList.remove('cam'); wrap.style.aspectRatio = ''; wrap.style.height = '';
+      cams.delete(st); st.style.transform = `scale(${f})`;
+    }
   });
   fit();
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); stages.forEach((s) => ro.observe(s.parentElement)); }
@@ -88,6 +122,7 @@
       const t = T % 14;
       const [x, y] = path(K, t);
       ptr.style.transform = `translate(${x}px,${y}px)`;
+      focus(ld, x, y);
       const pressing = presses.some(([a, b]) => t >= a && t < b);
       ptr.classList.toggle('press', pressing);
       const r1 = t >= 0.3 && t < 1.85, o1 = t >= 1.85 && t < 6.65, r2 = t >= 8 && t < 9.65, o2 = t >= 9.65 && t < 13.05;
@@ -136,7 +171,7 @@
   const fb = $('[data-flowbuild]');
   if (fb) {
     const q = (k) => $(`[data-fb-${k}]`, fb);
-    const ptr = $('[data-pointer]', fb), ghost = q('ghost');
+    const ptr = $('[data-pointer]', fb), ghost = q('ghost'), fbCap = $('[data-fb-mcap]');
     const K = [[0, 1080, 780], [0.8, 174, 322], [1.0, 174, 322], [2.0, 800, 418], [2.4, 800, 418], [3.0, 174, 374], [3.2, 174, 374], [4.2, 800, 518], [4.6, 800, 518], [5.2, 174, 426], [5.4, 174, 426], [6.4, 620, 638], [6.9, 620, 638], [7.5, 174, 530], [7.7, 174, 530], [8.7, 1100, 418], [9.1, 1100, 418], [9.9, 1270, 240], [10.4, 1270, 240], [11.4, 1180, 640], [16, 1080, 780]];
     const drags = [[1.0, 2.0, 'Business hours'], [3.2, 4.2, 'Menu (IVR)'], [5.4, 6.4, 'Ring group'], [7.7, 8.7, 'Voicemail']];
     const presses = [[0.8, 1.0], [3.0, 3.2], [5.2, 5.4], [7.5, 7.7], [9.9, 10.15]];
@@ -146,6 +181,7 @@
       const t = T % 16;
       const [x, y] = path(K, t);
       ptr.style.transform = `translate(${x}px,${y}px)`;
+      focus(fb, x, y);
       ptr.classList.toggle('press', presses.some(([a, b]) => t >= a && t < b));
       const d = drags.find(([a, b]) => t >= a && t < b);
       ghost.classList.toggle('hide', !d);
@@ -166,6 +202,7 @@
       const b = q('badge'); b.textContent = live ? '● Live' : 'Draft'; b.classList.toggle('live', live);
       const s = steps.filter((s) => t >= s[0]).pop() || steps[0];
       q('stepno').textContent = s[1]; q('caption').textContent = s[2];
+      if (fbCap && fbCap.dataset.v !== s[2]) { fbCap.dataset.v = s[2]; fbCap.innerHTML = `<b>${s[1]}</b> ${s[2]}`; }
       q('progress').style.width = Math.min(100, (t / 10.6) * 100) + '%';
     });
   }
@@ -181,11 +218,19 @@
       ['+1 (415) 555-0120 called Main line → open → pressed 0 → Operator → Arjun answered', ['a1', 'b', 'c1', 'd4', 'e4']],
     ];
     const line = $('[data-pbx-line]', pbx), tm = $('[data-pbx-tm]', pbx), cards = $$('[data-pbx]', pbx);
+    const mcap = $('[data-pbx-mcap]');
+    const centre = (id) => { const c = cards.find((k) => k.dataset.pbx === id); return c ? [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2] : [800, 520]; };
     let shown = -1;
     loop(pbx, (T) => {
       const n = Math.floor(T / 2.6);
-      if (n === shown) return; shown = n;
       const [txt, hot] = S[n % S.length];
+      if (cams.has(pbx)) {
+        const u = ease(Math.min(1, (T % 2.6) / 2.2)) * (hot.length - 1), i = Math.min(hot.length - 2, Math.floor(u));
+        const [x0, y0] = centre(hot[i]), [x1, y1] = centre(hot[i + 1]), k = u - i;
+        focus(pbx, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k);
+      }
+      if (n === shown) return; shown = n;
+      if (mcap) mcap.textContent = txt;
       line.textContent = txt; line.classList.remove('swap'); void line.offsetWidth; line.classList.add('swap');
       tm.textContent = 'Just now · call ' + (1204 + n);
       cards.forEach((c) => c.classList.toggle('hot', hot.includes(c.dataset.pbx)));
@@ -248,6 +293,26 @@
         else show(false, data.error || 'Sorry, your message could not be sent. Please try again.');
       } catch { show(false, 'Sorry, your message could not be sent. Please check your connection and try again.'); }
       btn.disabled = false;
+    });
+  }
+
+  /* ---------- Knowledge base: filter answers as you type ---------- */
+  const kbq = $('[data-kb-search]');
+  if (kbq) {
+    const groups = $$('[data-kb-group]'), empty = $('[data-kb-empty]');
+    kbq.addEventListener('input', () => {
+      const words = kbq.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let any = false;
+      groups.forEach((g) => {
+        let hits = 0;
+        $$('.faq-item', g).forEach((d) => {
+          const ok = !words.length || words.every((w) => d.textContent.toLowerCase().includes(w));
+          d.hidden = !ok; if (ok) hits++;
+          if (words.length) d.open = ok && hits <= 2;
+        });
+        g.hidden = !hits; any = any || hits > 0;
+      });
+      if (empty) empty.hidden = any;
     });
   }
 })();

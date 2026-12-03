@@ -16,8 +16,12 @@ RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|\.gi
 
 # Old page names from the previous site (with or without .html)
 RewriteRule ^(products|products-business-phone|products-business-messaging|products-contact-centre|features|solutions)(\.html)?/?$ /#product [R=301,NE,L]
-RewriteRule ^(faq|help-centre)(\.html)?/?$ /pricing#faq [R=301,NE,L]
-RewriteRule ^(about|security)(\.html)?/?$ / [R=301,L]
+RewriteRule ^faq(\.html)?/?$ /help [R=301,L]
+RewriteRule ^(help-centre|knowledge-base|knowledgebase|support)(\.html)?/?$ /help [R=301,L]
+RewriteRule ^(privacy-policy|privacy\.php)/?$ /privacy [R=301,L]
+RewriteRule ^(terms-and-conditions|terms-of-service|tos)/?$ /terms [R=301,L]
+RewriteRule ^(data-security|trust)/?$ /security [R=301,L]
+RewriteRule ^about(\.html)?/?$ / [R=301,L]
 
 # /index.html -> /, /page.html -> /page
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
