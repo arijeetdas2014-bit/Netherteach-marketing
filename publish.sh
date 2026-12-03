@@ -1,14 +1,20 @@
 #!/bin/sh
-# Builds the site and pushes only the finished files to the `live` branch, which Hostinger deploys.
+# Builds the site and adds the finished files as a new commit on the `live` branch,
+# which Hostinger pulls. History is kept, so the server can always fast-forward.
 set -e
+repo=$(pwd)
+remote=$(git remote get-url origin)
 node build.mjs
 tmp=$(mktemp -d)
+git clone -q --branch live --single-branch "$remote" "$tmp" 2>/dev/null || { git -C "$tmp" init -q -b live; }
+find "$tmp" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -r ./*.html blog assets sitemap.xml robots.txt llms.txt .htaccess contact.php "$tmp"/
 [ -f favicon.ico ] && cp favicon.ico "$tmp"/
 cd "$tmp"
-git init -q -b live
 git add -A
-git commit -qm "Publish site from $(cd - >/dev/null && git rev-parse --short HEAD)"
-git push -f -q "$(cd - >/dev/null && git remote get-url origin)" live
+if git diff --cached --quiet; then echo "Nothing changed."; else
+  git commit -qm "Publish site from $(git -C "$repo" rev-parse --short HEAD)"
+  git push -q "$remote" live
+  echo "Pushed to the live branch."
+fi
 rm -rf "$tmp"
-echo "Pushed to the live branch."
