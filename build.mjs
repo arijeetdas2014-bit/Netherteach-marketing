@@ -120,6 +120,10 @@ const organization = {
   logo: `${site.baseUrl}/assets/img/logo.png`,
   slogan: site.tagline,
   description: 'NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.',
+  brand: { '@type': 'Brand', name: site.name },
+  parentOrganization: { '@type': 'Organization', '@id': `${site.company.url}/#organization`, name: site.company.name, url: site.company.url },
+  knowsAbout: ['Cloud PBX', 'Business phone systems', 'VoIP', 'IVR phone menus', 'Call routing', 'Business SMS', 'Virtual phone numbers'],
+  areaServed: ['IN', 'US', 'Worldwide'],
   ...(site.contact.email || site.contact.phone
     ? { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', ...(site.contact.email && { email: site.contact.email }), ...(site.contact.phone && { telephone: site.contact.phone }) } }
     : {}),
@@ -135,11 +139,20 @@ for (const file of pages) {
   const body = fill(raw.slice(m[0].length), { site, page: meta });
   const url = `${site.baseUrl}${meta.path}`;
 
-  const graph = [organization, { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, isPartOf: { '@id': `${site.baseUrl}/#website` }, publisher: { '@id': `${site.baseUrl}/#organization` } }];
+  const webpage = {
+    '@type': meta.pageType || 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, inLanguage: 'en',
+    isPartOf: { '@id': `${site.baseUrl}/#website` }, publisher: { '@id': `${site.baseUrl}/#organization` },
+    dateModified: meta.updated || site.updated,
+    primaryImageOfPage: `${site.baseUrl}${meta.image || '/assets/img/og.png'}`,
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer-box p'] },
+    ...(meta.about && { about: meta.about.map((name) => ({ '@type': 'Thing', name })) }),
+  };
+  const graph = [organization, webpage];
   if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, publisher: { '@id': `${site.baseUrl}/#organization` } });
   if (meta.path !== '/' && meta.crumb) {
     const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` }];
     if (meta.post) items.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.baseUrl}/blog/` });
+    if (meta.parent) items.push({ '@type': 'ListItem', position: items.length + 1, name: meta.parent.name, item: `${site.baseUrl}${meta.parent.path}` });
     items.push({ '@type': 'ListItem', position: items.length + 1, name: meta.crumb, item: url });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
   }
@@ -160,6 +173,9 @@ for (const file of pages) {
     graph.push({ '@type': 'BlogPosting', headline: p.title, description: p.excerpt, image: `${site.baseUrl}${p.image}`, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.baseUrl}/#organization` }, mainEntityOfPage: url });
     meta.image = p.image; meta.ogType = 'article';
   }
+  if (meta.path === '/blog/') {
+    graph.push({ '@type': 'ItemList', name: 'NetherTech blog articles', itemListElement: site.posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/blog/${p.slug}`, name: p.title })) });
+  }
   const faq = faqSchema(body);
   if (faq) graph.push(faq);
 
@@ -167,13 +183,13 @@ for (const file of pages) {
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
   mkdirSync(dirname(join(root, meta.out)), { recursive: true });
   writeFileSync(join(root, meta.out), html);
-  if (!meta.noindex) sitemap.push(url);
+  if (!meta.noindex) sitemap.push([url, meta.updated || site.updated]);
   console.log(`built ${meta.out}`);
 }
 
 writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.sort().map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
+${sitemap.sort((a, b) => a[0].localeCompare(b[0])).map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 console.log('built sitemap.xml');

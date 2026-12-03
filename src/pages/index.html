@@ -17,7 +17,7 @@
   </div>
   <div class="container"><div class="stage-wrap hero-stage" data-stage-wrap>
   <div class="hero-glow"></div>
-  <div class="stage" data-stage data-w="1200" data-h="760" data-livedesk style="width:1200px;height:760px" aria-hidden="true">
+  <div class="stage" data-stage data-w="1200" data-h="760" data-cam-below="0.45" data-livedesk style="width:1200px;height:760px" aria-hidden="true">
     <span class="mb-shadow"></span><div class="mb-lid"></div><span class="mb-notch"></span>
     <div class="mb-screen">
       <div class="app-side"><img src="/assets/img/logo-on-dark.png" alt=""><span class="on">Dashboard</span><span>Call flows</span><span>Messages</span><span>Team</span><span>Settings</span></div>
@@ -62,8 +62,9 @@
 </section>
 
 <section id="how-it-works" aria-label="Build a call flow in seconds">
+  <div class="cam-head container"><p class="eyebrow">Call flow builder</p><p class="cam-title">Drag. Drop. <span class="serif">Live in a second.</span></p></div>
   <div class="stage-wrap fb-stage-wrap" data-stage-wrap>
-  <div class="stage fb" data-stage data-w="1440" data-h="900" data-flowbuild aria-label="Animation: building a call flow by drag and drop">
+  <div class="stage fb" data-stage data-w="1440" data-h="900" data-cam-top="200" data-flowbuild aria-label="Animation: building a call flow by drag and drop">
     <span class="fb-eyebrow">CALL FLOW BUILDER</span>
     <h2 class="fb-title">Drag. Drop. <span class="serif">Live in a second.</span></h2>
     <div class="fb-steps"><div class="fb-stepno" data-fb-stepno>STEP 1 OF 5</div><div class="fb-caption" data-fb-caption>Drag “Business hours” onto the canvas.</div><div class="fb-track"><i data-fb-progress></i></div></div>
@@ -81,8 +82,10 @@
     <div class="pointer" data-pointer><span class="click"></span><svg viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18.5 L13 27 L17 25.2 L13 16.8 L21 16.5 Z" fill="#fff" stroke="#120b2e" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="tag">Priya · admin</span></div>
   </div>
 </div>
+  <p class="cam-caption container" data-fb-mcap aria-hidden="true"></p>
+  <div class="cam-head cam-head--pbx container"><p class="eyebrow">Under the hood</p><p class="cam-title">Watch the electricity. <span class="serif">That's your call flow.</span></p><p class="cam-intro">Three numbers, business hours, a menu, a ring group, a queue, a forward and voicemail. All built by dragging boxes, with no IT team.</p></div>
   <div class="stage-wrap pbx-stage-wrap" data-stage-wrap>
-  <div class="stage pbx" data-stage data-w="1600" data-h="1040" data-pbx-root>
+  <div class="stage pbx" data-stage data-w="1600" data-h="1040" data-cam-top="220" data-pbx-root>
     <div class="pbx-grid"></div><div class="pbx-band"></div>
     <span class="pbx-lane pbx-lane--accent" style="left:340px;top:248px">YOUR CALL FLOW · BUILT IN THE NETHERTECH DASHBOARD</span>
     <span class="pbx-lane" style="left:64px;top:262px">YOUR NUMBERS</span><span class="pbx-lane" style="left:1264px;top:228px">YOUR TEAM</span>
@@ -92,6 +95,7 @@
     <div class="pbx-log"><span class="liv"><i></i>LIVE</span><span class="line" data-pbx-line>+1 (415) 555-0142 called Main line → open → pressed 2 → Support queue → Sara answered</span><span class="tm" data-pbx-tm>Just now · call 1204</span></div>
   </div>
 </div>
+  <p class="cam-caption cam-caption--live container" data-pbx-mcap aria-hidden="true"></p>
 </section>
 
 <section class="section section--alt">
@@ -131,6 +135,23 @@
       <a class="btn btn--outline btn--sm" href="/blog/">All articles</a>
     </div>
     {{@blogHome}}
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="home-faq">
+  <div class="container">
+    <div class="center reveal" style="max-width:760px;margin:0 auto 40px">
+      <p class="eyebrow">Quick answers</p>
+      <h2 class="h2" id="home-faq">Before you <span class="serif">switch.</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq-item"><summary>What is NetherTech?</summary><div class="faq-a"><p>NetherTech is a cloud phone system (cloud PBX) by {{site.company.name}}. Your team makes and answers business calls in a Chrome or Edge browser tab, with business numbers, extensions, drag-and-drop call flows, IVR menus, queues, voicemail and business SMS in one dashboard.</p></div></details>
+      <details class="faq-item"><summary>Do I need desk phones or special hardware?</summary><div class="faq-a"><p>No. NetherTech runs in a web browser, so all you need is a computer, an internet connection and a headset. There is nothing to install and no phone hardware to buy.</p></div></details>
+      <details class="faq-item"><summary>How much does NetherTech cost?</summary><div class="faq-a"><p>Plans cost ${{@lowPrice}} to ${{@highPrice}} per user per month (Starter $25, Business $49, Enterprise $99), sold in packs of 3 users with calling minutes and business numbers included. Customers in India pay in INR, others in USD.</p></div></details>
+      <details class="faq-item"><summary>How fast can my team be up and running?</summary><div class="faq-a"><p>You can sign up, pick a number and pay in a few minutes, then build your call flow by dragging boxes. Calls and SMS go live once your business verification, which phone carriers require, is approved. If it is rejected, you get a full refund.</p></div></details>
+      <details class="faq-item"><summary>Is my call data safe?</summary><div class="faq-a"><p>Yes. Data is stored in India (Mumbai), each company can only see its own data, admins use two-factor sign-in, and important actions are written to an audit log. Call recording is off until you turn it on.</p></div></details>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="link-arrow" href="/help">More answers in the knowledge base →</a></p>
   </div>
 </section>
 

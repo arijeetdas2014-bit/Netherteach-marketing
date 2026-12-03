@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Data Security | How NetherTech Protects Your Calls and Data</title>
+<meta name="description" content="How NetherTech protects business call data: stored in India, isolated per company, admin two-factor sign-in, audit log and private, time-limited recordings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/security">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Data Security | How NetherTech Protects Your Calls and Data">
+<meta property="og:description" content="How NetherTech protects business call data: stored in India, isolated per company, admin two-factor sign-in, audit log and private, time-limited recordings.">
+<meta property="og:url" content="https://netherteach.com/security">
+<meta property="og:image" content="https://netherteach.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"Beeq Media Labs","url":"https://beeqmedialabs.com"},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/security#webpage","url":"https://netherteach.com/security","name":"Data Security | How NetherTech Protects Your Calls and Data","description":"How NetherTech protects business call data: stored in India, isolated per company, admin two-factor sign-in, audit log and private, time-limited recordings.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]},"about":[{"@type":"Thing","name":"Data security"},{"@type":"Thing","name":"Cloud PBX security"},{"@type":"Thing","name":"Data residency in India"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Data security","item":"https://netherteach.com/security"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is NetherTech data stored?","acceptedAnswer":{"@type":"Answer","text":"NetherTech stores account data, call logs, recordings, voicemail and verification documents in India, in Supabase's Mumbai region (ap-south-1). Files are kept in private storage and are only reachable through short-lived signed links."}},{"@type":"Question","name":"Can other companies on NetherTech see my data?","acceptedAnswer":{"@type":"Answer","text":"No. Every database table uses row-level security, which limits each request to the signed-in user's own company. The rule is enforced by the database itself, not only by the app."}},{"@type":"Question","name":"Does NetherTech record calls automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Call recording is off by default. A company admin can turn it on, callers then hear a consent announcement, and recordings are deleted after 30 days unless the company chooses a different period."}},{"@type":"Question","name":"Does NetherTech support two-factor authentication?","acceptedAnswer":{"@type":"Answer","text":"Yes. Company admins use two-factor sign-in, and it is required for sensitive actions such as publishing a call flow, changing the plan and managing user groups."}},{"@type":"Question","name":"Does NetherTech store my card details?","acceptedAnswer":{"@type":"Answer","text":"No. Card and bank details are handled by Razorpay (India) or PayPal (other countries). NetherTech only receives the payment confirmation."}}]}]}</script>
+</head>
+<body class="page-legal">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="150" height="21">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="150" height="21">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/#product" data-nav="product">Product</a>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/blog/" data-nav="blog">Blog</a>
+      <a href="/contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="168" height="24">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="168" height="24">
+    </a>
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <a href="/#product"><span>01</span>Product</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/blog/"><span>04</span>Blog</a>
+    <a href="/help"><span>05</span>Knowledge base</a>
+    <a href="/contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="drawer__cta">
+    <a class="btn btn--primary" href="/pricing">Get started</a>
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+</aside>
+
+<main id="main">
+<article class="article legal">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Legal</nav>
+    <p class="eyebrow">Trust &amp; safety</p>
+    <h1>Data security at NetherTech</h1>
+    <div class="meta"><span>Last updated 3 December 2026</span><span>A Beeq Media Labs product</span></div>
+    <div class="answer-box"><b>The short answer</b><p>NetherTech stores account data, recordings and verification documents in India (Mumbai). Each company can only see its own data. Sensitive changes need an admin with two-factor sign-in, and every important action is written to an audit log. Call recording is off until you turn it on, and recordings are deleted after 30 days by default.</p></div>
+
+    <nav class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#where">Where your data lives</a><a href="#isolation">Keeping companies apart</a><a href="#access">Who can do what</a><a href="#recordings">Call recordings and voicemail</a><a href="#kyc">Business verification documents</a><a href="#payments">Payments</a><a href="#transit">Connections and providers</a><a href="#report">Reporting a security issue</a><a href="#faq">Questions</a>
+    </nav>
+
+    <div class="prose">
+      <h2 id="where">Where your data lives</h2>
+      <p>Your company's account data, call logs, call-flow settings and team details are stored in a Supabase Postgres database in <strong>Mumbai, India</strong> (region ap-south-1). Files such as call recordings, voicemail, uploaded greetings and business verification documents are kept in <strong>private storage buckets in the same region</strong>. Nothing in those buckets is public: files are only reachable through short-lived signed links.</p>
+
+      <h2 id="isolation">Keeping companies apart</h2>
+      <p>NetherTech is a multi-company platform, so the most important rule is that one company can never see another's data. Every table is protected by <strong>row-level security</strong> in the database itself, not only in the app. Even if a request reached the database by mistake, it would only return rows belonging to the signed-in user's own company.</p>
+
+      <h2 id="access">Who can do what</h2>
+      <ul>
+        <li><strong>Roles.</strong> Each person is a Company Admin, Supervisor or Agent, and only sees the screens and actions their role allows.</li>
+        <li><strong>Two-factor sign-in for admins.</strong> Changes with real consequences need an admin who has signed in with two-factor authentication. That includes publishing a call flow, changing the plan and managing user groups.</li>
+        <li><strong>Audit log.</strong> Important actions are recorded with who did them and when: publishing a flow, changing a plan, releasing a number, and every view of a verification document.</li>
+        <li><strong>Number-release check.</strong> If a company releases 3 or more numbers within 30 days, its calling and SMS are paused for a quick review. This protects your numbers, and the phone network, from abuse. Your dashboard, data and recordings stay available during the review.</li>
+      </ul>
+
+      <h2 id="recordings">Call recordings and voicemail</h2>
+      <ul>
+        <li>Call recording is <strong>off by default</strong>. A company admin turns it on for the company, a user or a call type.</li>
+        <li>When recording is on, callers hear a <strong>consent announcement</strong> before the call is recorded.</li>
+        <li>Recordings are copied to NetherTech's storage in India and then <strong>deleted from the phone carrier</strong>, so only one copy is kept.</li>
+        <li>Recordings are deleted after <strong>30 days by default</strong>. Each company can change how long it keeps them.</li>
+        <li>Voicemail is emailed to the owner or the admins you choose, and stored privately like recordings.</li>
+      </ul>
+
+      <h2 id="kyc">Business verification documents</h2>
+      <p>Phone carriers require every business to verify its identity before it can use local numbers. These are the "know your customer" (KYC) rules. The documents you upload are handled with extra care:</p>
+      <ul>
+        <li>They are stored <strong>encrypted</strong>, in private storage in India, and checked by content when uploaded (PDF, JPG or PNG, up to 5 MB).</li>
+        <li>Only NetherTech's verification team can open them, and each opening needs a stated reason. Links expire after <strong>5 minutes</strong>, and <strong>every view is written to the audit log</strong>.</li>
+        <li>For Indian identity documents we ask for a <strong>masked Aadhaar</strong> only.</li>
+      </ul>
+
+      <h2 id="payments">Payments</h2>
+      <p>NetherTech never sees or stores your card or bank details. Payments in India go through <strong>Razorpay</strong> (INR, with GST) and payments elsewhere through <strong>PayPal</strong> (USD). A payment only counts once the provider confirms it to our server through a verified webhook. A message from the browser alone never changes your plan or your numbers.</p>
+
+      <h2 id="transit">Connections and providers</h2>
+      <ul>
+        <li>The website and dashboard are only served over <strong>HTTPS</strong>.</li>
+        <li>Call audio travels between your browser and the phone network through our telephony providers (<strong>Twilio</strong>, and <strong>Plivo</strong> for Indian numbers). Our servers handle call routing instructions, not your call audio.</li>
+        <li>Messages from telephony providers are accepted only when their <strong>signature checks out</strong>, so nobody can fake a call event.</li>
+        <li>The full list of providers we use is in our <a href="/privacy#sharing">privacy policy</a>.</li>
+      </ul>
+
+      <h2 id="report">Reporting a security issue</h2>
+      <p>If you think you have found a security problem in NetherTech, please tell us through the <a href="/contact">contact page</a> and include "Security" in your message. Please give us a reasonable time to fix it before sharing it publicly. We'll keep you updated while we work on it.</p>
+    </div>
+
+    <section class="legal-faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Data security questions</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Where is NetherTech data stored?</summary><div class="faq-a"><p>NetherTech stores account data, call logs, recordings, voicemail and verification documents in India, in Supabase's Mumbai region (ap-south-1). Files are kept in private storage and are only reachable through short-lived signed links.</p></div></details>
+        <details class="faq-item"><summary>Can other companies on NetherTech see my data?</summary><div class="faq-a"><p>No. Every database table uses row-level security, which limits each request to the signed-in user's own company. The rule is enforced by the database itself, not only by the app.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech record calls automatically?</summary><div class="faq-a"><p>No. Call recording is off by default. A company admin can turn it on, callers then hear a consent announcement, and recordings are deleted after 30 days unless the company chooses a different period.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech support two-factor authentication?</summary><div class="faq-a"><p>Yes. Company admins use two-factor sign-in, and it is required for sensitive actions such as publishing a call flow, changing the plan and managing user groups.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech store my card details?</summary><div class="faq-a"><p>No. Card and bank details are handled by Razorpay (India) or PayPal (other countries). NetherTech only receives the payment confirmation.</p></div></details>
+      </div>
+    </section>
+    <p class="legal-more">Related: <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms &amp; conditions</a> · <a href="/help">Knowledge base</a></p>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
+      <div><h2>Learn</h2><a href="/help">Knowledge base</a><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/pricing#faq">Pricing FAQs</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
+      <div><h2>Account</h2><a href="https://dashboard.netherteach.com/login">Log in</a><a href="https://dashboard.netherteach.com/signup">Create account</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a></nav></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v=4" defer></script>
+</body>
+</html>

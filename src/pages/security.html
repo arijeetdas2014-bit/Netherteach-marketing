@@ -1,0 +1,82 @@
+<!--meta {
+  "title": "Data Security | How NetherTech Protects Your Calls and Data",
+  "description": "How NetherTech protects business call data: stored in India, isolated per company, admin two-factor sign-in, audit log and private, time-limited recordings.",
+  "path": "/security",
+  "out": "security.html",
+  "crumb": "Data security",
+  "about": ["Data security", "Cloud PBX security", "Data residency in India"],
+  "bodyClass": "page-legal"
+} -->
+<article class="article legal">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Legal</nav>
+    <p class="eyebrow">Trust &amp; safety</p>
+    <h1>Data security at NetherTech</h1>
+    <div class="meta"><span>Last updated {{site.updatedLabel}}</span><span>A {{site.company.name}} product</span></div>
+    <div class="answer-box"><b>The short answer</b><p>NetherTech stores account data, recordings and verification documents in India (Mumbai). Each company can only see its own data. Sensitive changes need an admin with two-factor sign-in, and every important action is written to an audit log. Call recording is off until you turn it on, and recordings are deleted after 30 days by default.</p></div>
+
+    <nav class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#where">Where your data lives</a><a href="#isolation">Keeping companies apart</a><a href="#access">Who can do what</a><a href="#recordings">Call recordings and voicemail</a><a href="#kyc">Business verification documents</a><a href="#payments">Payments</a><a href="#transit">Connections and providers</a><a href="#report">Reporting a security issue</a><a href="#faq">Questions</a>
+    </nav>
+
+    <div class="prose">
+      <h2 id="where">Where your data lives</h2>
+      <p>Your company's account data, call logs, call-flow settings and team details are stored in a Supabase Postgres database in <strong>Mumbai, India</strong> (region ap-south-1). Files such as call recordings, voicemail, uploaded greetings and business verification documents are kept in <strong>private storage buckets in the same region</strong>. Nothing in those buckets is public: files are only reachable through short-lived signed links.</p>
+
+      <h2 id="isolation">Keeping companies apart</h2>
+      <p>NetherTech is a multi-company platform, so the most important rule is that one company can never see another's data. Every table is protected by <strong>row-level security</strong> in the database itself, not only in the app. Even if a request reached the database by mistake, it would only return rows belonging to the signed-in user's own company.</p>
+
+      <h2 id="access">Who can do what</h2>
+      <ul>
+        <li><strong>Roles.</strong> Each person is a Company Admin, Supervisor or Agent, and only sees the screens and actions their role allows.</li>
+        <li><strong>Two-factor sign-in for admins.</strong> Changes with real consequences need an admin who has signed in with two-factor authentication. That includes publishing a call flow, changing the plan and managing user groups.</li>
+        <li><strong>Audit log.</strong> Important actions are recorded with who did them and when: publishing a flow, changing a plan, releasing a number, and every view of a verification document.</li>
+        <li><strong>Number-release check.</strong> If a company releases 3 or more numbers within 30 days, its calling and SMS are paused for a quick review. This protects your numbers, and the phone network, from abuse. Your dashboard, data and recordings stay available during the review.</li>
+      </ul>
+
+      <h2 id="recordings">Call recordings and voicemail</h2>
+      <ul>
+        <li>Call recording is <strong>off by default</strong>. A company admin turns it on for the company, a user or a call type.</li>
+        <li>When recording is on, callers hear a <strong>consent announcement</strong> before the call is recorded.</li>
+        <li>Recordings are copied to NetherTech's storage in India and then <strong>deleted from the phone carrier</strong>, so only one copy is kept.</li>
+        <li>Recordings are deleted after <strong>30 days by default</strong>. Each company can change how long it keeps them.</li>
+        <li>Voicemail is emailed to the owner or the admins you choose, and stored privately like recordings.</li>
+      </ul>
+
+      <h2 id="kyc">Business verification documents</h2>
+      <p>Phone carriers require every business to verify its identity before it can use local numbers. These are the "know your customer" (KYC) rules. The documents you upload are handled with extra care:</p>
+      <ul>
+        <li>They are stored <strong>encrypted</strong>, in private storage in India, and checked by content when uploaded (PDF, JPG or PNG, up to 5 MB).</li>
+        <li>Only NetherTech's verification team can open them, and each opening needs a stated reason. Links expire after <strong>5 minutes</strong>, and <strong>every view is written to the audit log</strong>.</li>
+        <li>For Indian identity documents we ask for a <strong>masked Aadhaar</strong> only.</li>
+      </ul>
+
+      <h2 id="payments">Payments</h2>
+      <p>NetherTech never sees or stores your card or bank details. Payments in India go through <strong>Razorpay</strong> (INR, with GST) and payments elsewhere through <strong>PayPal</strong> (USD). A payment only counts once the provider confirms it to our server through a verified webhook. A message from the browser alone never changes your plan or your numbers.</p>
+
+      <h2 id="transit">Connections and providers</h2>
+      <ul>
+        <li>The website and dashboard are only served over <strong>HTTPS</strong>.</li>
+        <li>Call audio travels between your browser and the phone network through our telephony providers (<strong>Twilio</strong>, and <strong>Plivo</strong> for Indian numbers). Our servers handle call routing instructions, not your call audio.</li>
+        <li>Messages from telephony providers are accepted only when their <strong>signature checks out</strong>, so nobody can fake a call event.</li>
+        <li>The full list of providers we use is in our <a href="/privacy#sharing">privacy policy</a>.</li>
+      </ul>
+
+      <h2 id="report">Reporting a security issue</h2>
+      <p>If you think you have found a security problem in NetherTech, please tell us through the <a href="/contact">contact page</a> and include "Security" in your message. Please give us a reasonable time to fix it before sharing it publicly. We'll keep you updated while we work on it.</p>
+    </div>
+
+    <section class="legal-faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Data security questions</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Where is NetherTech data stored?</summary><div class="faq-a"><p>NetherTech stores account data, call logs, recordings, voicemail and verification documents in India, in Supabase's Mumbai region (ap-south-1). Files are kept in private storage and are only reachable through short-lived signed links.</p></div></details>
+        <details class="faq-item"><summary>Can other companies on NetherTech see my data?</summary><div class="faq-a"><p>No. Every database table uses row-level security, which limits each request to the signed-in user's own company. The rule is enforced by the database itself, not only by the app.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech record calls automatically?</summary><div class="faq-a"><p>No. Call recording is off by default. A company admin can turn it on, callers then hear a consent announcement, and recordings are deleted after 30 days unless the company chooses a different period.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech support two-factor authentication?</summary><div class="faq-a"><p>Yes. Company admins use two-factor sign-in, and it is required for sensitive actions such as publishing a call flow, changing the plan and managing user groups.</p></div></details>
+        <details class="faq-item"><summary>Does NetherTech store my card details?</summary><div class="faq-a"><p>No. Card and bank details are handled by Razorpay (India) or PayPal (other countries). NetherTech only receives the payment confirmation.</p></div></details>
+      </div>
+    </section>
+    <p class="legal-more">Related: <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms &amp; conditions</a> · <a href="/help">Knowledge base</a></p>
+  </div>
+</article>

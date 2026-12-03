@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Privacy Policy | NetherTech</title>
+<meta name="description" content="What personal data NetherTech collects, why, who it is shared with, how long it is kept and how to use your rights. Data is stored in India.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/privacy">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Privacy Policy | NetherTech">
+<meta property="og:description" content="What personal data NetherTech collects, why, who it is shared with, how long it is kept and how to use your rights. Data is stored in India.">
+<meta property="og:url" content="https://netherteach.com/privacy">
+<meta property="og:image" content="https://netherteach.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"Beeq Media Labs","url":"https://beeqmedialabs.com"},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/privacy#webpage","url":"https://netherteach.com/privacy","name":"Privacy Policy | NetherTech","description":"What personal data NetherTech collects, why, who it is shared with, how long it is kept and how to use your rights. Data is stored in India.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]},"about":[{"@type":"Thing","name":"Privacy policy"},{"@type":"Thing","name":"Personal data"},{"@type":"Thing","name":"Data protection"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://netherteach.com/privacy"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does NetherTech sell personal data?","acceptedAnswer":{"@type":"Answer","text":"No. NetherTech does not sell personal data. It shares data only with the providers that run the service, such as Supabase, Twilio, Plivo, Razorpay, PayPal and Hostinger."}},{"@type":"Question","name":"Why does NetherTech need my business documents?","acceptedAnswer":{"@type":"Answer","text":"Phone carriers require every business to verify its identity (KYC) before it can use local business numbers. NetherTech collects the documents, stores them encrypted in India and lets only its verification team view them."}},{"@type":"Question","name":"How long are call recordings kept?","acceptedAnswer":{"@type":"Answer","text":"Recordings are kept for 30 days by default and then deleted. Each company can change how long it keeps them. Recording is off until a company admin turns it on."}},{"@type":"Question","name":"Does netherteach.com use tracking cookies?","acceptedAnswer":{"@type":"Answer","text":"No. The website uses no advertising or analytics cookies. It only remembers your light or dark theme choice in your browser."}}]}]}</script>
+</head>
+<body class="page-legal">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="150" height="21">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="150" height="21">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/#product" data-nav="product">Product</a>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/blog/" data-nav="blog">Blog</a>
+      <a href="/contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="168" height="24">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="168" height="24">
+    </a>
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <a href="/#product"><span>01</span>Product</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/blog/"><span>04</span>Blog</a>
+    <a href="/help"><span>05</span>Knowledge base</a>
+    <a href="/contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="drawer__cta">
+    <a class="btn btn--primary" href="/pricing">Get started</a>
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+</aside>
+
+<main id="main">
+<article class="article legal">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Legal</nav>
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy policy</h1>
+    <div class="meta"><span>Last updated 3 December 2026</span><span>Applies to netherteach.com and the NetherTech dashboard</span></div>
+    <div class="answer-box"><b>In short</b><p>We collect what we need to run your business phone system: account details, business verification documents, call and message records, and recordings only if you turn recording on. Data is stored in India. We share it only with the providers that make the service work, never sell it, and only send marketing if you opt in.</p></div>
+
+    <nav class="toc" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#use">How we use it</a><a href="#roles">Your company's call data</a><a href="#sharing">Who we share it with</a><a href="#storage">Where it's stored</a><a href="#retention">How long we keep it</a><a href="#rights">Your rights</a><a href="#cookies">Cookies and this website</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+    </nav>
+
+    <div class="prose">
+      <h2 id="who">Who we are</h2>
+      <p>NetherTech™ is a cloud phone system built and run by <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> ("we", "us"). This policy explains how we handle personal data when you visit netherteach.com, sign up, or use the NetherTech dashboard at dashboard.netherteach.com.</p>
+
+      <h2 id="collect">What we collect</h2>
+      <ul>
+        <li><strong>Account details:</strong> names, work email addresses, phone numbers and roles of the people on your team, plus your company's name and billing details.</li>
+        <li><strong>Sign-up and checkout details:</strong> what you enter while signing up, including from sign-ups that weren't finished, so we can help you complete setup.</li>
+        <li><strong>Business verification (KYC) documents:</strong> business proof (such as GST, incorporation or US formation documents), PAN for Indian businesses, photo ID of the authorised person (masked Aadhaar only) and optional address proof. Phone carriers require these before you can use local numbers.</li>
+        <li><strong>Call and message records:</strong> which numbers called which, when, for how long and how each call was routed (we keep the last 100 routing steps of a call). For business SMS, the message content and delivery status.</li>
+        <li><strong>Recordings and voicemail:</strong> only if your company turns recording on or uses voicemail. Recording is off by default.</li>
+        <li><strong>Audio you upload:</strong> greetings and hold music you add to call flows.</li>
+        <li><strong>Payment records:</strong> what you paid, when, and the payment reference. Card and bank details stay with Razorpay or PayPal and never reach us.</li>
+        <li><strong>Security and usage logs:</strong> sign-ins, important account changes (the audit log) and technical logs that keep the service secure and working.</li>
+        <li><strong>Messages you send us:</strong> through the contact form or by email.</li>
+      </ul>
+
+      <h2 id="use">How we use it</h2>
+      <ul>
+        <li>To provide the service: connect and route calls, deliver messages, run your call flows, and show your dashboard.</li>
+        <li>To verify your business with phone carriers, as their rules require.</li>
+        <li>To bill you, handle refunds and keep financial records.</li>
+        <li>To keep the service and the phone network safe, for example by pausing a company for review when 3 or more numbers are released within 30 days.</li>
+        <li>To support you, including calling, messaging or emailing you to help finish an incomplete sign-up. The sign-up page tells you about this.</li>
+        <li>To send product news or offers, <strong>only if you tick the optional marketing box</strong>. You can withdraw that consent at any time.</li>
+      </ul>
+      <p>We do not sell personal data, and we do not use your call recordings or messages to advertise to you.</p>
+
+      <h2 id="roles">Your company's call data</h2>
+      <p>The calls, messages, recordings and contact details that pass through your NetherTech account belong to your company. For that data, your company decides how it is used and we process it on your behalf. That includes the people who call you. Your company is responsible for telling callers about recording and for having a legal basis to record calls where it operates. NetherTech helps by playing a consent announcement when recording is on.</p>
+
+      <h2 id="sharing">Who we share it with</h2>
+      <p>We share personal data only with the service providers that make NetherTech work, and only what each one needs:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Provider</th><th>What they do for us</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>Database, sign-in and file storage (Mumbai, India)</td></tr>
+          <tr><td>Twilio</td><td>Phone numbers, call connection and SMS</td></tr>
+          <tr><td>Plivo</td><td>Indian phone numbers and calls (Plivo also reviews KYC for Indian numbers)</td></tr>
+          <tr><td>Razorpay</td><td>Payments in India (INR)</td></tr>
+          <tr><td>PayPal</td><td>Payments outside India (USD)</td></tr>
+          <tr><td>Hostinger</td><td>Website and application hosting, and email</td></tr>
+        </tbody>
+      </table></div>
+      <p>We may also share data when the law requires it, to protect people from harm or fraud, or if Beeq Media Labs reorganises or sells the business. In that last case this policy would continue to apply.</p>
+
+      <h2 id="storage">Where it's stored</h2>
+      <p>Account data, recordings, voicemail and verification documents are stored in India (Mumbai). Some providers above, such as Twilio and PayPal, process data in other countries to connect international calls or take payments. They do so under their own security and privacy commitments. Read more in <a href="/security">Data security</a>.</p>
+
+      <h2 id="retention">How long we keep it</h2>
+      <ul>
+        <li><strong>Recordings:</strong> 30 days by default. Each company can change this.</li>
+        <li><strong>Account and call records:</strong> while your account is open, and afterwards for as long as tax, accounting and telecom rules require.</li>
+        <li><strong>Verification documents:</strong> for as long as carrier and legal rules require. If verification is rejected, the reserved number is released and your payment refunded.</li>
+        <li><strong>Technical logs:</strong> for a limited time. For example, integration logs are trimmed after about 180 days.</li>
+        <li><strong>Unfinished sign-ups:</strong> kept so we can help you finish, until you ask us to delete them.</li>
+      </ul>
+
+      <h2 id="rights">Your rights</h2>
+      <p>Depending on where you live, for example under India's Digital Personal Data Protection Act, 2023 or the EU GDPR, you can ask to:</p>
+      <ul>
+        <li>see the personal data we hold about you;</li>
+        <li>correct it, or delete it where we no longer need it;</li>
+        <li>withdraw consent, such as for marketing;</li>
+        <li>complain to us, and to your data protection authority.</li>
+      </ul>
+      <p>If you are a caller or a team member of a company that uses NetherTech, please contact that company first, because it controls its call data. We'll help them answer you.</p>
+
+      <h2 id="cookies">Cookies and this website</h2>
+      <p>This website does not use advertising or analytics cookies. It stores one small setting in your browser, your light or dark theme choice, so the site looks the way you picked next time. The dashboard uses the storage it needs to keep you signed in.</p>
+
+      <h2 id="children">Children</h2>
+      <p>NetherTech is a service for businesses and is not meant for anyone under 18.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If we change this policy we'll update the date at the top. If the change is significant, we'll also tell account owners by email or in the dashboard.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>For privacy questions or requests, write to us through the <a href="/contact">contact page</a> and mention "Privacy" in your message. We'll reply as soon as we can.</p>
+    </div>
+
+    <section class="legal-faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Privacy questions</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>Does NetherTech sell personal data?</summary><div class="faq-a"><p>No. NetherTech does not sell personal data. It shares data only with the providers that run the service, such as Supabase, Twilio, Plivo, Razorpay, PayPal and Hostinger.</p></div></details>
+        <details class="faq-item"><summary>Why does NetherTech need my business documents?</summary><div class="faq-a"><p>Phone carriers require every business to verify its identity (KYC) before it can use local business numbers. NetherTech collects the documents, stores them encrypted in India and lets only its verification team view them.</p></div></details>
+        <details class="faq-item"><summary>How long are call recordings kept?</summary><div class="faq-a"><p>Recordings are kept for 30 days by default and then deleted. Each company can change how long it keeps them. Recording is off until a company admin turns it on.</p></div></details>
+        <details class="faq-item"><summary>Does netherteach.com use tracking cookies?</summary><div class="faq-a"><p>No. The website uses no advertising or analytics cookies. It only remembers your light or dark theme choice in your browser.</p></div></details>
+      </div>
+    </section>
+    <p class="legal-more">Related: <a href="/security">Data security</a> · <a href="/terms">Terms &amp; conditions</a> · <a href="/help">Knowledge base</a></p>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a> product</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
+      <div><h2>Learn</h2><a href="/help">Knowledge base</a><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/pricing#faq">Pricing FAQs</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
+      <div><h2>Account</h2><a href="https://dashboard.netherteach.com/login">Log in</a><a href="https://dashboard.netherteach.com/signup">Create account</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">Beeq Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a></nav></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v=4" defer></script>
+</body>
+</html>

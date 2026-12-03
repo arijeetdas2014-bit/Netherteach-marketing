@@ -50,7 +50,7 @@
       "recommended": false
     }
   ],
-  "version": "3",
+  "version": "4",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -82,5 +82,11 @@
       "read": "5 min read",
       "image": "/assets/img/blog/us-number-india.jpg"
     }
-  ]
+  ],
+  "company": {
+    "name": "Beeq Media Labs",
+    "url": "https://beeqmedialabs.com"
+  },
+  "updated": "2026-12-03",
+  "updatedLabel": "3 December 2026"
 }

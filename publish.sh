@@ -3,7 +3,7 @@
 set -e
 node build.mjs
 tmp=$(mktemp -d)
-cp -r index.html pricing.html contact.html 404.html blog assets sitemap.xml robots.txt llms.txt .htaccess contact.php "$tmp"/
+cp -r ./*.html blog assets sitemap.xml robots.txt llms.txt .htaccess contact.php "$tmp"/
 [ -f favicon.ico ] && cp favicon.ico "$tmp"/
 cd "$tmp"
 git init -q -b live
