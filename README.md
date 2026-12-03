@@ -4,6 +4,9 @@ Standalone corporate marketing website for https://netherteach.com.
 
 This repository is independent from the NetherTech SaaS dashboard hosted at https://dashboard.netherteach.com. Never place dashboard application code, credentials, environment files, or deployment configuration in this repository.
 
+## Publishing
+Hostinger deploys the `live` branch, which holds only the finished website files. After editing, commit to `main`, then run `./publish.sh`: it rebuilds the site and pushes the output to `live`. Don't edit `live` by hand; it is overwritten on every publish.
+
 ## Hosting
 Deploy the contents of this repository's `main` branch to the document root for `netherteach.com` only. The finished pages are committed, so Hostinger needs no build step.
 
