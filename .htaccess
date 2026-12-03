@@ -14,13 +14,10 @@ RewriteRule ^ https://netherteach.com%{REQUEST_URI} [R=301,L]
 # Keep build sources and config private
 RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|\.git) - [R=404,L]
 
-# Old page names from the previous site
-RewriteRule ^products-business-phone\.html$ /business-phone [R=301,L]
-RewriteRule ^products-contact-centre\.html$ /roadmap [R=301,L]
-RewriteRule ^products-business-messaging\.html$ /business-sms [R=301,L]
-RewriteRule ^products\.html$ /business-phone [R=301,L]
-RewriteRule ^features\.html$ /business-phone [R=301,L]
-RewriteRule ^help-centre\.html$ /faq [R=301,L]
+# Old page names from the previous site (with or without .html)
+RewriteRule ^(products|products-business-phone|products-business-messaging|products-contact-centre|features|solutions)(\.html)?/?$ /#product [R=301,NE,L]
+RewriteRule ^(faq|help-centre)(\.html)?/?$ /pricing#faq [R=301,NE,L]
+RewriteRule ^(about|security)(\.html)?/?$ / [R=301,L]
 
 # /index.html -> /, /page.html -> /page
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
