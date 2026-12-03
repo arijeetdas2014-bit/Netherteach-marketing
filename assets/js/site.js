@@ -76,6 +76,28 @@
     setInterval(() => { s++; timer.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 1000);
   }
 
+  // Scroll progress bar
+  const bar = $('[data-progress]');
+  if (bar) {
+    const upd = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`; };
+    upd(); window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd);
+  }
+
+  // "Send this to my boss" pitch
+  const pitch = $('[data-pitch]');
+  if (pitch) {
+    const text = pitch.textContent.trim();
+    const mail = $('[data-mail-pitch]');
+    if (mail) mail.href = 'mailto:?subject=' + encodeURIComponent('Can we try NetherTech for our calls?') + '&body=' + encodeURIComponent(text);
+    const btn = $('[data-copy-pitch]'); const done = $('[data-copy-done]');
+    if (btn) btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); }
+      catch { const r = document.createRange(); r.selectNodeContents(pitch); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); sel.removeAllRanges(); }
+      done.textContent = 'Copied! Now paste it to your boss 🚀';
+      setTimeout(() => { done.textContent = ''; }, 4000);
+    });
+  }
+
   // Pricing calculator (plans come from site.json at build time)
   const calc = $('[data-calc]');
   if (calc) {

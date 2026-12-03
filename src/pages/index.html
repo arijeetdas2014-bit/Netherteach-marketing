@@ -1,29 +1,33 @@
 <!--meta {
-  "title": "NetherTech | Cloud Phone System for Business, in Your Browser",
-  "description": "NetherTech is a browser-based cloud phone system for businesses. Get business numbers, extensions, visual call flows (IVR) and business SMS for your whole team. Plans from $25 per user per month.",
+  "title": "NetherTech | The Business Phone System Your Team Will Actually Like",
+  "description": "NetherTech is a cloud phone system that runs in a browser tab. Business numbers, extensions, drag-and-drop call flows and business SMS for your whole team. Plans from $25 per user per month.",
   "path": "/",
   "out": "index.html",
   "nav": "home",
   "product": true,
   "bodyClass": "page-home"
 } -->
-<section class="hero">
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+<section class="hero hero--story" id="start">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <span class="eyebrow">Cloud phone system for growing teams</span>
-      <h1 class="display">Your business phone. <span class="grad-text">Now in a browser tab.</span></h1>
-      <p class="lead">Business numbers, extensions and smart call routing for your whole team. No desk phones, no hardware, no IT project. Just open your browser and take the call.</p>
+      <span class="eyebrow">The work phone, finally fixed</span>
+      <h1 class="display">Business calls that don't feel like <span class="strike">2009</span> <span class="grad-text">a chore.</span></h1>
+      <p class="lead">Your work number, your whole team and every call, in one browser tab. No desk phone. No “who has the sales line?” Just open a tab and pick up.</p>
       <div class="hero__ctas">
         <a class="btn btn--primary" href="/pricing">See pricing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--secondary" href="/contact">Talk to sales</a>
+        <a class="btn btn--secondary" href="#boss">Send this to my boss</a>
       </div>
       <ul class="hero__proof">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>From ${{@lowPrice}} per user / month</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Account data stored in India</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Works in Chrome and Edge</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pay in INR or USD</li>
       </ul>
     </div>
     <div class="hero__visual" aria-hidden="true">
+      <span class="sticker sticker--a">No desk phone needed ✌️</span>
+      <span class="sticker sticker--b">Ext 101 is you 👋</span>
       <div class="app">
         <div class="app__bar">
           <div class="app__dots"><i></i><i></i><i></i></div>
@@ -63,81 +67,86 @@
           </div>
         </div>
       </div>
-        <div class="call-card">
-          <div class="call-card__top">
-            <div class="call-card__avatar">PS</div>
-            <div class="call-card__who">Priya S. · Sales<small>Ext 101 · On a call</small></div>
-            <div class="call-card__time" data-call-timer>02:34</div>
-          </div>
-          <div class="call-card__wave"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.7s"></i></div>
-          <div class="call-card__btns"><span><svg class="icon"><use href="#i-mic"/></svg></span><span><svg class="icon"><use href="#i-pause"/></svg></span><span><svg class="icon"><use href="#i-transfer"/></svg></span><span class="end"><svg class="icon"><use href="#i-phone"/></svg></span></div>
+      <div class="call-card">
+        <div class="call-card__top">
+          <div class="call-card__avatar">PS</div>
+          <div class="call-card__who">Priya S. · Sales<small>Ext 101 · On a call</small></div>
+          <div class="call-card__time" data-call-timer>02:34</div>
         </div>
+        <div class="call-card__wave"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.7s"></i></div>
+        <div class="call-card__btns"><span><svg class="icon"><use href="#i-mic"/></svg></span><span><svg class="icon"><use href="#i-pause"/></svg></span><span><svg class="icon"><use href="#i-transfer"/></svg></span><span class="end"><svg class="icon"><use href="#i-phone"/></svg></span></div>
+      </div>
     </div>
   </div>
+  <div class="container"><a class="hook" href="#chaos">But first, let's talk about your current setup <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section--tight">
+<section class="section section--tight">
   <div class="container">
     <div class="answer reveal">
       <h2>What is NetherTech?</h2>
-      <p>NetherTech is a cloud phone system (cloud PBX) that runs in your web browser. Your team gets business phone numbers, extensions, departments and visual call flows, plus business SMS, all managed from one dashboard. Plans start at ${{@lowPrice}} per user per month, sold in packs of 3 users, with calling minutes and business numbers included.</p>
+      <p>NetherTech is a cloud phone system (cloud PBX) that runs in your web browser. Your team gets business phone numbers, extensions, departments and drag-and-drop call flows, plus business SMS, all managed from one dashboard. Plans start at ${{@lowPrice}} per user per month, sold in packs of 3 users, with calling minutes and business numbers included.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section chapter" id="chaos">
   <div class="container pain">
     <div class="reveal">
-      <span class="eyebrow">The problem</span>
-      <h2 class="h2">Missed calls are missed customers.</h2>
-      <p class="lead">Calls ring on personal mobiles. Nobody knows who called back. The number on your website belongs to someone who left last year. NetherTech puts every business call in one place, so nothing slips through.</p>
-      <a class="text-link" href="/business-phone">See how Business Phone works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <span class="chapter__num">Chapter 1</span>
+      <h2 class="h2">Be honest. Your work phone situation is <span class="marker">chaos</span>.</h2>
+      <p class="lead">The sales number rings someone's personal mobile. Nobody knows who called the client back. And the number on your website? It belongs to someone who left last year.</p>
+      <p class="lead">If this group chat feels familiar, keep scrolling. It gets better.</p>
     </div>
-    <ul class="pain__list reveal">
-      <li class="pain__item"><span>01</span>Calls lost on personal phones.</li>
-      <li class="pain__item"><span>02</span>“Wait, who's calling them back?”</li>
-      <li class="pain__item"><span>03</span>No idea how many calls you missed.</li>
-      <li class="pain__item"><span>04</span>A phone setup you've already outgrown.</li>
-    </ul>
+    <div class="chat reveal" aria-label="Example team chat about missed calls">
+      <div class="chat__head"><span class="chat__dot"></span>#team-general · 4 people</div>
+      <div class="bubble bubble--l" style="--d:0"><b>Aman</b>did anyone call the client back??</div>
+      <div class="bubble bubble--l" style="--d:1"><b>Sara</b>not me. I thought you did 😬</div>
+      <div class="bubble bubble--r" style="--d:2">wait, the sales line goes to Rahul's personal phone</div>
+      <div class="bubble bubble--l" style="--d:3"><b>Rahul</b>I'm on leave till Monday 💀</div>
+      <div class="bubble bubble--l" style="--d:4"><b>Aman</b>so we just… missed it?</div>
+      <div class="chat__typing" style="--d:5"><i></i><i></i><i></i></div>
+    </div>
   </div>
+  <div class="container"><a class="hook" href="#fix">Okay, so what's the fix? It lives in a tab <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section section--soft">
+<section class="section section--soft chapter" id="fix">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">One platform</span>
-      <h2 class="h2">One number. Every team. Any browser.</h2>
-      <p class="lead">Everything a business phone system does, without the phone. Set it up in an afternoon and change it whenever your business changes.</p>
+      <span class="chapter__num">Chapter 2</span>
+      <h2 class="h2">Meet your new favourite tab.</h2>
+      <p class="lead">Everything a business phone system does, minus the phone. One number for the team, an extension for everyone, and calls that land with the right person.</p>
     </div>
     <div class="grid grid--3">
-      <article class="pillar reveal">
+      <article class="pillar pillar--tint-a reveal">
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></div>
-        <h3>Business Phone</h3>
-        <p>Give every person and team a proper business line, and keep the number when people come and go.</p>
+        <h3>Your work number. Not your personal one.</h3>
+        <p>Every team gets a real business number and everyone gets an extension. Your personal number stays personal.</p>
         <ul class="check-list">
           <li>Business numbers included in every plan</li>
-          <li>Extensions and departments (Sales 101, Support 102)</li>
-          <li>Calls in the browser, with no hardware</li>
+          <li>Extensions and departments, like Sales 101 and Support 102</li>
+          <li>Call from the browser, with nothing to install</li>
         </ul>
         <a class="text-link" href="/business-phone">Explore Business Phone <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="pillar reveal">
+      <article class="pillar pillar--tint-b reveal">
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></div>
-        <h3>Call Flows &amp; IVR</h3>
-        <p>Decide exactly what happens when someone calls: by time of day, by menu choice, by team.</p>
+        <h3>Calls that know where to go.</h3>
+        <p>Menus, business hours, ring groups and queues send every caller to the right person. No more “let me transfer you… oops.”</p>
         <ul class="check-list">
-          <li>Drag-and-drop flow builder</li>
+          <li>Drag-and-drop call flow builder</li>
           <li>Business hours, menus, ring groups and queues</li>
-          <li>Test-call simulator before you publish</li>
+          <li>Voicemail that lands in your email</li>
         </ul>
         <a class="text-link" href="/call-flows">Explore Call Flows <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
-      <article class="pillar reveal">
+      <article class="pillar pillar--tint-c reveal">
         <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg></div>
-        <h3>Business SMS</h3>
-        <p>Text customers from your business number with templates that are checked before anything goes out.</p>
+        <h3>Texts that won't get you in trouble.</h3>
+        <p>Text customers from the business number using templates. Every template gets a safety check before anything goes out.</p>
         <ul class="check-list">
-          <li>Reusable message templates with placeholders</li>
+          <li>Reusable templates with placeholders</li>
           <li>Automatic safety check on every template</li>
           <li>Guided carrier registration (A2P)</li>
         </ul>
@@ -145,14 +154,15 @@
       </article>
     </div>
   </div>
+  <div class="container"><a class="hook" href="#playlist">Cool. But who decides where the calls go? You do <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section section--dark">
+<section class="section section--dark chapter" id="playlist">
   <div class="container split">
     <div class="reveal">
-      <span class="eyebrow">Call flow builder</span>
-      <h2 class="h2">Design how every call is answered. Drag, drop, publish.</h2>
-      <p class="lead">Build your call routing on a visual canvas, run a test call to hear it, then publish. Calls already in progress keep the old version, so changes never cut anyone off.</p>
+      <span class="chapter__num chapter__num--light">Chapter 3</span>
+      <h2 class="h2">Build your call flow like a playlist.</h2>
+      <p class="lead">Drag in the steps. Put them in order. Hit publish. If you can make a playlist, you can run your company's phone lines.</p>
       <div class="steps-tags">
         <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Business hours</span>
         <span><svg class="icon" aria-hidden="true"><use href="#i-hash"/></svg>IVR menu</span>
@@ -162,10 +172,11 @@
         <span><svg class="icon" aria-hidden="true"><use href="#i-transfer"/></svg>Forward</span>
         <span><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg>Message</span>
       </div>
-      <a class="btn btn--light" href="/call-flows">See the flow builder <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="big-quote">Test it before your customers do.</p>
+      <p>Run a test call in the builder and hear exactly what callers will hear. When you publish a change, calls already in progress keep the old version, so nobody gets cut off mid-sentence.</p>
     </div>
     <div class="builder reveal" aria-hidden="true">
-      <div class="builder__node builder__node--hot">Incoming call<small>Main line · Published version 4</small></div>
+      <div class="builder__node builder__node--hot">▶ Incoming call<small>Main line · Published version 4</small></div>
       <div class="builder__line"></div>
       <div class="builder__node">Menu: “Press 1 for Sales, 2 for Support, 3 for Accounts”<small>No answer after 5 seconds: repeat once</small></div>
       <div class="builder__line"></div>
@@ -177,129 +188,131 @@
       <div class="builder__test"><span>✓ Test call passed: caller pressed 2 and reached the Support queue</span></div>
     </div>
   </div>
+  <div class="container"><a class="hook hook--light" href="#day">So what does a normal day look like? Glad you asked <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section">
+<section class="section chapter" id="day">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Features</span>
-      <h2 class="h2">Small features. Big difference on every call.</h2>
+      <span class="chapter__num">Chapter 4</span>
+      <h2 class="h2">A day with NetherTech, hour by hour.</h2>
+      <p class="lead">No drama, no missed calls, no “sorry, wrong department.” Here's how a normal Tuesday goes.</p>
     </div>
-    <div class="grid grid--3">
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-browser"/></svg></div><div><h3>Browser calling</h3><p>Call from Chrome, Edge or any modern browser. No app to install.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div><div><h3>Business numbers</h3><p>Pick a local number at sign-up. More numbers come with every 3-user pack.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-hash"/></svg></div><div><h3>Extensions &amp; departments</h3><p>Every team gets its own extension, starting with General and 101.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></div><div><h3>Visual call flows</h3><p>Callers reach the right person the first time, day or night.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-voicemail"/></svg></div><div><h3>Voicemail to email</h3><p>After-hours messages land in your inbox, not in a black hole.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div><div><h3>Roles &amp; user groups</h3><p>Admins, supervisors and agents each see only what they need.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg></div><div><h3>Business SMS</h3><p>Send texts from approved templates, from your business number.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div><div><h3>Admin two-factor sign-in</h3><p>Admins confirm sign-in with an authenticator app.</p></div></div>
-      <div class="feature reveal"><div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></div><div><h3>Pay in INR or USD</h3><p>Razorpay for India, PayPal everywhere else. Clear invoices.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--soft" id="solutions">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Solutions</span>
-      <h2 class="h2">Built for how your team actually works.</h2>
-    </div>
-    <div data-tabs class="reveal">
-      <div class="tabs__list" role="tablist" aria-label="Solutions">
-        <button class="tabs__tab" role="tab" id="t-smb" aria-controls="p-smb" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>Small businesses</button>
-        <button class="tabs__tab" role="tab" id="t-sales" aria-controls="p-sales" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Sales</button>
-        <button class="tabs__tab" role="tab" id="t-support" aria-controls="p-support" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Support</button>
-        <button class="tabs__tab" role="tab" id="t-bpo" aria-controls="p-bpo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>BPOs &amp; call centres</button>
-        <button class="tabs__tab" role="tab" id="t-intl" aria-controls="p-intl" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>India–US teams</button>
-      </div>
-      <div class="tabs__panel" role="tabpanel" id="p-smb" aria-labelledby="t-smb">
-        <div><h3>Sound like a big company from day one.</h3><p>A real business number, a greeting, a menu and after-hours voicemail. Your customers hear a professional business, even if it's three of you and a laptop.</p><a class="text-link" href="/solutions#small-business">Small business solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="outcome"><h4>What you use</h4><ul class="check-list"><li>Starter plan: 3 users, 1 business number</li><li>Business hours and voicemail to email</li><li>A simple “press 1, press 2” menu</li></ul></div>
-      </div>
-      <div class="tabs__panel" role="tabpanel" id="p-sales" aria-labelledby="t-sales" hidden>
-        <div><h3>More conversations. Fewer lost leads.</h3><p>Route new enquiries straight to whoever is free on the sales team, and follow up by SMS from the same business number.</p><a class="text-link" href="/solutions#sales">Sales team solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="outcome"><h4>What you use</h4><ul class="check-list"><li>Ring groups that ring every rep at once</li><li>SMS follow-ups from approved templates</li><li>A dedicated sales number per pack</li></ul></div>
-      </div>
-      <div class="tabs__panel" role="tabpanel" id="p-support" aria-labelledby="t-support" hidden>
-        <div><h3>Every customer reaches the right person.</h3><p>Callers choose a department in your menu, wait in a queue instead of hearing an endless ring, and leave a voicemail when the team is offline.</p><a class="text-link" href="/solutions#support">Support team solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="outcome"><h4>What you use</h4><ul class="check-list"><li>IVR menus by department</li><li>Queues and ring groups</li><li>Voicemail emailed to the team</li></ul></div>
-      </div>
-      <div class="tabs__panel" role="tabpanel" id="p-bpo" aria-labelledby="t-bpo" hidden>
-        <div><h3>Add 10 agents today and 50 next month.</h3><p>Seats are added in packs of 3 from the dashboard, with no hardware to order. Roles and user groups keep supervisors and agents organised.</p><a class="text-link" href="/solutions#bpo">BPO solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="outcome"><h4>What you use</h4><ul class="check-list"><li>Enterprise plan: up to 48 users, 5 numbers per pack</li><li>Supervisor and agent roles, user groups</li><li>Audit log of every admin change</li></ul></div>
-      </div>
-      <div class="tabs__panel" role="tabpanel" id="p-intl" aria-labelledby="t-intl" hidden>
-        <div><h3>A US number for your team in India.</h3><p>Serve US customers with a local US business number while your team works from India. Pay in rupees with Razorpay, with GST on your invoice.</p><a class="text-link" href="/solutions#india-us">India–US solutions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="outcome"><h4>What you use</h4><ul class="check-list"><li>US local business numbers</li><li>Business hours set in your company's time zone</li><li>INR billing through Razorpay</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2 class="h2">Live in 4 steps. Coffee optional.</h2>
-    </div>
-    <ol class="steps">
-      <li class="step reveal"><h3>Pick a plan</h3><p>Choose Starter, Business or Enterprise and how many 3-user packs you need.</p></li>
-      <li class="step reveal"><h3>Grab a number</h3><p>Search for a business number. We hold it for you while you check out.</p></li>
-      <li class="step reveal"><h3>Pay securely</h3><p>Razorpay in INR for India, PayPal in USD everywhere else.</p></li>
-      <li class="step reveal"><h3>Verify and go live</h3><p>Upload your business documents. Carriers require it. Your number switches on once approved.</p></li>
+    <ol class="day">
+      <li class="day__item reveal"><time>9:00</time><div><h3>Open a tab. You're on.</h3><p>Sign in from your browser. Your extension is ready, wherever you're working today.</p></div></li>
+      <li class="day__item reveal"><time>10:30</time><div><h3>A customer presses 2.</h3><p>The menu sends them straight to Support. They never hear “please hold while I find someone.”</p></div></li>
+      <li class="day__item reveal"><time>13:15</time><div><h3>Lunch? Covered.</h3><p>A new lead calls Sales. The ring group rings the whole team, so whoever's free picks up.</p></div></li>
+      <li class="day__item reveal"><time>16:00</time><div><h3>Follow up by text.</h3><p>Send the lead an SMS from the business number using an approved template. Your personal number stays private.</p></div></li>
+      <li class="day__item reveal"><time>18:01</time><div><h3>Logged off. Still covered.</h3><p>Business hours are over, so after-hours callers go to voicemail and the message lands in the team's email.</p></div></li>
     </ol>
   </div>
+  <div class="container"><a class="hook" href="#boss">Love it? Now let's get your boss on board <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section section--dark">
+<section class="section section--soft chapter" id="boss">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="chapter__num">Chapter 5</span>
+      <h2 class="h2">The part you send to your boss.</h2>
+      <p class="lead">You'll use it every day. They'll sign off on it. Here's why everyone wins.</p>
+    </div>
+    <div class="versus reveal">
+      <div class="versus__col">
+        <h3><span class="versus__emoji" aria-hidden="true">😎</span>Why you'll love it</h3>
+        <ul class="check-list">
+          <li>Calls in a browser tab. No desk phone, no app.</li>
+          <li>Your own extension. Your personal number stays personal.</li>
+          <li>Callers arrive at the right person, already sorted.</li>
+          <li>After-hours voicemail goes to email, not your evening.</li>
+          <li>Build call flows like a playlist, and test them first.</li>
+        </ul>
+      </div>
+      <div class="versus__vs" aria-hidden="true">+</div>
+      <div class="versus__col versus__col--boss">
+        <h3><span class="versus__emoji" aria-hidden="true">💼</span>Why your boss will love it</h3>
+        <ul class="check-list">
+          <li>From ${{@lowPrice}} per user per month, with numbers and minutes included.</li>
+          <li>No hardware to buy. Add users in packs of 3 as you grow.</li>
+          <li>Admin two-factor sign-in and a full audit log.</li>
+          <li>Account data stored in India. INR billing with GST.</li>
+          <li>Roles for admins, supervisors and agents.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pitch reveal">
+      <div class="pitch__head">
+        <h3>Your ready-made pitch</h3>
+        <p>Copy it, paste it into Slack or email, and add your boss's name. Done.</p>
+      </div>
+      <pre class="pitch__text" data-pitch>Hi [boss's name],
+
+I found a phone system I think we should try: NetherTech.
+
+It runs in the browser, so there are no desk phones or hardware to buy. We'd get business numbers, an extension for each person, call menus and business hours, voicemail to email, and SMS from our business number.
+
+Plans start at ${{@lowPrice}} per user per month (sold in packs of 3 users) with numbers and calling minutes included. It bills in INR with GST, and admins get two-factor sign-in and an audit log.
+
+Pricing: {{site.baseUrl}}/pricing
+
+Can we take a look this week?</pre>
+      <div class="pitch__btns">
+        <button class="btn btn--primary" type="button" data-copy-pitch>Copy the pitch</button>
+        <a class="btn btn--secondary" data-mail-pitch href="mailto:">Email it</a>
+        <span class="pitch__done" data-copy-done role="status"></span>
+      </div>
+    </div>
+  </div>
+  <div class="container"><a class="hook" href="#safe">“But is it secure?” Your boss will ask. Here's the answer <span aria-hidden="true">↓</span></a></div>
+</section>
+
+<section class="section section--dark chapter" id="safe">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Security</span>
-      <h2 class="h2">Serious about your calls and your data.</h2>
+      <span class="chapter__num chapter__num--light">Chapter 6</span>
+      <h2 class="h2">The boring-but-important bit: your data's safe.</h2>
       <p class="lead">Business calls carry customer details. We built NetherTech so they stay protected, and so you can always see who changed what.</p>
     </div>
     <div class="trust reveal">
       <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><h3>Your data stays in India</h3><p>Account and verification data is stored in Mumbai.</p></div>
       <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><h3>Two-factor sign-in</h3><p>Admins confirm every sign-in with an authenticator app.</p></div>
       <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-audit"/></svg><h3>Every change logged</h3><p>An audit log records who changed what, and when.</p></div>
-      <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Your company, walled off</h3><p>Each company's data is isolated from every other company's.</p></div>
+      <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Your company, walled off</h3><p>Each company's data is kept separate from every other company's.</p></div>
       <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-sms"/></svg><h3>SMS checked first</h3><p>Message templates are screened before anything is sent.</p></div>
       <div class="trust__item"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg><h3>No card details stored</h3><p>Payments run through Razorpay and PayPal, never on our servers.</p></div>
     </div>
-    <p style="margin-top:28px"><a class="text-link" href="/security" style="color:#d9c2ff">Read about security <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
+  <div class="container"><a class="hook hook--light" href="#price">And the price? Probably less than you think <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section">
+<section class="section chapter" id="price">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2 class="h2">Simple pricing. No hardware. No surprises.</h2>
-      <p class="lead">Every plan is priced per user per month and sold in packs of 3 users, with calling minutes and business numbers included.</p>
+      <span class="chapter__num">Chapter 7</span>
+      <h2 class="h2">Priced per person. Sold in squads of 3.</h2>
+      <p class="lead">Every plan is per user per month and comes in packs of 3 users, with calling minutes and business numbers included. No hardware. No surprise setup fees.</p>
     </div>
     <div class="mini-plans reveal">
       {{@pricingTeaser}}
     </div>
-    <p style="margin-top:24px"><a class="text-link" href="/pricing">Compare plans and work out your price <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p style="margin-top:24px"><a class="text-link" href="/pricing">Work out your team's exact price <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
+  <div class="container"><a class="hook" href="#faq">Still got questions? Fair. Quick answers below <span aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="section section--soft">
+<section class="section section--soft chapter" id="faq">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">FAQs</span>
+      <span class="chapter__num">The fine print, but readable</span>
       <h2 class="h2">Questions? Straight answers.</h2>
     </div>
     <div class="faq">
       <details class="faq-item"><summary>What is a cloud phone system?</summary><div class="faq-a"><p>A cloud phone system (also called a cloud PBX or virtual phone system) gives your business phone numbers, extensions and call routing over the internet instead of through phone lines and desk phones. With NetherTech, your team makes and takes business calls in a web browser, and an admin manages everything from one dashboard.</p></div></details>
       <details class="faq-item"><summary>How much does NetherTech cost?</summary><div class="faq-a"><p>Plans start at ${{@lowPrice}} per user per month (Starter) and go up to ${{@highPrice}} per user per month (Enterprise). Users are sold in packs of 3, and each pack includes business numbers and calling minutes. Indian customers pay in rupees through Razorpay, with GST added; customers elsewhere pay in US dollars through PayPal.</p></div></details>
       <details class="faq-item"><summary>Do I need desk phones or an app?</summary><div class="faq-a"><p>No. NetherTech runs in a modern web browser such as Chrome or Edge, so all you need is a computer, an internet connection and a headset. Desktop and mobile apps are on our roadmap.</p></div></details>
-      <details class="faq-item"><summary>Why do I have to verify my business?</summary><div class="faq-a"><p>Phone carriers require every business that uses their numbers to be verified. You pay at checkout and your chosen number is reserved for you. You then have 30 days to upload your documents. Your number goes live once the carrier approves, and if your verification is rejected you get a full refund.</p></div></details>
-      <details class="faq-item"><summary>Can my team in India use a US business number?</summary><div class="faq-a"><p>Yes. Calling between India and the US is one of the main uses NetherTech is built for. You can pick a US local number at sign-up and have it answered by your team wherever they work.</p></div></details>
-      <details class="faq-item"><summary>Is there a free trial?</summary><div class="faq-a"><p>There is no free trial, because every account uses real phone numbers that carriers must verify. If you would like to see NetherTech before you buy, <a href="/contact">talk to sales</a> and we'll walk you through it.</p></div></details>
+      <details class="faq-item"><summary>Why do we have to verify our business?</summary><div class="faq-a"><p>Phone carriers require every business that uses their numbers to be verified. You pay at checkout and your chosen number is reserved for you. You then have 30 days to upload your documents. Your number goes live once the carrier approves, and if your verification is rejected you get a full refund.</p></div></details>
+      <details class="faq-item"><summary>Can our team in India use a US business number?</summary><div class="faq-a"><p>Yes. Calling between India and the US is one of the main uses NetherTech is built for. You can pick a US local number at sign-up and have it answered by your team wherever they work.</p></div></details>
+      <details class="faq-item"><summary>Is there a free trial?</summary><div class="faq-a"><p>There is no free trial, because every account uses real phone numbers that carriers must verify. If you'd like to see NetherTech before you buy, <a href="/contact">talk to sales</a> and we'll walk you through it.</p></div></details>
     </div>
-    <p class="center" style="margin-top:28px"><a class="text-link" href="/faq">See all FAQs <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -307,12 +320,12 @@
   <div class="container">
     <div class="cta-band reveal">
       <div>
-        <h2>Your next customer is about to call. Be ready.</h2>
-        <p>Pick a plan, choose your number and start taking business calls from your browser.</p>
+        <h2>Your next customer is about to call. Pick up like a pro.</h2>
+        <p>Choose a plan, grab your number and take business calls from a browser tab. Or send this page to your boss and let them do the paperwork.</p>
       </div>
       <div class="cta-band__btns">
         <a class="btn btn--light" href="/pricing">See pricing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost-light" href="/contact">Talk to sales</a>
+        <a class="btn btn--ghost-light" href="#boss">Send to my boss</a>
       </div>
     </div>
   </div>
