@@ -1,0 +1,145 @@
+// NetherTech marketing site builder. No dependencies: run `node build.mjs`.
+// Reads src/pages/*.html, wraps each in src/partials, fills {{tokens}} from site.json,
+// and writes the finished static pages to the repository root (the Hostinger document root).
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const site = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'));
+const partial = (name) => readFileSync(join(root, 'src/partials', `${name}.html`), 'utf8');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const lookup = (path, ctx) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx);
+
+const numbersText = (p) => `${p.numbersPerPack} business number${p.numbersPerPack > 1 ? 's' : ''} per 3 users`;
+
+// Helpers usable in pages as {{@name}}.
+const helpers = {
+  pricingCards() {
+    return site.plans.map((p) => `
+      <article class="plan${p.recommended ? ' plan--featured' : ''}">
+        ${p.recommended ? '<span class="plan__flag">Most popular</span>' : ''}
+        <h3 class="plan__name">${esc(p.name)}</h3>
+        <p class="plan__tagline">${esc(p.tagline)}</p>
+        <p class="plan__price"><span class="plan__currency">$</span><span class="plan__amount">${p.price}</span><span class="plan__per">per user / month</span></p>
+        <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${site.signupUrl}?plan=${p.code}">Get ${esc(p.name)}</a>
+        <ul class="check-list">
+          <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
+          <li><strong>${p.minutes} minutes</strong> per user / month</li>
+          <li><strong>${numbersText(p)}</strong></li>
+          <li>Visual call flows and IVR</li>
+          <li>Extensions, departments and user groups</li>
+          <li>Business SMS with approved templates</li>
+          <li>Admin two-factor sign-in and audit log</li>
+        </ul>
+      </article>`).join('\n');
+  },
+  pricingTeaser() {
+    return site.plans.map((p) => `
+      <a class="mini-plan${p.recommended ? ' mini-plan--featured' : ''}" href="/pricing#${p.code}">
+        <span class="mini-plan__name">${esc(p.name)}${p.recommended ? ' <span class="badge badge--brand">Popular</span>' : ''}</span>
+        <span class="mini-plan__price">$${p.price}<small>/user/mo</small></span>
+        <span class="mini-plan__meta">${p.minutes} min per user · ${numbersText(p)}</span>
+      </a>`).join('\n');
+  },
+  plansJson() {
+    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers }))));
+  },
+  contactLines() {
+    const out = [];
+    if (site.contact.phone) out.push(`<li><span class="contact-line__label">Call sales</span><a href="tel:${esc(site.contact.phoneHref || site.contact.phone)}">${esc(site.contact.phone)}</a></li>`);
+    if (site.contact.email) out.push(`<li><span class="contact-line__label">Email</span><a href="mailto:${esc(site.contact.email)}">${esc(site.contact.email)}</a></li>`);
+    out.push(`<li><span class="contact-line__label">Existing customers</span><a href="${site.loginUrl}">Log in to your dashboard</a></li>`);
+    return `<ul class="contact-lines">${out.join('')}</ul>`;
+  },
+  headerPhone() {
+    return site.contact.phone ? `<a class="nav__phone" href="tel:${esc(site.contact.phoneHref || site.contact.phone)}">${esc(site.contact.phone)}</a>` : '';
+  },
+  lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
+  highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
+};
+
+function fill(text, ctx) {
+  return text
+    .replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => fill(partial(n), ctx))
+    .replace(/\{\{@(\w+)\}\}/g, (_, n) => {
+      if (!helpers[n]) throw new Error(`Unknown helper @${n}`);
+      return helpers[n]();
+    })
+    .replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => {
+      const v = lookup(p, ctx);
+      if (v === undefined) throw new Error(`Unknown token ${m}`);
+      return String(v);
+    });
+}
+
+function faqSchema(body) {
+  const items = [...body.matchAll(/<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)];
+  if (!items.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(([, q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })),
+  };
+}
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${site.baseUrl}/#organization`,
+  name: site.name,
+  url: `${site.baseUrl}/`,
+  logo: `${site.baseUrl}/assets/img/logo.png`,
+  slogan: site.tagline,
+  description: 'NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.',
+  ...(site.contact.email || site.contact.phone
+    ? { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', ...(site.contact.email && { email: site.contact.email }), ...(site.contact.phone && { telephone: site.contact.phone }) } }
+    : {}),
+};
+
+const pages = readdirSync(join(root, 'src/pages')).filter((f) => f.endsWith('.html'));
+const sitemap = [];
+for (const file of pages) {
+  const raw = readFileSync(join(root, 'src/pages', file), 'utf8');
+  const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
+  if (!m) throw new Error(`${file}: missing <!--meta {...} --> header`);
+  const meta = JSON.parse(m[1]);
+  const body = fill(raw.slice(m[0].length), { site, page: meta });
+  const url = `${site.baseUrl}${meta.path}`;
+
+  const graph = [organization, { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, isPartOf: { '@id': `${site.baseUrl}/#website` }, publisher: { '@id': `${site.baseUrl}/#organization` } }];
+  if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, publisher: { '@id': `${site.baseUrl}/#organization` } });
+  if (meta.path !== '/' && meta.crumb) {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` },
+      { '@type': 'ListItem', position: 2, name: meta.crumb, item: url },
+    ] });
+  }
+  if (meta.product) {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      name: 'NetherTech Business Phone',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Cloud PBX',
+      operatingSystem: 'Web browser',
+      url: `${site.baseUrl}/pricing`,
+      publisher: { '@id': `${site.baseUrl}/#organization` },
+      offers: site.plans.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: `${site.baseUrl}/pricing#${p.code}`, description: `Per user per month. ${p.users}, ${p.minutes} minutes per user, ${numbersText(p)}.` })),
+    });
+  }
+  const faq = faqSchema(body);
+  if (faq) graph.push(faq);
+
+  let html = fill(partial('layout'), { site, page: { ...meta, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
+  if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
+  writeFileSync(join(root, meta.out), html);
+  if (!meta.noindex) sitemap.push(url);
+  console.log(`built ${meta.out}`);
+}
+
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.sort().map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+console.log('built sitemap.xml');

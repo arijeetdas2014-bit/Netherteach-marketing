@@ -1,0 +1,17 @@
+# NetherTech
+
+> NetherTech is a browser-based cloud phone system (cloud PBX) for businesses. Teams get business phone numbers, extensions and departments, visual call flows (IVR menus, business hours, ring groups, queues, voicemail to email) and business SMS from approved templates, all managed from one web dashboard. Plans cost $25 (Starter), $49 (Business) or $99 (Enterprise) per user per month, sold in packs of 3 users, with business numbers and calling minutes included. Customers in India pay in INR through Razorpay; others pay in USD through PayPal. Account data is stored in India (Mumbai).
+
+## Key pages
+
+- [Home](https://netherteach.com/): what NetherTech is and who it is for
+- [Pricing](https://netherteach.com/pricing): plans, prices, included numbers and minutes, pricing FAQs
+- [Contact](https://netherteach.com/contact): talk to sales or get support
+
+## Facts
+
+- Product: cloud phone system that runs in a web browser; no desk phones or apps required
+- Plans: Starter $25/user/month (3 users, 2,000 minutes per user, 1 number per 3-user pack); Business $49 (3 to 9 users, 5,000 minutes, 2 numbers per pack); Enterprise $99 (3 to 48 users, 10,000 minutes, 5 numbers per pack)
+- Sign-up: choose a plan, pick a number, pay, then complete carrier business verification (KYC) within 30 days; full refund if verification is rejected
+- Security: admin two-factor sign-in, audit log, per-company data isolation, account data stored in Mumbai, India
+- Dashboard: https://dashboard.netherteach.com

@@ -1,0 +1,48 @@
+<!--meta {
+  "title": "Contact NetherTech | Talk to Sales or Get Support",
+  "description": "Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.",
+  "path": "/contact",
+  "out": "contact.html",
+  "nav": "contact",
+  "crumb": "Contact",
+  "bodyClass": "page-contact"
+} -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1 class="display">Talk to a human. <span class="grad-text">Yes, really.</span></h1>
+    <p class="lead">Questions about plans, numbers or moving your business line to NetherTech? Send us a message and a real person will reply within one business day.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:32px">
+  <div class="container contact">
+    <div>
+      <h2 class="h3">Ways to reach us</h2>
+      {{@contactLines}}
+      <h2 class="h3">What we can help with</h2>
+      <ul class="check-list">
+        <li>Choosing the right plan and team size</li>
+        <li>Which business numbers are available for your country</li>
+        <li>Setting up call flows, menus and ring groups</li>
+        <li>Business verification and what documents you need</li>
+        <li>Billing in INR or USD, and GST invoices</li>
+      </ul>
+    </div>
+    <form class="form" action="/contact.php" method="post" data-contact-form novalidate>
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100"></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+      <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" maxlength="150"></div>
+      <div class="field"><label for="f-phone">Phone (with country code)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+      <div class="field"><label for="f-size">Team size</label>
+        <select id="f-size" name="team_size"><option value="">Choose…</option><option>1 to 3</option><option>4 to 9</option><option>10 to 24</option><option>25 to 48</option><option>More than 48</option></select></div>
+      <div class="field"><label for="f-topic">I'd like to</label>
+        <select id="f-topic" name="topic"><option>Talk to sales</option><option>Book a demo</option><option>Get help with my account</option><option>Something else</option></select></div>
+      <div class="field full"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required maxlength="3000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="form__status" data-form-status hidden role="status"></p>
+      <div class="full"><button class="btn btn--primary" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <p class="form__fine">We'll use your details only to reply to this message. See our <a href="/privacy">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</section>

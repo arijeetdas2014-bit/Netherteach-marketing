@@ -1,0 +1,134 @@
+<!--meta {
+  "title": "Pricing | NetherTech Cloud Phone System Plans from $25 per User",
+  "description": "NetherTech cloud phone system pricing: Starter $25, Business $49 and Enterprise $99 per user per month, sold in packs of 3 users with business numbers and calling minutes included. Pay in INR or USD.",
+  "path": "/pricing",
+  "out": "pricing.html",
+  "nav": "pricing",
+  "crumb": "Pricing",
+  "product": true,
+  "bodyClass": "page-pricing"
+} -->
+<section class="page-hero">
+  <div class="container center">
+    <span class="eyebrow">Pricing</span>
+    <h1 class="display">Pick a plan. <span class="grad-text">Start calling today.</span></h1>
+    <p class="lead" style="margin-inline:auto">Every plan is priced per user per month and sold in packs of 3 users. Business numbers and calling minutes come with every pack. No hardware, no setup fees.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="plans">
+      {{@pricingCards}}
+    </div>
+    <p class="note center" style="margin-top:28px">Prices in US dollars, per user per month, before tax. Customers in India pay in rupees through Razorpay, converted at the day's rate, with GST and a payment processing fee added at checkout. Customers elsewhere pay in US dollars through PayPal.</p>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Price calculator</span>
+      <h2 class="h2">What will my team pay?</h2>
+      <p class="lead">Choose a plan and your team size. Users are added in packs of 3.</p>
+    </div>
+    <div class="calc" data-calc data-plans="{{@plansJson}}">
+      <div class="calc__inputs">
+        <div>
+          <span class="calc__label" id="calc-plan">Plan</span>
+          <div class="seg" role="group" aria-labelledby="calc-plan">
+            <button type="button" data-plan="starter" aria-pressed="false">Starter</button>
+            <button type="button" data-plan="business" aria-pressed="true">Business</button>
+            <button type="button" data-plan="enterprise" aria-pressed="false">Enterprise</button>
+          </div>
+        </div>
+        <div>
+          <span class="calc__label" id="calc-users">Team size</span>
+          <div class="stepper" role="group" aria-labelledby="calc-users">
+            <button type="button" data-minus aria-label="3 fewer users">−</button>
+            <output data-users aria-live="polite">3 users</output>
+            <button type="button" data-plus aria-label="3 more users">+</button>
+          </div>
+          <p class="calc__hint" data-hint></p>
+        </div>
+      </div>
+      <div class="calc__result">
+        <h3>Your monthly price on <span data-plan-name>Business</span></h3>
+        <p class="calc__total"><span data-total>$147</span> <small>/ month</small></p>
+        <ul class="calc__lines">
+          <li><span>Price</span><b data-rate></b></li>
+          <li><span>User packs</span><b data-packs></b></li>
+          <li><span>Business numbers</span><b data-numbers></b></li>
+        </ul>
+        <a class="btn btn--light" data-cta data-base="{{site.signupUrl}}" href="{{site.signupUrl}}"><span>Get Business</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="note" style="color:#a9a2c6;margin:14px 0 0">Before tax. INR price is shown at checkout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Compare plans</span>
+      <h2 class="h2">Every plan, side by side.</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col">Plan details</th><th scope="col">Starter</th><th scope="col">Business</th><th scope="col">Enterprise</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price per user / month</th><td>$25</td><td>$49</td><td>$99</td></tr>
+          <tr><th scope="row">Team size</th><td>3 users</td><td>3 to 9 users</td><td>3 to 48 users</td></tr>
+          <tr><th scope="row">Calling minutes per user / month</th><td>2,000</td><td>5,000</td><td>10,000</td></tr>
+          <tr><th scope="row">Business numbers per 3-user pack</th><td>1</td><td>2</td><td>5</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="4">Calling and routing</th></tr>
+          <tr><th scope="row">Browser calling</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Extensions and departments</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Visual call flows and IVR menus</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Business hours, ring groups and queues</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Voicemail to email</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="4">Messaging</th></tr>
+          <tr><th scope="row">Business SMS from approved templates</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="4">Admin and security</th></tr>
+          <tr><th scope="row">Admin, supervisor and agent roles</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">User groups</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Admin two-factor sign-in</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Audit log</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Pricing FAQs</span>
+      <h2 class="h2">Good questions about money.</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item"><summary>How much does a NetherTech business phone system cost?</summary><div class="faq-a"><p>NetherTech costs ${{@lowPrice}} to ${{@highPrice}} per user per month, depending on the plan: Starter is $25, Business is $49 and Enterprise is $99. Users are sold in packs of 3, so a team of 6 on the Business plan pays $294 per month before tax.</p></div></details>
+      <details class="faq-item"><summary>Why are users sold in packs of 3?</summary><div class="faq-a"><p>Every plan is built around teams, so users come in packs of 3. Each pack also adds business numbers: 1 on Starter, 2 on Business and 5 on Enterprise. If you need 4 users, you buy 2 packs (6 users).</p></div></details>
+      <details class="faq-item"><summary>Do I pay in rupees or dollars?</summary><div class="faq-a"><p>Customers in India pay in rupees through Razorpay. The US dollar price is converted at the day's exchange rate, and GST and a payment processing fee are added at checkout. Customers outside India pay in US dollars through PayPal.</p></div></details>
+      <details class="faq-item"><summary>Are business numbers included?</summary><div class="faq-a"><p>Yes. Each 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise. You choose one number at checkout and the rest after your business is verified.</p></div></details>
+      <details class="faq-item"><summary>Can I change my plan later?</summary><div class="faq-a"><p>Yes. Admins can change the plan and the number of user packs from Billing in the dashboard. An upgrade applies straight away, and you pay only the difference for the rest of the billing period.</p></div></details>
+      <details class="faq-item"><summary>What happens if my business verification is rejected?</summary><div class="faq-a"><p>You get a full refund. Your number is reserved, not bought from the carrier, until your verification is approved, so nothing is lost if it doesn't go through.</p></div></details>
+      <details class="faq-item"><summary>Is there a free trial?</summary><div class="faq-a"><p>No. Every account uses real phone numbers that carriers must verify, so there is no free trial. <a href="/contact">Talk to sales</a> for a walkthrough before you buy.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Not sure which plan fits?</h2>
+        <p>Tell us about your team and we'll recommend the right plan and number setup.</p>
+      </div>
+      <div class="cta-band__btns">
+        <a class="btn btn--light" href="/contact">Talk to sales <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost-light" href="{{site.signupUrl}}">Create an account</a>
+      </div>
+    </div>
+  </div>
+</section>
