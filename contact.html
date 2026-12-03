@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Contact NetherTech | Talk to Sales or Get Support</title>
+<meta name="description" content="Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/contact">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Contact NetherTech | Talk to Sales or Get Support">
+<meta property="og:description" content="Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.">
+<meta property="og:url" content="https://netherteach.com/contact">
+<meta property="og:image" content="https://netherteach.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard."},{"@type":"WebPage","@id":"https://netherteach.com/contact#webpage","url":"https://netherteach.com/contact","name":"Contact NetherTech | Talk to Sales or Get Support","description":"Talk to the NetherTech team about a cloud phone system for your business. Ask about plans, numbers and setup, or get help with your account.","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://netherteach.com/contact"}]}]}</script>
+</head>
+<body class="page-contact">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="150" height="21">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="150" height="21">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/#product" data-nav="product">Product</a>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/blog/" data-nav="blog">Blog</a>
+      <a href="/contact" data-nav="contact" aria-current="page">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1 class="display">Talk to a human. <span class="serif">Yes, really.</span></h1>
+    <p class="lead">Questions about plans, numbers or moving your business line to NetherTech? Send us a message and a real person will reply within one business day.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:32px">
+  <div class="container contact">
+    <div>
+      <h2 class="h3">Ways to reach us</h2>
+      <ul class="contact-lines"><li><span class="contact-line__label">Existing customers</span><a href="https://dashboard.netherteach.com/login">Log in to your dashboard</a></li></ul>
+      <h2 class="h3">What we can help with</h2>
+      <ul class="check-list">
+        <li>Choosing the right plan and team size</li>
+        <li>Which business numbers are available for your country</li>
+        <li>Setting up call flows, menus and ring groups</li>
+        <li>Business verification and what documents you need</li>
+        <li>Billing in INR or USD, and GST invoices</li>
+      </ul>
+    </div>
+    <form class="form" action="/contact.php" method="post" data-contact-form novalidate>
+      <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100"></div>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+      <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" maxlength="150"></div>
+      <div class="field"><label for="f-phone">Phone (with country code)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+      <div class="field"><label for="f-size">Team size</label>
+        <select id="f-size" name="team_size"><option value="">Choose…</option><option>1 to 3</option><option>4 to 9</option><option>10 to 24</option><option>25 to 48</option><option>More than 48</option></select></div>
+      <div class="field"><label for="f-topic">I'd like to</label>
+        <select id="f-topic" name="topic"><option>Talk to sales</option><option>Book a demo</option><option>Get help with my account</option><option>Something else</option></select></div>
+      <div class="field full"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required maxlength="3000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="form__status" data-form-status hidden role="status"></p>
+      <div class="full"><button class="btn btn--primary" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <p class="form__fine">We'll use your details only to reply to this message. See our <a href="/privacy">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/#product">Business Phone</a><a href="/#how-it-works">Call Flows &amp; IVR</a><a href="/#product">Business SMS</a><a href="/pricing">Pricing</a></div>
+      <div><h2>Learn</h2><a href="/blog/">Blog</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/blog/how-to-set-up-an-ivr-menu">Set up an IVR menu</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="/pricing#faq">FAQs</a></div>
+      <div><h2>Account</h2><a href="https://dashboard.netherteach.com/login">Log in</a><a href="https://dashboard.netherteach.com/signup">Create account</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™ All rights reserved.</span><span>Made for teams who'd rather not miss a call.</span></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v=3" defer></script>
+</body>
+</html>

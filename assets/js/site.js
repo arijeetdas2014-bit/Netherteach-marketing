@@ -1,0 +1,253 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Theme: follows the device until the visitor picks one ---------- */
+  const toggle = $('[data-theme-toggle]');
+  const label = $('[data-theme-label]');
+  const sysQuery = window.matchMedia('(prefers-color-scheme: light)');
+  const saved = () => { try { return localStorage.getItem('nt-theme'); } catch { return null; } };
+  const paint = (t) => {
+    root.setAttribute('data-theme', t);
+    if (label) label.textContent = t === 'dark' ? 'Dark' : 'Light';
+    if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  paint(root.getAttribute('data-theme') || 'dark');
+  sysQuery.addEventListener?.('change', (e) => { if (!saved()) paint(e.matches ? 'light' : 'dark'); });
+  if (toggle) toggle.addEventListener('click', (ev) => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('nt-theme', next); } catch {}
+    if (!document.startViewTransition || reduced) { paint(next); return; }
+    const r = toggle.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => paint(next));
+    vt.ready.then(() => {
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.6,.05,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  });
+
+  /* ---------- Mobile nav ---------- */
+  const nav = $('[data-nav]'), navBtn = $('[data-nav-toggle]');
+  if (nav && navBtn) navBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  /* ---------- Scale fixed-size scenes to their container ---------- */
+  const stages = $$('[data-stage]');
+  const fit = () => stages.forEach((st) => {
+    const wrap = st.parentElement, w = +st.dataset.w;
+    st.style.transform = `scale(${wrap.clientWidth / w})`;
+  });
+  fit();
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); stages.forEach((s) => ro.observe(s.parentElement)); }
+  else addEventListener('resize', fit);
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  $$('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+  /* Run an animation loop only while its element is on screen */
+  const loop = (el, tick) => {
+    if (!el) return;
+    let on = false, raf = 0, t0 = performance.now(), paused = 0;
+    const frame = (now) => { tick((now - t0) / 1000); raf = requestAnimationFrame(frame); };
+    const start = () => { if (on) return; on = true; t0 = performance.now() - paused * 1000; raf = requestAnimationFrame(frame); };
+    const stop = () => { if (!on) return; on = false; paused = (performance.now() - t0) / 1000; cancelAnimationFrame(raf); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '100px' }).observe(el);
+    else start();
+    if (reduced) { tick(3); stop(); }
+  };
+  const ease = (u) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+  const path = (K, t) => {
+    for (let i = 0; i < K.length - 1; i++) {
+      const [t0, x0, y0] = K[i], [t1, x1, y1] = K[i + 1];
+      if (t >= t0 && t <= t1) { const u = ease(t1 === t0 ? 1 : (t - t0) / (t1 - t0)); return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]; }
+    }
+    return [K[0][1], K[0][2]];
+  };
+  const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+
+  /* ---------- Hero: live dashboard on the MacBook ---------- */
+  const ld = $('[data-livedesk]');
+  if (ld) {
+    const q = (k) => $(`[data-ld-${k}]`, ld);
+    const ptr = $('[data-pointer]', ld), ring = q('ring'), call = q('call'), rows = q('rows');
+    const K = [[0, 560, 430], [0.7, 560, 430], [1.6, 832, 205], [2.0, 832, 205], [3.0, 520, 400], [5.6, 520, 400], [6.4, 1004, 208], [6.9, 1004, 208], [7.8, 620, 470], [8.6, 620, 470], [9.4, 832, 205], [9.8, 832, 205], [10.8, 480, 330], [12.0, 480, 330], [12.8, 1004, 208], [13.3, 1004, 208], [14, 560, 430]];
+    const presses = [[1.6, 1.85], [6.4, 6.65], [9.4, 9.65], [12.8, 13.05]];
+    const C = [{ ini: 'JM', caller: '+1 (555) 014-7781', team: 'SALES', route: 'Menu → 1 Sales', len: '4m 51s' }, { ini: 'AL', caller: '+1 (555) 014-3320', team: 'SUPPORT', route: 'Menu → 2 Support · Queue', len: '5m 06s' }];
+    const base = [['Ankit · Ext 104', 'Internal call', 'Priya · 101', '1m 05s'], ['+1 (555) 014-9902', 'Ring group · Sales', 'Dev · 103', '12m 40s'], ['+1 (555) 014-6610', 'Closed → Voicemail', 'Emailed', '0m 48s'], ['+91 98xxx xx210', 'Outbound', 'Priya · 101', '2m 18s'], ['+1 (555) 014-1185', 'Menu → 3 Forward', 'Accounts mobile', '4m 02s']];
+    let last = '';
+    loop(ld, (T) => {
+      const t = T % 14;
+      const [x, y] = path(K, t);
+      ptr.style.transform = `translate(${x}px,${y}px)`;
+      const pressing = presses.some(([a, b]) => t >= a && t < b);
+      ptr.classList.toggle('press', pressing);
+      const r1 = t >= 0.3 && t < 1.85, o1 = t >= 1.85 && t < 6.65, r2 = t >= 8 && t < 9.65, o2 = t >= 9.65 && t < 13.05;
+      const c = r2 || o2 ? C[1] : C[0];
+      const secs = o1 ? 252 + Math.floor(t - 1.85) : o2 ? 64 + Math.floor(t - 9.65) : 0;
+      ring.classList.toggle('show', r1 || r2); call.classList.toggle('show', o1 || o2);
+      q('ini').textContent = q('ini2').textContent = c.ini;
+      q('caller').textContent = q('caller2').textContent = c.caller;
+      q('team').textContent = 'INCOMING · ' + c.team; q('route').textContent = c.route; q('route2').textContent = 'Connected · ' + c.route;
+      q('timer').textContent = mmss(secs);
+      q('ans').classList.toggle('press-btn', pressing && (r1 || r2)); q('end').classList.toggle('press-btn', pressing && (o1 || o2));
+      const busy = o1 || o2, st = q('status');
+      st.textContent = busy ? '● On a call' : '● Available'; st.classList.toggle('busy', busy);
+      q('answered').textContent = 46 + (t >= 1.85) + (t >= 9.65); q('queue').textContent = r2 ? 1 : 0;
+      const list = [];
+      if (o2 || t >= 13.05) list.push([C[1].caller, C[1].route, 'Priya · 101', o2 ? '● Live ' + mmss(secs) : C[1].len, o2]);
+      if (o1 || t >= 6.65) list.push([C[0].caller, C[0].route, 'Priya · 101', o1 ? '● Live ' + mmss(secs) : C[0].len, o1]);
+      base.forEach((b) => list.push([...b, false]));
+      const html = list.slice(0, 7).map((r) => `<div class="app-row${r[4] ? ' live' : ''}"><b>${r[0]}</b><span class="r2">${r[1]}</span><span>${r[2]}</span><span class="r4">${r[3]}</span></div>`).join('');
+      if (html !== last) { rows.innerHTML = html; last = html; }
+    });
+  }
+
+  /* ---------- Story: words light up in sequence ---------- */
+  const story = $('[data-story]');
+  if (story) {
+    const ws = $$('.w', story);
+    loop(story, (T) => {
+      const t = T % 9, n = ws.length;
+      ws.forEach((w, i) => { const a = i * 0.09; w.classList.toggle('lit', t >= a && t < a + 6.5); });
+      if (reduced) ws.forEach((w) => w.classList.add('lit'));
+      void n;
+    });
+  }
+
+  /* ---------- Phone: highlight the step that matches the screen ---------- */
+  const phone = $('[data-phone]'), steps = $$('[data-pstep]');
+  if (phone && steps.length) loop(phone, () => {
+    const anim = phone.getAnimations ? phone.getAnimations()[0] : null;
+    const p = anim && anim.currentTime != null ? (anim.currentTime % 12000) / 12000 : 0;
+    const i = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  });
+
+  /* ---------- Drag-and-drop flow builder ---------- */
+  const fb = $('[data-flowbuild]');
+  if (fb) {
+    const q = (k) => $(`[data-fb-${k}]`, fb);
+    const ptr = $('[data-pointer]', fb), ghost = q('ghost');
+    const K = [[0, 1080, 780], [0.8, 174, 322], [1.0, 174, 322], [2.0, 800, 418], [2.4, 800, 418], [3.0, 174, 374], [3.2, 174, 374], [4.2, 800, 518], [4.6, 800, 518], [5.2, 174, 426], [5.4, 174, 426], [6.4, 620, 638], [6.9, 620, 638], [7.5, 174, 530], [7.7, 174, 530], [8.7, 1100, 418], [9.1, 1100, 418], [9.9, 1270, 240], [10.4, 1270, 240], [11.4, 1180, 640], [16, 1080, 780]];
+    const drags = [[1.0, 2.0, 'Business hours'], [3.2, 4.2, 'Menu (IVR)'], [5.4, 6.4, 'Ring group'], [7.7, 8.7, 'Voicemail']];
+    const presses = [[0.8, 1.0], [3.0, 3.2], [5.2, 5.4], [7.5, 7.7], [9.9, 10.15]];
+    const drops = [2.0, 4.2, 6.4, 8.7];
+    const steps = [[0, 'STEP 1 OF 5', 'Drag “Business hours” onto the canvas.'], [2.4, 'STEP 2 OF 5', 'Drop a menu: press 1 for Sales, 2 for Support.'], [4.6, 'STEP 3 OF 5', 'Add a ring group so the whole Sales team rings.'], [6.9, 'STEP 4 OF 5', 'After hours? Send callers to voicemail.'], [9.1, 'STEP 5 OF 5', 'Hit Publish. That\'s it.'], [10.6, 'DONE IN ABOUT 10 SECONDS', 'Live. Every call now follows your flow.']];
+    loop(fb, (T) => {
+      const t = T % 16;
+      const [x, y] = path(K, t);
+      ptr.style.transform = `translate(${x}px,${y}px)`;
+      ptr.classList.toggle('press', presses.some(([a, b]) => t >= a && t < b));
+      const d = drags.find(([a, b]) => t >= a && t < b);
+      ghost.classList.toggle('hide', !d);
+      if (d) { ghost.style.left = x - 100 + 'px'; ghost.style.top = y - 28 + 'px'; q('ghost-title').textContent = d[2]; }
+      const alive = t < 15.8;
+      drops.forEach((a, i) => {
+        const n = q('n' + (i + 1));
+        n.classList.toggle('hide', !(t >= a && alive));
+        n.classList.toggle('pop', t >= a && t - a < 0.18);
+        q('w' + (i + 1)).style.strokeDashoffset = alive ? Math.max(0, 1 - Math.max(0, (t - a) / 0.45)) : 1;
+      });
+      q('t2').classList.toggle('on', t >= 4.6 && alive); q('t3').classList.toggle('on', t >= 6.9 && alive); q('t4').classList.toggle('on', t >= 9.1 && alive);
+      const live = t >= 10.6 && t < 15.6;
+      q('bolts').classList.toggle('on', live); q('live').classList.toggle('show', live);
+      const pub = q('pub');
+      pub.textContent = t >= 10.0 && t < 10.6 ? 'Publishing…' : live ? 'Published ✓' : 'Publish';
+      pub.classList.toggle('press', t >= 9.9 && t < 10.15); pub.classList.toggle('live', live);
+      const b = q('badge'); b.textContent = live ? '● Live' : 'Draft'; b.classList.toggle('live', live);
+      const s = steps.filter((s) => t >= s[0]).pop() || steps[0];
+      q('stepno').textContent = s[1]; q('caption').textContent = s[2];
+      q('progress').style.width = Math.min(100, (t / 10.6) * 100) + '%';
+    });
+  }
+
+  /* ---------- PBX map: cycle example calls and light up their route ---------- */
+  const pbx = $('[data-pbx-root]');
+  if (pbx) {
+    const S = [
+      ['+1 (415) 555-0142 called Main line → open → pressed 2 → Support queue → Sara answered', ['a1', 'b', 'c1', 'd2', 'e2']],
+      ['+1 (212) 555-0193 called Sales line → open → pressed 1 → Sales ring group → Priya answered', ['a2', 'b', 'c1', 'd1', 'e1']],
+      ['+91 98xxx xx310 called India line → open → pressed 3 → forwarded to the Accounts mobile', ['a3', 'b', 'c1', 'd3', 'e3']],
+      ['+1 (415) 555-0177 called Main line → closed → voicemail → emailed to sales@acme.example', ['a1', 'b', 'c2', 'e5']],
+      ['+1 (415) 555-0120 called Main line → open → pressed 0 → Operator → Arjun answered', ['a1', 'b', 'c1', 'd4', 'e4']],
+    ];
+    const line = $('[data-pbx-line]', pbx), tm = $('[data-pbx-tm]', pbx), cards = $$('[data-pbx]', pbx);
+    let shown = -1;
+    loop(pbx, (T) => {
+      const n = Math.floor(T / 2.6);
+      if (n === shown) return; shown = n;
+      const [txt, hot] = S[n % S.length];
+      line.textContent = txt; line.classList.remove('swap'); void line.offsetWidth; line.classList.add('swap');
+      tm.textContent = 'Just now · call ' + (1204 + n);
+      cards.forEach((c) => c.classList.toggle('hot', hot.includes(c.dataset.pbx)));
+    });
+  }
+
+  /* ---------- Pitch for the boss ---------- */
+  const pitch = $('[data-pitch]'), copyBtn = $('[data-copy-pitch]');
+  if (pitch && copyBtn) copyBtn.addEventListener('click', async () => {
+    const text = pitch.textContent.trim();
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
+    if (!ok) location.href = 'mailto:?subject=' + encodeURIComponent('Can we try NetherTech for our calls?') + '&body=' + encodeURIComponent(text);
+    const done = $('[data-copy-done]');
+    if (done) { done.textContent = ok ? 'Copied! Paste it to your boss.' : ''; setTimeout(() => { done.textContent = ''; }, 4000); }
+  });
+
+  /* ---------- Pricing calculator ---------- */
+  const calc = $('[data-calc]');
+  if (calc) {
+    const plans = JSON.parse(calc.dataset.plans);
+    let plan = plans.find((p) => p.code === 'business') || plans[0];
+    let users = plan.minUsers;
+    const o = (k) => $(`[data-${k}]`, calc);
+    const render = () => {
+      users = Math.min(Math.max(users, plan.minUsers), plan.maxUsers);
+      const packs = users / 3;
+      o('users').textContent = `${users} users`;
+      o('total').textContent = `$${(users * plan.price).toLocaleString('en-US')}`;
+      o('plan-name').textContent = plan.name;
+      o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
+      o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
+      o('rate').textContent = `$${plan.price} × ${users} users`;
+      o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
+      o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
+      const cta = o('cta'); cta.href = cta.dataset.base + '?plan=' + plan.code; cta.querySelector('span').textContent = `Get ${plan.name}`;
+      $$('[data-plan]', calc).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan.code)));
+    };
+    $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));
+    o('minus').addEventListener('click', () => { users -= 3; render(); });
+    o('plus').addEventListener('click', () => { users += 3; render(); });
+    render();
+  }
+
+  /* ---------- Contact form ---------- */
+  const form = $('[data-contact-form]');
+  if (form) {
+    const status = $('[data-form-status]', form);
+    const show = (ok, msg) => { status.hidden = false; status.className = `form__status form__status--${ok ? 'ok' : 'err'}`; status.textContent = msg; };
+    const params = new URLSearchParams(location.search);
+    if (params.get('sent') === '1') show(true, "Thanks! Your message is in. We'll get back to you within one business day.");
+    if (params.get('sent') === '0') show(false, 'Sorry, your message could not be sent. Please check the fields and try again.');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) { form.reset(); show(true, "Thanks! Your message is in. We'll get back to you within one business day."); }
+        else show(false, data.error || 'Sorry, your message could not be sent. Please try again.');
+      } catch { show(false, 'Sorry, your message could not be sent. Please check your connection and try again.'); }
+      btn.disabled = false;
+    });
+  }
+})();
