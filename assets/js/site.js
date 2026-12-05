@@ -46,7 +46,7 @@
     $('[data-drawer-close]', drawer).addEventListener('click', () => setOpen(false));
     $$('a', drawer).forEach((a) => a.addEventListener('click', () => setOpen(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false); });
-    matchMedia('(min-width: 901px)').addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
+    matchMedia('(min-width: 1181px)').addEventListener?.('change', (e) => { if (e.matches) setOpen(false); });
   }
 
   /* ---------- Scale fixed-size scenes to their container ----------

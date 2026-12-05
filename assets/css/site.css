@@ -550,7 +550,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .drawer__foot { margin: auto 0 0; padding-top: 26px; font-size: 13px; color: var(--muted); }
 .drawer__foot a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 body.drawer-lock { overflow: hidden; }
-@media (min-width: 1001px) { .drawer, .drawer-scrim { display: none; } }
+@media (min-width: 1181px) { .drawer, .drawer-scrim { display: none; } }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer__links a, .drawer-scrim { transition: none; } }
 
 .foot-maker { font-size: 14px !important; }
@@ -683,7 +683,7 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .btn--primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 40px -12px rgba(200,3,200,.7); }
 
 /* Header bar: full 1360px width on desktop, links centred */
-@media (min-width: 1001px) {
+@media (min-width: 1181px) {
   .nav-pill { width: min(1360px, 100%); justify-content: space-between; padding: 12px 12px 12px 26px; }
   .nav-links { gap: 30px; font-size: 15px; }
 }
@@ -1048,3 +1048,8 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 @media (max-width: 1240px) and (min-width: 1001px) { .foot-top { gap: 40px; } }
 @media (max-width: 640px) { .foot-cols { grid-template-columns: repeat(2, max-content); justify-content: start; column-gap: 40px; row-gap: 34px; } }
 @media (max-width: 380px) { .foot-cols { column-gap: 22px; font-size: 14px; } }
+
+/* Top menu: links never wrap; between 1001px and 1180px use the slide-out menu */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1280px) and (min-width: 1181px) { .nav-links { gap: 22px; } .nav-pill { gap: 22px; } }
+@media (max-width: 1180px) and (min-width: 1001px) { .nav-links { display: none; } .nav-toggle { display: block; } }
