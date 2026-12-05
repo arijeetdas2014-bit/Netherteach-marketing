@@ -1070,6 +1070,18 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
   .nav-actions .btn--sm { padding: 10px 13px; font-size: 13.5px; }
   .nav-toggle { padding: 8px; margin-right: -2px; }
 }
-@media (max-width: 430px) { .nav-actions .btn { display: none; } }
 @media (max-width: 720px) and (min-width: 641px) { .nav-pill .brand img { width: 186px; } .nav-pill { gap: 14px; } .nav-actions { gap: 8px; } }
 @media (max-width: 1200px) { .nav-pill { width: 100%; justify-content: space-between; } }
+
+/* Mobile: compact "Get started" beside the logo; logo (168px) and menu button unchanged */
+.nav-cta__short { display: none; }
+@media (max-width: 640px) {
+  .site-header { padding-left: 10px; padding-right: 10px; }
+  .nav-pill { padding: 8px 6px 8px 12px; gap: 8px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .nav-cta { padding: 9px 11px; font-size: 13px; border-radius: 5px; white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  .nav-cta__full { display: none; } .nav-cta__short { display: inline; }
+  .nav-actions .nav-cta { padding: 9px 10px; }
+}
