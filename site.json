@@ -84,9 +84,73 @@
     }
   ],
   "company": {
-    "name": "Beeq Media Labs",
+    "name": "BeeQ Media Labs",
     "url": "https://beeqmedialabs.com"
   },
   "updated": "2026-12-03",
-  "updatedLabel": "3 December 2026"
+  "updatedLabel": "3 December 2026",
+  "partners": [
+    {
+      "name": "Twilio",
+      "logo": "/assets/img/partners/twilio.svg",
+      "url": "https://www.twilio.com",
+      "h": 39,
+      "w": 108,
+      "keepColor": true
+    },
+    {
+      "name": "Plivo",
+      "logo": "/assets/img/partners/plivo.svg",
+      "url": "https://www.plivo.com",
+      "h": 34,
+      "w": 95
+    },
+    {
+      "name": "Exotel",
+      "logo": "/assets/img/partners/exotel.svg",
+      "url": "https://exotel.com",
+      "h": 34,
+      "w": 115
+    },
+    {
+      "name": "Telnyx",
+      "logo": "/assets/img/partners/telnyx.svg",
+      "url": "https://telnyx.com",
+      "h": 34,
+      "w": 110
+    },
+    {
+      "name": "BeeQ Media Labs",
+      "logo": "/assets/img/partners/beeq-media-labs.webp",
+      "url": "https://beeqmedialabs.com",
+      "h": 51,
+      "w": 162,
+      "keepColor": true,
+      "logoDark": "/assets/img/partners/beeq-media-labs-dark.webp"
+    },
+    {
+      "name": "Admavic",
+      "logo": "/assets/img/partners/admavic.webp",
+      "h": 26,
+      "w": 185,
+      "keepColor": true,
+      "logoDark": "/assets/img/partners/admavic-dark.webp"
+    },
+    {
+      "name": "Skynet ERP",
+      "logo": "/assets/img/partners/skynet-erp.svg",
+      "h": 34,
+      "w": 191,
+      "keepColor": true,
+      "logoDark": "/assets/img/partners/skynet-erp-dark.svg"
+    },
+    {
+      "name": "Pepolive",
+      "logo": "/assets/img/partners/pepolive.webp",
+      "h": 46,
+      "w": 171,
+      "keepColor": true,
+      "logoDark": "/assets/img/partners/pepolive-dark.webp"
+    }
+  ]
 }

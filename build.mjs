@@ -57,6 +57,11 @@ const helpers = {
   headerPhone() {
     return site.contact.phone ? `<a class="nav__phone" href="tel:${esc(site.contact.phoneHref || site.contact.phone)}">${esc(site.contact.phone)}</a>` : '';
   },
+  partnersMarquee() {
+    const item = (p, hidden) => `<li class="partners__item"${hidden ? ' aria-hidden="true"' : ''}>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener"${hidden ? ' tabindex="-1"' : ''} title="${p.name}">` : `<span class="partners__logo" title="${p.name}">`}${p.logoDark ? `<img src="${p.logoDark}" alt="${hidden ? '' : p.name}" width="${p.w}" height="${p.h}" style="height:${p.h}px" class="keep logo-on-dark" loading="lazy" decoding="async"><img src="${p.logo}" alt="" width="${p.w}" height="${p.h}" style="height:${p.h}px" class="keep logo-on-light" loading="lazy" decoding="async">` : `<img src="${p.logo}" alt="${hidden ? '' : p.name}" width="${p.w}" height="${p.h}" style="height:${p.h}px" class="${p.keepColor ? 'keep' : 'mono'}" loading="lazy" decoding="async">`}${p.url ? '</a>' : '</span>'}</li>`;
+    const row = (hidden) => site.partners.map((p) => item(p, hidden)).join('');
+    return `<ul class="partners__track" data-marquee>${row(false)}${row(true)}${row(true)}${row(true)}</ul>`;
+  },
   blogHome() {
     const [a, ...rest] = site.posts;
     const card = (p, cls, i) => `

@@ -116,7 +116,7 @@
     const K = [[0, 560, 430], [0.7, 560, 430], [1.6, 832, 205], [2.0, 832, 205], [3.0, 520, 400], [5.6, 520, 400], [6.4, 1004, 208], [6.9, 1004, 208], [7.8, 620, 470], [8.6, 620, 470], [9.4, 832, 205], [9.8, 832, 205], [10.8, 480, 330], [12.0, 480, 330], [12.8, 1004, 208], [13.3, 1004, 208], [14, 560, 430]];
     const presses = [[1.6, 1.85], [6.4, 6.65], [9.4, 9.65], [12.8, 13.05]];
     const C = [{ ini: 'JM', caller: '+1 (555) 014-7781', team: 'SALES', route: 'Menu → 1 Sales', len: '4m 51s' }, { ini: 'AL', caller: '+1 (555) 014-3320', team: 'SUPPORT', route: 'Menu → 2 Support · Queue', len: '5m 06s' }];
-    const base = [['Ankit · Ext 104', 'Internal call', 'Priya · 101', '1m 05s'], ['+1 (555) 014-9902', 'Ring group · Sales', 'Dev · 103', '12m 40s'], ['+1 (555) 014-6610', 'Closed → Voicemail', 'Emailed', '0m 48s'], ['+91 98xxx xx210', 'Outbound', 'Priya · 101', '2m 18s'], ['+1 (555) 014-1185', 'Menu → 3 Forward', 'Accounts mobile', '4m 02s']];
+    const base = [['Ankit · Ext 104', 'Internal call', 'Priyanka Boral · 101', '1m 05s'], ['+1 (555) 014-9902', 'Ring group · Sales', 'Dev · 103', '12m 40s'], ['+1 (555) 014-6610', 'Closed → Voicemail', 'Emailed', '0m 48s'], ['+91 98xxx xx210', 'Outbound', 'Priyanka Boral · 101', '2m 18s'], ['+1 (555) 014-1185', 'Menu → 3 Forward', 'Accounts mobile', '4m 02s']];
     let last = '';
     loop(ld, (T) => {
       const t = T % 14;
@@ -138,8 +138,8 @@
       st.textContent = busy ? '● On a call' : '● Available'; st.classList.toggle('busy', busy);
       q('answered').textContent = 46 + (t >= 1.85) + (t >= 9.65); q('queue').textContent = r2 ? 1 : 0;
       const list = [];
-      if (o2 || t >= 13.05) list.push([C[1].caller, C[1].route, 'Priya · 101', o2 ? '● Live ' + mmss(secs) : C[1].len, o2]);
-      if (o1 || t >= 6.65) list.push([C[0].caller, C[0].route, 'Priya · 101', o1 ? '● Live ' + mmss(secs) : C[0].len, o1]);
+      if (o2 || t >= 13.05) list.push([C[1].caller, C[1].route, 'Priyanka Boral · 101', o2 ? '● Live ' + mmss(secs) : C[1].len, o2]);
+      if (o1 || t >= 6.65) list.push([C[0].caller, C[0].route, 'Priyanka Boral · 101', o1 ? '● Live ' + mmss(secs) : C[0].len, o1]);
       base.forEach((b) => list.push([...b, false]));
       const html = list.slice(0, 7).map((r) => `<div class="app-row${r[4] ? ' live' : ''}"><b>${r[0]}</b><span class="r2">${r[1]}</span><span>${r[2]}</span><span class="r4">${r[3]}</span></div>`).join('');
       if (html !== last) { rows.innerHTML = html; last = html; }
@@ -212,7 +212,7 @@
   if (pbx) {
     const S = [
       ['+1 (415) 555-0142 called Main line → open → pressed 2 → Support queue → Sara answered', ['a1', 'b', 'c1', 'd2', 'e2']],
-      ['+1 (212) 555-0193 called Sales line → open → pressed 1 → Sales ring group → Priya answered', ['a2', 'b', 'c1', 'd1', 'e1']],
+      ['+1 (212) 555-0193 called Sales line → open → pressed 1 → Sales ring group → Priyanka Boral answered', ['a2', 'b', 'c1', 'd1', 'e1']],
       ['+91 98xxx xx310 called India line → open → pressed 3 → forwarded to the Accounts mobile', ['a3', 'b', 'c1', 'd3', 'e3']],
       ['+1 (415) 555-0177 called Main line → closed → voicemail → emailed to sales@acme.example', ['a1', 'b', 'c2', 'e5']],
       ['+1 (415) 555-0120 called Main line → open → pressed 0 → Operator → Arjun answered', ['a1', 'b', 'c1', 'd4', 'e4']],
@@ -313,6 +313,14 @@
         g.hidden = !hits; any = any || hits > 0;
       });
       if (empty) empty.hidden = any;
+    });
+  }
+
+  /* ---------- Glass sheen: a soft highlight that follows the pointer ---------- */
+  if (matchMedia('(hover: hover)').matches && !reduced) {
+    $$('.plan, .post-card, .fcard, .boss-col, .faq-item, .plan-row, .cta-band, .kb-contact, .partners__item').forEach((el) => {
+      el.classList.add('glass-sheen');
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); });
     });
   }
 })();
