@@ -958,3 +958,64 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .priceband .cur-note { margin-top: 14px; text-align: left; max-width: 420px; }
 @media (max-width: 640px) { .nav-actions .cur-mini { display: none; } }
 .cur-mini--lg button { flex-direction: column; gap: 3px; white-space: nowrap; padding: 10px 8px; } .cur-mini--lg small { font-size: 11px; }
+
+/* =====================================================================
+   Homepage phone: cinematic screen transitions (reference: melt / blur
+   resolve, word-by-word reveals, breathing orb). Everything runs on the
+   phone's existing 12s cycle; the phone's movement (phturn) is unchanged.
+   Screens swap while the phone faces away (33% and 66%), so each screen
+   melts into the aura as the phone turns, and the next resolves from blur.
+   ===================================================================== */
+.ph-s { background: transparent; z-index: 1; }
+.ph-s1 { background: transparent; }
+.ph-aura { position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.78), rgba(106,3,250,.55) 42%, transparent 74%), linear-gradient(180deg, #12062b, #06020f 70%); }
+.ph-aura i { position: absolute; left: -30%; right: -30%; top: -12%; height: 70%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,120,210,.95), rgba(160,60,255,.55) 55%, transparent 100%); filter: blur(18px);
+  animation: ph-aura 12s infinite; transform-origin: 50% 20%; }
+[data-theme="light"] .ph-aura { background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.32), rgba(138,61,255,.26) 42%, transparent 74%), linear-gradient(180deg, #fbf6ff, #ffffff 70%); }
+[data-theme="light"] .ph-aura i { background: radial-gradient(closest-side, rgba(255,150,220,.8), rgba(170,110,255,.45) 55%, transparent 100%); }
+@keyframes ph-aura {
+  0%, 3% { opacity: .95; transform: translateY(18%) scale(1.5); }
+  12%, 22% { opacity: .38; transform: none; }
+  30%, 38% { opacity: 1; transform: translateY(26%) scale(1.65); }
+  46%, 56% { opacity: .38; transform: none; }
+  63%, 71% { opacity: 1; transform: translateY(26%) scale(1.65); }
+  79%, 91% { opacity: .38; transform: none; }
+  98%, 100% { opacity: .95; transform: translateY(18%) scale(1.5); }
+}
+/* breathing liquid orb (incoming caller) */
+.ph-s1 .ph-av { display: none; }
+.ph-orb { position: relative; width: 128px; height: 128px; margin: 26px 0 18px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 34% 28%, #fff 0 5%, #ffd3f2 11%, #ff4fbf 32%, #a028ff 62%, #3a0f8a 88%);
+  box-shadow: 0 0 70px rgba(233,2,155,.55), 0 0 0 1px rgba(255,255,255,.18) inset, inset -16px -22px 40px rgba(30,0,70,.55);
+  animation: ph-orb 2.6s ease-in-out infinite, ph-orbin 12s infinite; }
+.ph-orb i { position: absolute; inset: -30%; background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.55), transparent 30%, rgba(106,3,250,.6), transparent 60%, rgba(255,120,200,.6), transparent); filter: blur(14px); mix-blend-mode: overlay; animation: ph-spin 6s linear infinite; }
+.ph-orb b { position: absolute; left: 20%; top: 14%; width: 38%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), transparent); filter: blur(4px); }
+@keyframes ph-orb { 0%, 100% { transform: scale(1); filter: saturate(1); } 50% { transform: scale(1.06); filter: saturate(1.25) brightness(1.08); } }
+@keyframes ph-orbin { 0% { opacity: 0; filter: blur(14px); } 6% { opacity: 1; filter: blur(0); } 25% { opacity: 1; filter: blur(0); } 31%, 100% { opacity: 0; filter: blur(16px); } }
+@keyframes ph-spin { to { transform: rotate(360deg); } }
+/* blur-resolve reveals (screen 1) */
+.ph-rv, .ph-w { display: inline-block; animation: ph-rv1 12s var(--d, 0s) infinite both; }
+.ph-name { margin-top: 2px; }
+@keyframes ph-rv1 { 0% { opacity: 0; filter: blur(10px); transform: translateY(8px); } 6% { opacity: 1; filter: blur(0); transform: none; } 25% { opacity: 1; filter: blur(0); transform: none; } 31%, 100% { opacity: 0; filter: blur(14px); transform: scale(1.04); } }
+.ph-cap { margin-top: 16px; max-width: 220px; font: 600 15px/1.45 var(--display); text-align: center; }
+.ph-k { animation: ph-k 12s var(--d, 0s) infinite both; }
+@keyframes ph-k { 0% { opacity: 0; filter: blur(8px); } 3% { opacity: .28; filter: blur(0); } 5%, 24% { opacity: 1; } 30%, 100% { opacity: 0; filter: blur(12px); } }
+/* screen 2: call-flow steps resolve one by one */
+.ph-rv2 { animation: ph-rv2 12s var(--d, 0s) infinite both; }
+@keyframes ph-rv2 { 0%, 34% { opacity: 0; filter: blur(10px); transform: translateY(10px); } 39% { opacity: 1; filter: blur(0); transform: none; } 57% { opacity: 1; filter: blur(0); transform: none; } 63%, 100% { opacity: 0; filter: blur(14px); transform: scale(1.03); } }
+/* screen 3: header resolves, whole screen melts out at the end (chat timing unchanged) */
+.ph-rv3 { animation: ph-rv3 12s infinite both; }
+@keyframes ph-rv3 { 0%, 67% { opacity: 0; filter: blur(10px); } 71%, 100% { opacity: 1; filter: blur(0); } }
+.ph-s3 { animation: phs3 12s infinite, ph-melt3 12s infinite; }
+@keyframes ph-melt3 { 0%, 93% { filter: none; } 99%, 100% { filter: blur(14px); } }
+.ph-s3 .ph-bub--in { background: rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); }
+[data-theme="light"] .ph-s3 .ph-bub--in { background: rgba(255,255,255,.7); border-color: rgba(106,3,250,.12); }
+.ph-compose { background: rgba(255,255,255,.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ph-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .ph-aura i, .ph-orb, .ph-orb i, .ph-rv, .ph-w, .ph-k, .ph-rv2, .ph-rv3 { animation: none; opacity: 1; filter: none; transform: none; }
+  .ph-s3 { animation: none; }
+}
+.ph-btns.ph-rv { display: flex; }
