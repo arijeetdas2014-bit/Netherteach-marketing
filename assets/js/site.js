@@ -466,4 +466,24 @@
     }, { threshold: 0.35 });
     io.observe(pstage);
   }
+
+  /* ---------- The Good Stuff: each card shrinks and dims as the next one covers it ---------- */
+  const gs = $('[data-gs]');
+  if (gs && !reduced) {
+    const cards = $$('.gs-card', gs); let ticking = false;
+    const run = () => {
+      ticking = false;
+      const sticky = getComputedStyle(cards[0]).position === 'sticky';
+      cards.forEach((card, i) => {
+        const inner = card.firstElementChild, next = cards[i + 1];
+        if (!sticky || !next) { inner.style.transform = ''; inner.style.setProperty('--dim', 0); return; }
+        const top = parseFloat(getComputedStyle(card).top) || 0, h = inner.offsetHeight;
+        const p = clamp((top + h - next.getBoundingClientRect().top) / h, 0, 1);
+        inner.style.transform = p ? `scale(${(1 - p * 0.06).toFixed(4)})` : '';
+        inner.style.setProperty('--dim', (p * 0.45).toFixed(3));
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); run();
+  }
 })();
