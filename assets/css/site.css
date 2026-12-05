@@ -460,11 +460,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes blink { 50% { opacity: .3; } }
 @keyframes run { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
 @keyframes run1 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes phturn { 0% { transform: translateY(110px) rotateX(12deg) rotateY(-62deg) rotateZ(-6deg); } 8% { transform: rotateX(6deg) rotateY(-26deg); } 26% { transform: rotateX(4deg) rotateY(-10deg); } 33% { transform: rotateX(4deg) rotateY(180deg); } 40% { transform: rotateX(5deg) rotateY(334deg); } 58% { transform: rotateX(3deg) rotateY(370deg); } 66% { transform: rotateX(4deg) rotateY(540deg); } 72% { transform: rotateX(5deg) rotateY(694deg); } 90% { transform: rotateX(4deg) rotateY(730deg); } 100% { transform: translateY(110px) rotateX(12deg) rotateY(658deg) rotateZ(-6deg); } }
+@keyframes phturn { 0% { transform: rotateX(6deg) rotateY(-26deg); } 8% { transform: rotateX(6deg) rotateY(-26deg); } 26% { transform: rotateX(4deg) rotateY(-10deg); } 33% { transform: rotateX(4deg) rotateY(180deg); } 40% { transform: rotateX(5deg) rotateY(334deg); } 58% { transform: rotateX(3deg) rotateY(370deg); } 66% { transform: rotateX(4deg) rotateY(540deg); } 72% { transform: rotateX(5deg) rotateY(694deg); } 90% { transform: rotateX(4deg) rotateY(730deg); } 100% { transform: rotateX(6deg) rotateY(694deg); } }
 @keyframes phs1 { 0%, 32% { opacity: 1; } 33%, 100% { opacity: 0; } }
 @keyframes phs2 { 0%, 32% { opacity: 0; } 33%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
 @keyframes phs3 { 0%, 65% { opacity: 0; } 66%, 100% { opacity: 1; } }
-@keyframes phshadow { 0%, 100% { transform: scaleX(.6); opacity: .35; } 8%, 90% { transform: scaleX(1); opacity: 1; } 33%, 66% { transform: scaleX(.8); } }
+@keyframes phshadow { 0%, 8%, 90%, 100% { transform: scaleX(1); opacity: 1; } 33%, 66% { transform: scaleX(.8); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -958,3 +958,84 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .priceband .cur-note { margin-top: 14px; text-align: left; max-width: 420px; }
 @media (max-width: 640px) { .nav-actions .cur-mini { display: none; } }
 .cur-mini--lg button { flex-direction: column; gap: 3px; white-space: nowrap; padding: 10px 8px; } .cur-mini--lg small { font-size: 11px; }
+
+/* =====================================================================
+   Homepage phone: cinematic screen transitions (reference: melt / blur
+   resolve, word-by-word reveals, breathing orb). Everything runs on the
+   phone's existing 12s cycle; the phone's movement (phturn) is unchanged.
+   Screens swap while the phone faces away (33% and 66%), so each screen
+   melts into the aura as the phone turns, and the next resolves from blur.
+   ===================================================================== */
+.ph-s { background: transparent; z-index: 1; }
+.ph-s1 { background: transparent; }
+.ph-aura { position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.78), rgba(106,3,250,.55) 42%, transparent 74%), linear-gradient(180deg, #12062b, #06020f 70%); }
+.ph-aura i { position: absolute; left: -30%; right: -30%; top: -12%; height: 70%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,120,210,.95), rgba(160,60,255,.55) 55%, transparent 100%); filter: blur(18px);
+  animation: ph-aura 12s infinite; transform-origin: 50% 20%; }
+[data-theme="light"] .ph-aura { background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.32), rgba(138,61,255,.26) 42%, transparent 74%), linear-gradient(180deg, #fbf6ff, #ffffff 70%); }
+[data-theme="light"] .ph-aura i { background: radial-gradient(closest-side, rgba(255,150,220,.8), rgba(170,110,255,.45) 55%, transparent 100%); }
+@keyframes ph-aura {
+  0%, 3% { opacity: .95; transform: translateY(18%) scale(1.5); }
+  12%, 22% { opacity: .38; transform: none; }
+  30%, 38% { opacity: 1; transform: translateY(26%) scale(1.65); }
+  46%, 56% { opacity: .38; transform: none; }
+  63%, 71% { opacity: 1; transform: translateY(26%) scale(1.65); }
+  79%, 91% { opacity: .38; transform: none; }
+  98%, 100% { opacity: .95; transform: translateY(18%) scale(1.5); }
+}
+/* breathing liquid orb (incoming caller) */
+.ph-s1 .ph-av { display: none; }
+.ph-orb { position: relative; width: 128px; height: 128px; margin: 26px 0 18px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 34% 28%, #fff 0 5%, #ffd3f2 11%, #ff4fbf 32%, #a028ff 62%, #3a0f8a 88%);
+  box-shadow: 0 0 70px rgba(233,2,155,.55), 0 0 0 1px rgba(255,255,255,.18) inset, inset -16px -22px 40px rgba(30,0,70,.55);
+  animation: ph-orb 2.6s ease-in-out infinite, ph-orbin 12s infinite; }
+.ph-orb i { position: absolute; inset: -30%; background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.55), transparent 30%, rgba(106,3,250,.6), transparent 60%, rgba(255,120,200,.6), transparent); filter: blur(14px); mix-blend-mode: overlay; animation: ph-spin 6s linear infinite; }
+.ph-orb b { position: absolute; left: 20%; top: 14%; width: 38%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), transparent); filter: blur(4px); }
+@keyframes ph-orb { 0%, 100% { transform: scale(1); filter: saturate(1); } 50% { transform: scale(1.06); filter: saturate(1.25) brightness(1.08); } }
+@keyframes ph-orbin { 0% { opacity: 0; filter: blur(14px); } 6% { opacity: 1; filter: blur(0); } 25% { opacity: 1; filter: blur(0); } 31%, 100% { opacity: 0; filter: blur(16px); } }
+@keyframes ph-spin { to { transform: rotate(360deg); } }
+/* blur-resolve reveals (screen 1) */
+.ph-rv, .ph-w { display: inline-block; animation: ph-rv1 12s var(--d, 0s) infinite both; }
+.ph-name { margin-top: 2px; }
+@keyframes ph-rv1 { 0% { opacity: 0; filter: blur(10px); transform: translateY(8px); } 6% { opacity: 1; filter: blur(0); transform: none; } 25% { opacity: 1; filter: blur(0); transform: none; } 31%, 100% { opacity: 0; filter: blur(14px); transform: scale(1.04); } }
+.ph-cap { margin-top: 16px; max-width: 220px; font: 600 15px/1.45 var(--display); text-align: center; }
+.ph-k { animation: ph-k 12s var(--d, 0s) infinite both; }
+@keyframes ph-k { 0% { opacity: 0; filter: blur(8px); } 3% { opacity: .28; filter: blur(0); } 5%, 24% { opacity: 1; } 30%, 100% { opacity: 0; filter: blur(12px); } }
+/* screen 2: call-flow steps resolve one by one */
+.ph-rv2 { animation: ph-rv2 12s var(--d, 0s) infinite both; }
+@keyframes ph-rv2 { 0%, 34% { opacity: 0; filter: blur(10px); transform: translateY(10px); } 39% { opacity: 1; filter: blur(0); transform: none; } 57% { opacity: 1; filter: blur(0); transform: none; } 63%, 100% { opacity: 0; filter: blur(14px); transform: scale(1.03); } }
+/* screen 3: header resolves, whole screen melts out at the end (chat timing unchanged) */
+.ph-rv3 { animation: ph-rv3 12s infinite both; }
+@keyframes ph-rv3 { 0%, 67% { opacity: 0; filter: blur(10px); } 71%, 100% { opacity: 1; filter: blur(0); } }
+.ph-s3 { animation: phs3 12s infinite, ph-melt3 12s infinite; }
+@keyframes ph-melt3 { 0%, 93% { filter: none; } 99%, 100% { filter: blur(14px); } }
+.ph-s3 .ph-bub--in { background: rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); }
+[data-theme="light"] .ph-s3 .ph-bub--in { background: rgba(255,255,255,.7); border-color: rgba(106,3,250,.12); }
+.ph-compose { background: rgba(255,255,255,.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ph-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) {
+  .ph-aura i, .ph-orb, .ph-orb i, .ph-rv, .ph-w, .ph-k, .ph-rv2, .ph-rv3 { animation: none; opacity: 1; filter: none; transform: none; }
+  .ph-s3 { animation: none; }
+}
+.ph-btns.ph-rv { display: flex; }
+
+/* ---------- Phone intro: two phones glide in from left and right and merge ---------- */
+.ph-ghost { position: absolute; left: 90px; top: 56px; width: 300px; height: 620px; border-radius: 50px; background: #050507; box-shadow: inset 0 0 0 1.5px var(--ph-bezel), 0 40px 80px -30px rgba(106,3,250,.7); opacity: 0; pointer-events: none; z-index: 3; }
+.ph-ghost::before { content: ''; position: absolute; inset: 11px; border-radius: 40px; background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.85), rgba(106,3,250,.6) 42%, transparent 74%), linear-gradient(180deg, #12062b, #06020f 70%); }
+[data-theme="light"] .ph-ghost::before { background: radial-gradient(130% 62% at 50% -6%, rgba(233,2,155,.4), rgba(138,61,255,.3) 42%, transparent 74%), linear-gradient(180deg, #fbf6ff, #ffffff 70%); }
+.ph-ghost::after { content: ''; position: absolute; top: 11px; left: 50%; width: 124px; height: 26px; margin-left: -62px; border-radius: 0 0 16px 16px; background: #050507; }
+.ph-ghost i { position: absolute; left: 50%; top: 120px; width: 110px; height: 110px; margin-left: -55px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 5%, #ffd3f2 11%, #ff4fbf 32%, #a028ff 62%, #3a0f8a 88%); box-shadow: 0 0 60px rgba(233,2,155,.6); }
+.ph-burst { position: absolute; left: 50%; top: 46%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,140,220,.85), rgba(160,60,255,.45) 45%, transparent 72%); opacity: 0; pointer-events: none; z-index: 4; filter: blur(8px); }
+.phone-stage.intro-wait .ph-holder, .phone-stage.intro-wait .ph-shadow { opacity: 0; }
+.phone-stage.intro-run .ph-ghost--l { animation: ph-ghost-l 2.4s cubic-bezier(.3,.7,.2,1) both; }
+.phone-stage.intro-run .ph-ghost--r { animation: ph-ghost-r 2.4s cubic-bezier(.3,.7,.2,1) both; }
+.phone-stage.intro-run .ph-burst { animation: ph-burst 2.4s ease-out both; }
+.phone-stage.intro-run .ph-holder { animation: ph-merge 2.4s cubic-bezier(.2,.8,.2,1) both; }
+.phone-stage .ph-shadow { transition: opacity .6s ease; } .phone-stage.intro-run .ph-shadow { transition-delay: 1.4s; }
+@keyframes ph-ghost-l { 0% { opacity: 0; transform: translateX(-170%) rotateY(48deg) scale(.82); filter: blur(12px); } 12% { opacity: .95; filter: blur(4px); } 64% { opacity: 1; transform: translateX(0) rotateX(6deg) rotateY(-26deg) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateX(0) rotateX(6deg) rotateY(-26deg) scale(1.04); filter: blur(8px); } }
+@keyframes ph-ghost-r { 0% { opacity: 0; transform: translateX(170%) rotateY(-90deg) scale(.82); filter: blur(12px); } 12% { opacity: .95; filter: blur(4px); } 64% { opacity: 1; transform: translateX(0) rotateX(6deg) rotateY(-26deg) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateX(0) rotateX(6deg) rotateY(-26deg) scale(1.04); filter: blur(8px); } }
+@keyframes ph-burst { 0%, 54% { opacity: 0; transform: scale(.5); } 68% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes ph-merge { 0%, 60% { opacity: 0; transform: scale(.97); } 76% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes ph-merge-sh { 0%, 60% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ph-ghost, .ph-burst { display: none; } .phone-stage.intro-wait .ph-holder, .phone-stage.intro-wait .ph-shadow { opacity: 1; } }

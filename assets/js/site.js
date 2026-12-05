@@ -437,4 +437,20 @@
     CUR.on(calcEst);
     calcEst();
   }
+
+  /* ---------- Phone intro: two phones merge into one, then the loop starts ---------- */
+  const pstage = $('[data-phone-stage]');
+  if (pstage && !reduced && 'IntersectionObserver' in window) {
+    const phoneAnims = () => $$('*', pstage).filter((n) => !n.closest('.ph-ghost, .ph-burst')).flatMap((n) => n.getAnimations ? n.getAnimations().filter((a) => !/ph-merge/.test(a.animationName || '')) : []);
+    pstage.classList.add('intro-wait');
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      phoneAnims().forEach((a) => { a.currentTime = 0; a.pause(); });
+      pstage.classList.remove('intro-wait'); pstage.classList.add('intro-run');
+      setTimeout(() => phoneAnims().forEach((a) => { a.currentTime = 0; a.play(); }), 1550);
+      setTimeout(() => pstage.classList.remove('intro-run'), 2500);
+    }, { threshold: 0.35 });
+    io.observe(pstage);
+  }
 })();
