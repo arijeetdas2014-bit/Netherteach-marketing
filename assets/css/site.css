@@ -943,3 +943,18 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .plans--4 .plan { padding-left: 26px; padding-right: 26px; }
 .plan--sms .plan__amount--sms { font-size: clamp(28px, 2.3vw, 36px) !important; }
 .plan--sms .plan__per { font-size: 12px; }
+
+/* ---------- Currency switch in the header (beside Log in) and mobile menu ---------- */
+.cur-mini { display: inline-flex; padding: 3px; gap: 2px; border-radius: 5px; border: 1px solid var(--glass-line); background: rgba(127,90,240,.08); }
+.cur-mini button { padding: 6px 9px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font: 700 12px/1 var(--font); letter-spacing: .04em; cursor: pointer; transition: background .2s, color .2s; }
+.cur-mini button[aria-pressed="true"] { color: #fff; background: linear-gradient(110deg,#6a03fa,#e9029b); }
+.cur-mini button:not([aria-pressed="true"]):hover { color: var(--ink); }
+.nav-actions { gap: 14px; }
+.cur-mini--lg { width: 100%; padding: 4px; }
+.cur-mini--lg button { flex: 1; padding: 12px 10px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cur-mini--lg small { font-weight: 500; opacity: .75; font-size: 12px; }
+.drawer__cur { margin-top: 24px; } .drawer__cur > span { display: block; margin-bottom: 8px; font: 700 11.5px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cur-note--hero { margin: 22px auto 0; }
+.priceband .cur-note { margin-top: 14px; text-align: left; max-width: 420px; }
+@media (max-width: 640px) { .nav-actions .cur-mini { display: none; } }
+.cur-mini--lg button { flex-direction: column; gap: 3px; white-space: nowrap; padding: 10px 8px; } .cur-mini--lg small { font-size: 11px; }

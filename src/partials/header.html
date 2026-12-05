@@ -13,6 +13,10 @@
       <a href="/contact" data-nav="contact">Contact</a>
     </div>
     <div class="nav-actions">
+      <div class="cur-mini" role="group" aria-label="Currency">
+        <button type="button" data-cur="USD" aria-pressed="true" title="US dollars, pay with PayPal">USD</button>
+        <button type="button" data-cur="INR" aria-pressed="false" title="Indian rupees, pay with Razorpay">INR</button>
+      </div>
       <a class="nav-login" href="{{site.loginUrl}}">Log in</a>
       <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
@@ -42,6 +46,13 @@
     <a href="/help"><span>06</span>Knowledge base</a>
     <a href="/contact"><span>07</span>Contact</a>
   </nav>
+  <div class="drawer__cur">
+    <span>Currency</span>
+    <div class="cur-mini cur-mini--lg" role="group" aria-label="Currency">
+      <button type="button" data-cur="USD" aria-pressed="true">$ USD <small>PayPal</small></button>
+      <button type="button" data-cur="INR" aria-pressed="false">₹ INR <small>Razorpay</small></button>
+    </div>
+  </div>
   <div class="drawer__cta">
     <a class="btn btn--primary" href="/pricing">Get started</a>
     <a class="btn btn--outline" href="{{site.loginUrl}}">Log in</a>
