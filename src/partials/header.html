@@ -5,7 +5,26 @@
       <img class="logo-on-light" src="/assets/img/logo.png?v={{site.version}}" alt="" width="248" height="33">
     </a>
     <div class="nav-links" id="nav-links">
-      <a href="/#product" data-nav="product">Product</a>
+      <div class="mega" data-mega>
+        <button class="mega__btn" type="button" aria-expanded="false" aria-controls="mega-panel" data-nav="product" data-mega-btn>The Good Stuff<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega__panel" id="mega-panel" data-mega-panel>
+          <div class="mega__inner">
+            <div class="mega__main">
+              <p class="mega__eyebrow">The Good Stuff · what we do</p>
+              <a class="mega__item" href="/business-phone"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Business Phone</b><small>Your work phone is a browser tab now. Real numbers, your own extension, zero hardware.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/business-sms"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Business SMS &amp; MMS</b><small>Texts and pics from your business number, with a vibe check on every send.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/call-flows-ivr"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17M12 12v2.5"/></svg></span><span><b>Call Flows &amp; IVR</b><small>"Press 1 for Sales," but make it aesthetic. Drag, test, publish.</small></span><i aria-hidden="true">→</i></a>
+            </div>
+            <div class="mega__side">
+              <span class="mega__tag">Planned · NetherTech V2 · June 2027</span>
+              <b>Your phone system's getting an AI bestie.</b>
+              <p>An AI agent that calls new leads and follows up by voice, WhatsApp and SMS, plus HubSpot, Pipedrive and Salesforce.</p>
+              <a class="mega__more" href="/pricing#v2">Peek the roadmap →</a>
+              <div class="mega__links"><a href="/pricing">Pricing</a><a href="/#how-it-works">How it works</a><a href="/help">Knowledge base</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <a href="/#how-it-works" data-nav="how">How it works</a>
       <a href="/pricing" data-nav="pricing">Pricing</a>
       <a href="/about" data-nav="about">About</a>
@@ -38,7 +57,10 @@
   </a>
   <p class="drawer__tag">Business calls that don't feel like a chore.</p>
   <nav class="drawer__links" aria-label="Mobile">
-    <a href="/#product"><span>01</span>Product</a>
+    <span class="drawer__glabel"><span>01</span>The Good Stuff</span>
+    <a class="drawer__sub" href="/business-phone">Business Phone</a>
+    <a class="drawer__sub" href="/business-sms">Business SMS &amp; MMS</a>
+    <a class="drawer__sub" href="/call-flows-ivr">Call Flows &amp; IVR</a>
     <a href="/#how-it-works"><span>02</span>How it works</a>
     <a href="/pricing"><span>03</span>Pricing</a>
     <a href="/about"><span>04</span>About us</a>
