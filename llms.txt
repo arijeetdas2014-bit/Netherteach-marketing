@@ -17,7 +17,11 @@
 
 ## Pages
 - [Home](https://netherteach.com/): product overview and quick answers
-- [Pricing](https://netherteach.com/pricing): plans, calculator, feature comparison, pricing FAQs
+- [Pricing](https://netherteach.com/pricing): voice plans, SMS & MMS add-on plans, calculator, feature comparison, pricing FAQs
+- [Business Phone](https://netherteach.com/business-phone): browser-based business calling, US and Indian numbers, extensions, transfer, conference, voicemail to email, call recording
+- [Business SMS & MMS](https://netherteach.com/business-sms): texts and picture messages from your business number, approved templates, safety checks, shared credits (add-on from ₹999 per company per month)
+- [Call Flows & IVR](https://netherteach.com/call-flows-ivr): drag-and-drop call flow builder with business hours, IVR menus, ring groups, queues, voicemail, test calls and publishing
+- [About](https://netherteach.com/about): who builds NetherTech, the roadmap and the team
 - [Knowledge base](https://netherteach.com/help): setup, verification, numbers, call flows, team, recordings, billing, security
 - [Contact](https://netherteach.com/contact): talk to sales or support
 

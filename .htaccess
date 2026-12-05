@@ -15,7 +15,10 @@ RewriteRule ^ https://netherteach.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|\.git) - [R=404,L]
 
 # Old page names from the previous site (with or without .html)
-RewriteRule ^(products|products-business-phone|products-business-messaging|products-contact-centre|features|solutions)(\.html)?/?$ /#product [R=301,NE,L]
+RewriteRule ^products-business-phone(\.html)?/?$ /business-phone [R=301,L]
+RewriteRule ^(products-business-messaging|sms|business-messaging)(\.html)?/?$ /business-sms [R=301,L]
+RewriteRule ^(ivr|call-flows)(\.html)?/?$ /call-flows-ivr [R=301,L]
+RewriteRule ^(products|products-contact-centre|features|solutions)(\.html)?/?$ /#product [R=301,NE,L]
 RewriteRule ^faq(\.html)?/?$ /help [R=301,L]
 RewriteRule ^(help-centre|knowledge-base|knowledgebase|support)(\.html)?/?$ /help [R=301,L]
 RewriteRule ^(privacy-policy|privacy\.php)/?$ /privacy [R=301,L]
