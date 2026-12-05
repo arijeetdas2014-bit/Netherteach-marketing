@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<link rel="stylesheet" href="/assets/css/site.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"BeeQ Media Labs","legalName":"Beeq Media Labs (OPC) Pvt Ltd","url":"https://beeqmedialabs.com","address":{"@type":"PostalAddress","addressCountry":"IN"}},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/404#webpage","url":"https://netherteach.com/404","name":"Page not found | NetherTech","description":"This page doesn't exist. Head back to the NetherTech homepage or see our pricing.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]}}]}</script>
 </head>
 <body data-fx="{&quot;url&quot;:&quot;https://api.frankfurter.dev/v1/latest?base=USD&amp;symbols=INR&quot;,&quot;markupInr&quot;:1}" class="page-404">
@@ -52,6 +52,10 @@
       <a href="/contact" data-nav="contact">Contact</a>
     </div>
     <div class="nav-actions">
+      <div class="cur-mini" role="group" aria-label="Currency">
+        <button type="button" data-cur="USD" aria-pressed="true" title="US dollars, pay with PayPal">USD</button>
+        <button type="button" data-cur="INR" aria-pressed="false" title="Indian rupees, pay with Razorpay">INR</button>
+      </div>
       <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
       <a class="btn btn--solid btn--sm" href="/pricing">Get started</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
@@ -81,6 +85,13 @@
     <a href="/help"><span>06</span>Knowledge base</a>
     <a href="/contact"><span>07</span>Contact</a>
   </nav>
+  <div class="drawer__cur">
+    <span>Currency</span>
+    <div class="cur-mini cur-mini--lg" role="group" aria-label="Currency">
+      <button type="button" data-cur="USD" aria-pressed="true">$ USD <small>PayPal</small></button>
+      <button type="button" data-cur="INR" aria-pressed="false">₹ INR <small>Razorpay</small></button>
+    </div>
+  </div>
   <div class="drawer__cta">
     <a class="btn btn--primary" href="/pricing">Get started</a>
     <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
@@ -130,6 +141,6 @@
   </span>
   <span class="lbl" data-theme-label>Dark</span>
 </button>
-<script src="/assets/js/site.js?v=8" defer></script>
+<script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>

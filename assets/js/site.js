@@ -298,9 +298,10 @@
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-cur]'); if (!b) return;
       cur = b.dataset.cur; try { localStorage.setItem(KEY, cur); } catch (e) {}
-      render(); if (cur === 'INR') load();
+      render(); if (cur === 'INR' && $('[data-usd], [data-inr]')) load();
     });
-    if ($('[data-usd], [data-inr]')) { render(); load(); }
+    render();
+    if (cur === 'INR' && $('[data-usd], [data-inr]')) load();
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
 
