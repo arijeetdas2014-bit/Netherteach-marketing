@@ -917,3 +917,4 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
   .ph-s3 .pd1, .ph-s3 .pd2, .ph-s3 .pk1, .ph-s3 .pk2, .ph-s3 .pk3, .ph-s3 .ph-typed, .ph-s3 .ph-sendb, .ph-s3 .ph-shine, .ph-dots i, .ph-caret { animation: none; }
   .ph-s3 .pk1, .ph-s3 .pk2, .ph-s3 .pk3 { opacity: 1; transform: none; }
 }
+.ab-faq-h { margin-bottom: clamp(36px, 4vw, 56px); }
