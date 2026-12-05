@@ -30,6 +30,19 @@
     });
   });
 
+  /* ---------- Mega menu: The Good Stuff ---------- */
+  const mega = $('[data-mega]');
+  if (mega) {
+    const btn = $('[data-mega-btn]', mega); let closeT;
+    const set = (open) => { clearTimeout(closeT); mega.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    const hover = window.matchMedia('(hover: hover)');
+    btn.addEventListener('click', () => set(!mega.classList.contains('open')));
+    mega.addEventListener('mouseenter', () => { if (hover.matches) set(true); });
+    mega.addEventListener('mouseleave', () => { if (hover.matches) closeT = setTimeout(() => set(false), 180); });
+    mega.addEventListener('focusout', (e) => { if (!mega.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.classList.contains('open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!mega.contains(e.target)) set(false); });
+  }
   /* ---------- Mobile menu: drawer that slides in from the left ---------- */
   const navBtn = $('[data-nav-toggle]'), drawer = $('[data-drawer]'), scrim = $('[data-drawer-scrim]');
   if (navBtn && drawer && scrim) {
