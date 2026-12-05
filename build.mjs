@@ -192,7 +192,7 @@ for (const file of pages) {
   if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, publisher: { '@id': `${site.baseUrl}/#organization` } });
   if (meta.path !== '/' && meta.crumb) {
     const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` }];
-    if (meta.post) items.push({ '@type': 'ListItem', position: 2, name: 'Recent Updates', item: `${site.baseUrl}/blog/` });
+    if (meta.post) items.push({ '@type': 'ListItem', position: 2, name: "What's Poppin'", item: `${site.baseUrl}/blog/` });
     if (meta.parent) items.push({ '@type': 'ListItem', position: items.length + 1, name: meta.parent.name, item: `${site.baseUrl}${meta.parent.path}` });
     items.push({ '@type': 'ListItem', position: items.length + 1, name: meta.crumb, item: url });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
@@ -215,7 +215,7 @@ for (const file of pages) {
     meta.image = p.image; meta.ogType = 'article';
   }
   if (meta.path === '/blog/') {
-    graph.push({ '@type': 'ItemList', name: 'NetherTech recent updates', itemListElement: site.posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/blog/${p.slug}`, name: p.title })) });
+    graph.push({ '@type': 'ItemList', name: "What's Poppin' at NetherTech", itemListElement: site.posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/blog/${p.slug}`, name: p.title })) });
   }
   const faq = faqSchema(body);
   if (faq) graph.push(faq);

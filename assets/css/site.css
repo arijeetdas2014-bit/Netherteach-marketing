@@ -1054,3 +1054,6 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 @media (max-width: 1280px) and (min-width: 1181px) { .nav-links { gap: 22px; } .nav-pill { gap: 22px; } }
 @media (max-width: 1180px) and (min-width: 1001px) { .nav-links { display: none; } .nav-toggle { display: block; } }
 .form__submit { width: 100%; justify-content: center; text-align: center; padding: 17px 26px; font-size: 16.5px; line-height: 1; }
+
+.ab-person__photo { aspect-ratio: 1 / 1; }
+.ab-team__grid { align-items: start; }
