@@ -877,3 +877,4 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
   .compare th, .compare td { padding: 12px 14px; font-size: 14.5px; }
   .compare { min-width: 560px; }
 }
+.ab-mvv__head { max-width: 760px; margin-bottom: 30px; }
