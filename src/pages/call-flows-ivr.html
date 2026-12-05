@@ -12,7 +12,7 @@
 
 <!-- 01 · Hero -->
 <section class="sv-hero" aria-labelledby="sv-h1">
-  <div class="container sv-hero__grid">
+  <div class="container sv-hero__grid sv-hero__grid--mac">
     <div>
       <p class="eyebrow reveal">Call Flows &amp; IVR</p>
       <h1 class="reveal" id="sv-h1">Build it like a playlist. <span class="serif grad-text">Test it first.</span></h1>
@@ -20,22 +20,27 @@
       <div class="hero-ctas reveal"><a class="btn btn--solid" href="/pricing">See plans →</a><a class="btn btn--outline" href="/#how-it-works">Watch it build</a></div>
       <p class="sv-hero__note reveal">Included in every voice plan · no extra charge</p>
     </div>
-    <div class="sv-visual reveal" data-delay="1" aria-label="Example call flow: incoming call, business hours, IVR menu, then a ring group, a queue or voicemail">
-      <div class="sv-visual__bar"><b>Main line · Call flow</b><span class="sv-live">Published</span></div>
-      <div class="sv-flow" aria-hidden="true">
-        <div class="sv-node sv-node--hot"><span class="k">INCOMING CALL</span><b>Main line rings</b></div>
-        <span class="sv-link"></span>
-        <div class="sv-node" style="--c:#a855f7"><span class="k">BUSINESS HOURS</span><b>Are we open?</b><small>Mon–Fri · 9:00–18:00 IST</small></div>
-        <span class="sv-link"></span>
-        <div class="sv-node" style="--c:#c026d3"><span class="k">MENU (IVR)</span><b>Press a key</b><small>1 Sales · 2 Support · 0 Front desk</small></div>
-        <span class="sv-link"></span>
-        <div class="sv-branches">
-          <div class="sv-node" style="--c:#d946ef"><span class="k">RING GROUP</span><b>1 · Sales</b></div>
-          <div class="sv-node" style="--c:#e9029b"><span class="k">QUEUE</span><b>2 · Support</b></div>
-          <div class="sv-node" style="--c:#1e8e5a"><span class="k">EXTENSION</span><b>0 · Ext 100</b></div>
+    <div class="mbk-wrap reveal" data-delay="1">
+      <div class="mbk" role="img" aria-label="Animation: a call flow being built on a laptop. Business hours and an IVR menu are dragged onto the canvas, ring group, queue and extension branches are added, a test call passes and the flow is published.">
+        <div class="mbk__device">
+          <div class="mbk__lid"><span class="mbk__cam"></span><div class="mk-screen">
+      <div class="mk-top"><span class="mk-brand"><i></i><b>Main line</b> Call flow</span>
+        <span class="mk-chip mk-chip--draft">Draft</span><span class="mk-chip mk-chip--live">● Live</span>
+        <span class="mk-btn mk-btn--run">Run test call</span><span class="mk-btn mk-btn--pub"><span class="a">Publish</span><span class="b">Published ✓</span></span></div>
+      <div class="mk-side"><span class="mk-side__h">ADD A STEP</span></div>
+      <span class="mk-step" style="top:14.720%;--c:#a855f7"><i></i>Business hours</span><span class="mk-step" style="top:21.760%;--c:#c026d3"><i></i>Menu (IVR)</span><span class="mk-step" style="top:28.800%;--c:#d946ef"><i></i>Ring group</span><span class="mk-step" style="top:35.840%;--c:#e9029b"><i></i>Queue</span><span class="mk-step" style="top:42.880%;--c:#db2777"><i></i>Voicemail</span><span class="mk-step" style="top:49.920%;--c:#e9029b"><i></i>Forward</span><span class="mk-step" style="top:56.960%;--c:#6a03fa"><i></i>Message</span><span class="mk-step" style="top:64.000%;--c:#6b6782"><i></i>Hang up</span>
+      <div class="mk-canvas"></div>
+      <svg class="mk-svg" viewBox="0 0 1000 625" aria-hidden="true"><defs><filter id="mk-gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter></defs><path class="mk-line" pathLength="1" d="M595 134 V178" style="animation-name:mk-l1"/><path class="mk-line" pathLength="1" d="M595 242 V292" style="animation-name:mk-l2"/><path class="mk-line" pathLength="1" d="M595 356 V394 H375 V432" style="animation-name:mk-l3"/><path class="mk-line" pathLength="1" d="M595 394 V432" style="animation-name:mk-l4"/><path class="mk-line" pathLength="1" d="M595 394 H815 V432" style="animation-name:mk-l5"/><text class="mk-open" x="605" y="272" style="animation-name:mk-open">OPEN</text><g class="mk-pulse"><circle r="11" filter="url(#mk-gl)"/><circle r="5.5"/><animateMotion dur="12.0s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.4417;0.5833;1" keyPoints="0;0;1;1" path="M595 106 V394 H375 V462"/><animate attributeName="opacity" dur="12.0s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.4417;0.6042" values="0;1;0"/></g></svg>
+      <div class="mk-node mk-node--hot mk-static" style="left:48.00%;top:12.480%;width:23.00%;height:8.960%"><i class="mk-glow" style="animation-name:mkg-in"></i><span class="k">INCOMING CALL</span><b>Main line rings</b><small>+1 (415) 555-0188</small></div><div class="mk-node" style="left:48.00%;top:28.480%;width:23.00%;height:10.240%;--c:#a855f7;animation-name:mk-hr"><i class="mk-glow" style="animation-name:mkg-hr"></i><span class="k">BUSINESS HOURS</span><b>Are we open?</b><small>Mon–Fri · 9:00–18:00</small></div><div class="mk-node" style="left:48.00%;top:46.720%;width:23.00%;height:10.240%;--c:#c026d3;animation-name:mk-mn"><i class="mk-glow" style="animation-name:mkg-mn"></i><span class="k">MENU (IVR)</span><b>Press a key</b><small>1 Sales · 2 Support · 0 Desk</small></div><div class="mk-node" style="left:29.00%;top:69.120%;width:17.00%;height:9.600%;--c:#d946ef;animation-name:mk-rg"><i class="mk-glow" style="animation-name:mkg-rg"></i><span class="k">RING GROUP</span><b>1 · Sales</b><small>Rings 2 people</small></div><div class="mk-node" style="left:51.00%;top:69.120%;width:17.00%;height:9.600%;--c:#e9029b;animation-name:mk-qu"><span class="k">QUEUE</span><b>2 · Support</b><small>Callers wait their turn</small></div><div class="mk-node" style="left:73.00%;top:69.120%;width:17.00%;height:9.600%;--c:#1e8e5a;animation-name:mk-ex"><span class="k">EXTENSION</span><b>0 · Front desk</b><small>Ext 100</small></div>
+      <span class="mk-ghost" style="--c:#a855f7;animation-name:mk-g1"><i></i>Business hours</span><span class="mk-ghost" style="--c:#c026d3;animation-name:mk-g2"><i></i>Menu (IVR)</span>
+      <div class="mk-toast"><b>✓ Test call passed</b><small>Open · pressed 1 · rang Sales · no errors found</small></div>
+      <span class="mk-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#120b2e" stroke-width="1.6" stroke-linejoin="round"/></svg><em>Priyanka · admin</em></span>
+    </div></div>
+          <div class="mbk__deck"><span class="mbk__keys"></span><span class="mbk__pad"></span></div>
+          <div class="mbk__front"></div>
         </div>
+        <span class="mbk__floor"></span>
       </div>
-      <div class="sv-rows" aria-hidden="true"><div class="sv-row sv-row--ok">✓ Test call passed · no errors found</div></div>
     </div>
   </div>
 </section>
