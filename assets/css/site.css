@@ -1236,7 +1236,7 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .mbk-wrap { position: relative; }
 /* All sizes in em; 1em = 1% of the laptop area's width */
 .mbk { container-type: inline-size; position: relative; aspect-ratio: 100 / 68; }
-@media (max-width: 680px) { .mbk { margin: 0 -2% 0 2%; } }
+@media (max-width: 680px) { .mbk { margin: 0; } .mbk__scene { font-size: .84cqw; } .mbk__device { left: 17em; } .mbp { left: 86em; } }
 .mbk__scene { position: absolute; inset: 0; font-size: .9cqw; perspective: 210em; perspective-origin: 50% 30%; }
 .mbk__device { --W: 68em; --H: 43.85em; --D: 46em; --T: 1.5em; --LT: .6em;
   --al: #3a3b40; --al-hi: #55565c; --al-lo: #232428; --al-edge: #1c1d20; --key: #0e0e10; --well: #18191c;
