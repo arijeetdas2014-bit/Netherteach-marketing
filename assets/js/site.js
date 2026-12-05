@@ -264,6 +264,7 @@
       o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
       o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
       o('rate').textContent = `$${plan.price} × ${users} users`;
+      if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
       o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
       const cta = o('cta'); cta.href = cta.dataset.base + '?plan=' + plan.code; cta.querySelector('span').textContent = `Get ${plan.name}`;
@@ -322,5 +323,60 @@
       el.classList.add('glass-sheen');
       el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`); });
     });
+  }
+
+  /* ---------- About page: live SMS / MMS conversation ---------- */
+  const chat = $('[data-chat]');
+  if (chat) {
+    const log = $('[data-chat-log]', chat), typing = $('[data-chat-typing]', chat), send = $('.ab-chat__send', chat);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const add = (html, cls) => { const d = document.createElement('div'); d.className = 'ab-bub ' + cls; d.innerHTML = html; log.appendChild(d); while (log.children.length > 6) log.firstChild.remove(); return d; };
+    const dots = () => { const d = document.createElement('div'); d.className = 'ab-typing'; d.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(d); return d; };
+    const script = [
+      ['in', 'Hi! Is my order going out today?'],
+      ['out', 'Yes, it left our warehouse at 2 PM. Sending your invoice now.'],
+      ['mms', 'INV-2041.jpg'],
+      ['in', 'Got it, thank you so much!'],
+    ];
+    const staticView = () => { log.innerHTML = ''; script.forEach(([k, txt]) => k === 'mms' ? add(`<div class="ab-media"></div><p>${txt}</p><small>MMS · Delivered</small>`, 'ab-bub--out ab-bub--mms') : add(`${txt}<small>${k === 'in' ? 'Customer' : 'SMS · Delivered'}</small>`, k === 'in' ? 'ab-bub--in' : 'ab-bub--out')); };
+    let visible = false, running = false;
+    const run = async () => {
+      if (running) return; running = true;
+      while (visible) {
+        log.innerHTML = ''; typing.textContent = '';
+        for (const [k, txt] of script) {
+          if (!visible) break;
+          if (k === 'in') { const d = dots(); await sleep(1300); d.remove(); add(`${txt}<small>Customer</small>`, 'ab-bub--in'); await sleep(1100); }
+          else if (k === 'out') {
+            for (let i = 1; i <= txt.length && visible; i++) { typing.textContent = txt.slice(0, i); await sleep(34 + Math.random() * 30); }
+            await sleep(350); send.classList.add('press'); await sleep(160); send.classList.remove('press');
+            typing.textContent = ''; add(`${txt}<small>SMS · Delivered</small>`, 'ab-bub--out'); await sleep(900);
+          } else {
+            typing.textContent = '📎 ' + txt; await sleep(900); send.classList.add('press'); await sleep(160); send.classList.remove('press'); typing.textContent = '';
+            add(`<div class="ab-media"><span class="shine"></span></div><p>${txt}</p><small>MMS · Delivered</small>`, 'ab-bub--out ab-bub--mms'); await sleep(1300);
+          }
+        }
+        await sleep(3200);
+      }
+      running = false;
+    };
+    if (reduced) staticView();
+    else new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) run(); }, { threshold: 0.25 }).observe(chat);
+  }
+
+  /* ---------- Pricing: SMS & MMS credit estimator ---------- */
+  const est = $('[data-sms-est]');
+  if (est) {
+    const cfg = JSON.parse(est.dataset.sms), v = {};
+    const fmt = (n) => n.toLocaleString('en-IN');
+    const calcEst = () => {
+      $$('input[data-k]', est).forEach((i) => { v[i.dataset.k] = +i.value; $(`[data-v="${i.dataset.k}"]`, est).textContent = fmt(+i.value); });
+      const credits = v.sms * v.seg * cfg.credits.smsSegment + v.mms * cfg.credits.mms;
+      const fit = cfg.plans.find((p) => p.credits >= credits);
+      $('[data-credits]', est).textContent = `${fmt(credits)} credits`;
+      $('[data-fit]', est).textContent = fit ? `${fit.name} plan fits (${fmt(fit.credits)} credits, ₹${fmt(fit.price)}/month)` : 'More than Enterprise: add top-ups or talk to us';
+    };
+    $$('input[data-k]', est).forEach((i) => i.addEventListener('input', calcEst));
+    calcEst();
   }
 })();

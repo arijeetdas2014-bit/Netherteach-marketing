@@ -85,7 +85,8 @@
   ],
   "company": {
     "name": "BeeQ Media Labs",
-    "url": "https://beeqmedialabs.com"
+    "url": "https://beeqmedialabs.com",
+    "legalName": "Beeq Media Labs (OPC) Pvt Ltd"
   },
   "updated": "2026-12-03",
   "updatedLabel": "3 December 2026",
@@ -152,5 +153,80 @@
       "keepColor": true,
       "logoDark": "/assets/img/partners/pepolive-dark.webp"
     }
-  ]
+  ],
+  "team": [
+    {
+      "id": "arijeet-das",
+      "name": "Arijeet Das",
+      "role": "Technical Head",
+      "photo": "/assets/img/team/arijeet-das.jpg",
+      "links": [
+        "https://www.linkedin.com/in/imarijeet/",
+        "https://www.facebook.com/arijeet.das.9465"
+      ]
+    },
+    {
+      "id": "priyanka-boral",
+      "name": "Priyanka Boral",
+      "role": "UI/UX Developer",
+      "photo": "/assets/img/team/priyanka-boral.jpg",
+      "links": [
+        "https://www.linkedin.com/in/priyanka-boral/",
+        "https://www.facebook.com/priyanka.boral.5"
+      ]
+    }
+  ],
+  "smsPlans": [
+    {
+      "code": "sms-starter",
+      "name": "Starter",
+      "credits": 500,
+      "price": 999,
+      "tagline": "For occasional customer updates"
+    },
+    {
+      "code": "sms-growth",
+      "name": "Growth",
+      "credits": 1500,
+      "price": 2799,
+      "tagline": "For teams texting every day",
+      "recommended": true
+    },
+    {
+      "code": "sms-professional",
+      "name": "Professional",
+      "credits": 5000,
+      "price": 8999,
+      "tagline": "For busy sales and support desks"
+    },
+    {
+      "code": "sms-enterprise",
+      "name": "Enterprise",
+      "credits": 15000,
+      "price": 24999,
+      "tagline": "For high-volume messaging"
+    }
+  ],
+  "smsTopups": [
+    {
+      "credits": 500,
+      "price": 1099
+    },
+    {
+      "credits": 1000,
+      "price": 1999
+    },
+    {
+      "credits": 5000,
+      "price": 9499
+    },
+    {
+      "credits": 10000,
+      "price": 18499
+    }
+  ],
+  "smsCredits": {
+    "smsSegment": 1,
+    "mms": 4
+  }
 }

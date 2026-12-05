@@ -1,112 +1,194 @@
 <!--meta {
-  "title": "About NetherTech | The Browser Phone System by BeeQ Media Labs",
-  "description": "NetherTech is a cloud phone system built by BeeQ Media Labs for teams that live in a browser tab: business numbers, call flows and SMS without desk phones, with data stored in India.",
+  "title": "About NetherTech | Business Communication, Built in India",
+  "description": "NetherTech is a business communication platform by Beeq Media Labs (OPC) Pvt Ltd, India: cloud calling, business SMS and MMS, and planned AI-powered lead engagement.",
   "path": "/about",
   "out": "about.html",
   "crumb": "About us",
+  "nav": "about",
   "pageType": "AboutPage",
-  "about": ["NetherTech", "BeeQ Media Labs", "Cloud phone system"],
+  "about": ["NetherTech", "Business communication", "Cloud PBX", "Business SMS and MMS", "AI-powered lead engagement"],
+  "people": true,
   "bodyClass": "page-about"
 } -->
-<section class="page-hero about-hero">
-  <div class="container center">
-    <p class="eyebrow">About us</p>
-    <h1 class="display">We think business calls <span class="serif">deserve better.</span></h1>
-    <p class="lead">NetherTech is a cloud phone system for teams that already live in a browser tab. It's built by <a href="{{site.company.url}}" target="_blank" rel="noopener">{{site.company.name}}</a>, a performance marketing studio that got tired of watching good leads die in missed calls.</p>
+
+<!-- 01 · Hero -->
+<section class="ab-hero" aria-labelledby="ab-h1">
+  <div class="ab-signal" aria-hidden="true">
+    <span class="ab-signal__core"></span>
+    <span class="ab-signal__ring r1"></span><span class="ab-signal__ring r2"></span><span class="ab-signal__ring r3"></span>
+    <span class="ab-signal__orbit o1"><i></i></span><span class="ab-signal__orbit o2"><i></i></span><span class="ab-signal__orbit o3"><i></i></span>
+  </div>
+  <div class="container ab-hero__inner">
+    <p class="ab-badge reveal"><span class="ab-flag" aria-hidden="true"></span>Built in India</p>
+    <h1 class="ab-hero__title reveal" id="ab-h1">Big business communication. <span class="serif">Without the big-business setup.</span></h1>
+    <p class="ab-hero__lead reveal">NetherTech is building a smarter way for businesses to connect with customers. From cloud calling and business messaging to AI-powered lead engagement, we're making business communication more accessible.</p>
+    <div class="ab-hero__cta reveal"><a class="btn btn--primary" href="#story">Explore our story</a><a class="btn btn--outline" href="#team">Meet the team</a></div>
   </div>
 </section>
 
-<section class="section about-answer">
-  <div class="container about-narrow">
-    <div class="answer-box reveal"><b>NetherTech at a glance</b><p>NetherTech is a cloud phone system (cloud PBX) made by {{site.company.name}}. Teams make and answer business calls in Chrome or Edge with no desk phones. It includes business numbers, extensions, drag-and-drop call flows with IVR menus, queues, voicemail and business SMS. Data is stored in India, and plans start at ${{@lowPrice}} per user per month.</p></div>
+<!-- At a glance (answer-first, for search and answer engines) -->
+<section class="ab-glance" aria-label="NetherTech at a glance">
+  <div class="container ab-narrow">
+    <div class="answer-box reveal"><b>NetherTech at a glance</b><p>NetherTech is a business communication platform built in India by Beeq Media Labs (OPC) Pvt Ltd. It brings cloud business calling, business SMS and MMS messaging and, in its planned V2, AI-powered lead engagement into one place. Development started on 30 November 2026. The V1 target is March 2027 and the V2 target is June 2027.</p></div>
   </div>
 </section>
 
-<section class="section about-story">
-  <div class="container about-split">
-    <div class="reveal">
-      <p class="eyebrow">Why we built it</p>
-      <h2 class="h2">Every missed call is a <span class="serif">missed customer.</span></h2>
+<!-- 02 · The problem -->
+<section class="ab-section ab-problem" id="story" aria-labelledby="ab-problem">
+  <div class="container ab-split">
+    <div class="ab-split__head reveal">
+      <p class="eyebrow">The problem that started everything</p>
+      <h2 class="ab-h2" id="ab-problem">Starting small shouldn't mean <span class="serif">thinking small.</span></h2>
     </div>
-    <div class="about-copy reveal">
-      <p>At {{site.company.name}} we spend our days making phones ring for businesses: Google Ads, Meta Ads, Amazon, campaign after campaign. Then we kept seeing the same thing happen. The ad works, the customer calls, and nobody picks up. The sales line is on someone's personal phone, the receptionist is at lunch, or the call lands after six and simply disappears.</p>
-      <p>The phone systems that fix this were built for a different era. They need desk phones, IT people and long contracts. Small and growing teams, especially in India and those serving US customers, were left choosing between expensive and unreliable.</p>
-      <p>So we built the phone system we wanted for our own clients. It opens in a browser tab, a manager can set it up by dragging boxes, and it's priced per person in packs small teams can afford.</p>
+    <div class="ab-split__body">
+      <p class="ab-lede reveal">Small teams that want to serve customers in the US often hit the same wall before they even make their first call.</p>
+      <ul class="ab-walls">
+        <li class="reveal"><b>Company details</b><span>Many communication tools expect US company information before a team can get set up.</span></li>
+        <li class="reveal"><b>Banking and payments</b><span>Paying for those tools can need US banking or payment arrangements that a new team doesn't have.</span></li>
+        <li class="reveal"><b>Complex infrastructure</b><span>Traditional phone systems mean hardware, carriers and configuration work that small teams can't spare time for.</span></li>
+      </ul>
+      <p class="reveal">NetherTech is our effort to make professional business communication more accessible to these teams: business numbers, call routing and messaging, set up from a browser and paid for in INR or USD. Teams still need to meet the legal, banking, tax and carrier rules that apply to them, including business verification. NetherTech aims to make the communication side simpler, not to replace those obligations.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- 03 · Beyond voice: SMS and MMS -->
+<section class="ab-section ab-msg" aria-labelledby="ab-msg">
+  <div class="container ab-split ab-split--flip">
+    <div class="ab-split__head reveal">
+      <p class="eyebrow">Beyond voice</p>
+      <h2 class="ab-h2" id="ab-msg">A phone system should do more than <span class="serif">make phone calls.</span></h2>
+      <p class="ab-lede">Customers don't only call. They text back, send a photo of the problem, or confirm an appointment with one word. A business line that can only ring forces teams back onto personal phones for everything else.</p>
+      <p>That's why NetherTech pairs business calling with business SMS and MMS from the same business number, offered as an add-on to a voice plan. Messages go out from the company's number, so personal numbers stay private. SMS and MMS availability depends on the country, number type and carrier registration, such as A2P 10DLC for US numbers.</p>
+      <p><a class="link-arrow" href="/pricing#sms">See SMS &amp; MMS plans →</a></p>
+    </div>
+    <div class="ab-chat reveal" data-chat aria-hidden="true">
+      <div class="ab-chat__bar"><span class="ab-chat__av">AS</span><div><b>Acme Supplies</b><small>Business number · SMS &amp; MMS</small></div></div>
+      <div class="ab-chat__log" data-chat-log></div>
+      <div class="ab-chat__input"><span data-chat-typing></span><i class="caret"></i><b class="ab-chat__send">Send</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · The future: AI lead engagement (planned V2) -->
+<section class="ab-section ab-v2" aria-labelledby="ab-v2">
   <div class="container">
-    <div class="center reveal about-head">
-      <p class="eyebrow">What we believe</p>
-      <h2 class="h2">Four rules we <span class="serif">build by.</span></h2>
+    <div class="ab-v2__head reveal">
+      <p class="ab-tag">V2 planned — target June 2027</p>
+      <h2 class="ab-h2" id="ab-v2">Your next customer shouldn't get lost <span class="serif">in a spreadsheet.</span></h2>
+      <p class="ab-lede">Leads arrive from ads, sit in a sheet and wait for someone to call. NetherTech V2 is planned to connect those lead sources to the phone system and help teams follow up faster.</p>
     </div>
-    <div class="about-values">
-      <article class="value-card reveal" data-delay="0"><span class="value-card__n">01</span><h3>No hardware, no headaches</h3><p>If you can open a browser tab, you can run a phone system. No desk phones, no installs, no IT ticket.</p></article>
-      <article class="value-card reveal" data-delay="1"><span class="value-card__n">02</span><h3>Anyone can build the call flow</h3><p>Business hours, menus, queues and voicemail are boxes you drag and connect, with a test call before anything goes live.</p></article>
-      <article class="value-card reveal" data-delay="2"><span class="value-card__n">03</span><h3>Your data stays yours, and in India</h3><p>Data lives in Mumbai, each company is walled off from every other, and recording stays off until you switch it on.</p></article>
-      <article class="value-card reveal" data-delay="3"><span class="value-card__n">04</span><h3>Honest pricing</h3><p>Per person, in packs of 3, with numbers and minutes included. If your business verification is rejected, you get every rupee or dollar back.</p></article>
+    <div class="ab-v2__grid">
+      <article class="ab-plan reveal" data-delay="0"><span class="ab-plan__k">Lead workflows</span><h3>Google Sheets</h3><p>Planned connection to Google Sheets as a lead source for follow-up.</p></article>
+      <article class="ab-plan reveal" data-delay="1"><span class="ab-plan__k">CRM integrations</span><h3>HubSpot, Pipedrive &amp; Salesforce</h3><p>Planned integrations with the CRMs sales teams already use.</p></article>
+      <article class="ab-plan reveal" data-delay="2"><span class="ab-plan__k">Ad lead sources</span><h3>Meta Ads &amp; Google Ads</h3><p>Planned lead workflows for leads generated by Meta Ads and Google Ads campaigns.</p></article>
+      <article class="ab-plan ab-plan--ai reveal" data-delay="3"><span class="ab-plan__k">AI-assisted follow-up</span><h3>Voice, WhatsApp &amp; SMS</h3><p>A planned AI agent that can start calls and follow up with leads through voice, WhatsApp and SMS.</p></article>
     </div>
+    <p class="ab-note reveal">V2 is in planning. These capabilities aren't available today, and details such as how leads are imported, what syncs back to a CRM and what the AI agent does after first contact are still being specified.</p>
   </div>
 </section>
 
-<section class="section about-facts">
+<!-- 05 · Our journey -->
+<section class="ab-section ab-journey" aria-labelledby="ab-journey">
   <div class="container">
-    <div class="about-stats">
-      <div class="stat reveal"><b>0</b><span>desk phones needed</span></div>
-      <div class="stat reveal" data-delay="1"><b>3</b><span>users per pack, so small teams fit</span></div>
-      <div class="stat reveal" data-delay="2"><b>30</b><span>days to verify, with a full refund if rejected</span></div>
-      <div class="stat reveal" data-delay="3"><b>2</b><span>currencies: INR in India, USD everywhere else</span></div>
+    <div class="ab-journey__head reveal">
+      <p class="eyebrow">Our journey</p>
+      <h2 class="ab-h2" id="ab-journey">From an idea to a <span class="serif">platform.</span></h2>
+    </div>
+    <ol class="ab-timeline" data-timeline>
+      <li class="ab-tl reveal" data-delay="0"><span class="ab-tl__when">2017</span><h3>The idea</h3><p>The original idea for NetherTech was planned.</p></li>
+      <li class="ab-tl reveal" data-delay="1"><span class="ab-tl__when">The rethink</span><h3>A new direction</h3><p>We revisited the scope and revised the product direction.</p></li>
+      <li class="ab-tl ab-tl--now reveal" data-delay="2"><span class="ab-tl__when">30 Nov 2026</span><h3>Development starts</h3><p>Building the platform began.</p></li>
+      <li class="ab-tl ab-tl--target reveal" data-delay="3"><span class="ab-tl__when">March 2027</span><h3>V1 target</h3><p>Target for the core cloud phone system.</p></li>
+      <li class="ab-tl ab-tl--target reveal" data-delay="4"><span class="ab-tl__when">June 2027</span><h3>V2 target</h3><p>Target for AI-powered lead engagement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 06 · Founding team -->
+<section class="ab-section ab-team" id="team" aria-labelledby="ab-team">
+  <div class="container">
+    <div class="ab-team__head reveal">
+      <p class="eyebrow">Meet the founding team</p>
+      <h2 class="ab-h2" id="ab-team">Built by people who believe technology should <span class="serif">work for people.</span></h2>
+    </div>
+    <div class="ab-team__grid">
+      <article class="ab-person reveal" data-delay="0">
+        <figure class="ab-person__photo"><picture><source srcset="/assets/img/team/arijeet-das.webp" type="image/webp"><img src="/assets/img/team/arijeet-das.jpg" alt="Arijeet Das, Technical Head of NetherTech, holding his dog Teja on his shoulder" width="768" height="1024" loading="lazy" decoding="async"></picture></figure>
+        <div class="ab-person__body">
+          <h3>Arijeet Das</h3>
+          <p class="ab-person__role">Technical Head</p>
+          <p class="ab-person__links"><a href="https://www.linkedin.com/in/imarijeet/" target="_blank" rel="noopener" aria-label="Arijeet Das on LinkedIn">LinkedIn</a><a href="https://www.facebook.com/arijeet.das.9465" target="_blank" rel="noopener" aria-label="Arijeet Das on Facebook">Facebook</a></p>
+        </div>
+      </article>
+      <article class="ab-person reveal" data-delay="1">
+        <figure class="ab-person__photo"><picture><source srcset="/assets/img/team/priyanka-boral.webp" type="image/webp"><img src="/assets/img/team/priyanka-boral.jpg" alt="Priyanka Boral, UI/UX Developer at NetherTech" width="768" height="1024" loading="lazy" decoding="async"></picture></figure>
+        <div class="ab-person__body">
+          <h3>Priyanka Boral</h3>
+          <p class="ab-person__role">UI/UX Developer</p>
+          <p class="ab-person__links"><a href="https://www.linkedin.com/in/priyanka-boral/" target="_blank" rel="noopener" aria-label="Priyanka Boral on LinkedIn">LinkedIn</a><a href="https://www.facebook.com/priyanka.boral.5" target="_blank" rel="noopener" aria-label="Priyanka Boral on Facebook">Facebook</a></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="partners partners--about" aria-labelledby="partners-h">
-  <div class="container partners__head reveal">
-    <p class="eyebrow">Channel partners</p>
-    <h2 class="partners__title" id="partners-h">Built with partners you <span class="serif">already trust.</span></h2>
-    <p class="partners__sub">Carrier-grade voice and messaging networks, and the teams who help businesses get NetherTech running.</p>
-  </div>
-  <div class="partners__rail" data-marquee-rail>
-    {{@partnersMarquee}}
-  </div>
-</section>
-
-<section class="section">
-  <div class="container about-maker reveal">
-    <div>
-      <p class="eyebrow">The team behind it</p>
-      <h2 class="h2">Made by <span class="serif">{{site.company.name}}.</span></h2>
-      <p class="lead">{{site.company.name}} is a performance marketing studio in India that runs Google Ads, Meta Ads and Amazon campaigns for growing brands. NetherTech is how we make sure the calls those campaigns create actually get answered.</p>
-      <div class="about-maker__cta">
-        <a class="btn btn--primary" href="/pricing">See plans</a>
-        <a class="btn btn--outline" href="{{site.company.url}}" target="_blank" rel="noopener">Visit {{site.company.name}}</a>
-      </div>
-    </div>
-    <div class="about-maker__logo">
-      <img class="logo-on-dark" src="/assets/img/partners/beeq-media-labs-dark.webp" alt="{{site.company.name}}" width="324" height="102">
-      <img class="logo-on-light" src="/assets/img/partners/beeq-media-labs.webp" alt="" width="324" height="102">
+<!-- 07 · Mission, vision and values -->
+<section class="ab-section ab-mvv" aria-labelledby="ab-mvv">
+  <div class="container">
+    <h2 class="sr-only" id="ab-mvv">Mission, vision and values</h2>
+    <div class="ab-statement reveal"><span class="eyebrow">Mission</span><p>To make business communication simpler, more accessible and more intelligent, helping businesses connect with their customers without unnecessary operational complexity.</p></div>
+    <div class="ab-statement reveal"><span class="eyebrow">Vision</span><p>To build a unified communications platform where business calling, messaging and AI-powered customer engagement work together in one connected environment.</p></div>
+    <div class="ab-values reveal">
+      <span class="eyebrow">Values</span>
+      <ul>
+        <li>Accessibility</li><li>Practical innovation</li><li>Simplicity</li><li>Customer connection</li><li>Reliability</li><li>Continuous evolution</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="about-faq">
-  <div class="container about-narrow">
-    <h2 class="h2 center" id="about-faq" style="margin-bottom:32px">About <span class="serif">NetherTech.</span></h2>
+<!-- 08 · Built in India -->
+<section class="ab-section ab-india" aria-labelledby="ab-india">
+  <div class="container ab-split">
+    <div class="ab-globe reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><defs><radialGradient id="abg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a3dff" stop-opacity=".55"/><stop offset="1" stop-color="#3a03b5" stop-opacity=".08"/></radialGradient></defs>
+        <circle cx="200" cy="200" r="150" fill="url(#abg)" stroke="currentColor" stroke-opacity=".25"/>
+        <g fill="none" stroke="currentColor" stroke-opacity=".16"><ellipse cx="200" cy="200" rx="150" ry="55"/><ellipse cx="200" cy="200" rx="150" ry="105"/><ellipse cx="200" cy="200" rx="55" ry="150"/><ellipse cx="200" cy="200" rx="105" ry="150"/><line x1="50" y1="200" x2="350" y2="200"/><line x1="200" y1="50" x2="200" y2="350"/></g>
+        <path class="ab-arc" d="M262 214 Q170 60 96 150" fill="none" stroke="url(#abarc)" stroke-width="3" stroke-linecap="round"/>
+        <defs><linearGradient id="abarc" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e9029b"/><stop offset="1" stop-color="#c9a6ff"/></linearGradient></defs>
+        <circle cx="262" cy="214" r="7" fill="#e9029b"/><circle cx="262" cy="214" r="16" fill="none" stroke="#e9029b" class="ab-ping"/>
+        <circle cx="96" cy="150" r="6" fill="#c9a6ff"/>
+        <text x="270" y="240" fill="currentColor" font-size="14" font-weight="700">India</text><text x="40" y="138" fill="currentColor" font-size="14" font-weight="700" opacity=".8">US customers</text>
+      </svg>
+    </div>
+    <div class="ab-split__body">
+      <p class="eyebrow reveal">Built in India</p>
+      <h2 class="ab-h2 reveal" id="ab-india">Built in India. <span class="serif">Ready for a connected world.</span></h2>
+      <p class="ab-lede reveal">NetherTech is a product of Beeq Media Labs (OPC) Pvt Ltd, India. It's designed, built and run from India.</p>
+      <p class="reveal">Our ambition is global, and it starts with businesses that serve customers in the US: teams that need a professional local business number and an organised way to handle calls and messages. NetherTech is an Indian product. It is not a US company and isn't owned by one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Questions (answer-first) -->
+<section class="ab-section" aria-labelledby="ab-faq">
+  <div class="container ab-narrow">
+    <h2 class="ab-h2 center" id="ab-faq">Questions about <span class="serif">NetherTech.</span></h2>
     <div class="faq">
-      <details class="faq-item"><summary>Who makes NetherTech?</summary><div class="faq-a"><p>NetherTech is built and run by {{site.company.name}}, a performance marketing studio in India. More about them at <a href="{{site.company.url}}" target="_blank" rel="noopener">beeqmedialabs.com</a>.</p></div></details>
-      <details class="faq-item"><summary>Who is NetherTech for?</summary><div class="faq-a"><p>NetherTech is for small and growing businesses that want a professional business phone line without desk phones or IT staff. That includes sales teams, support desks, clinics, agencies, and teams in India that serve customers in the US.</p></div></details>
-      <details class="faq-item"><summary>Where is NetherTech data stored?</summary><div class="faq-a"><p>Account data, recordings, voicemail and verification documents are stored in India, in Mumbai. Read more on the <a href="/security">data security</a> page.</p></div></details>
-      <details class="faq-item"><summary>Which networks does NetherTech use?</summary><div class="faq-a"><p>NetherTech connects calls and messages through carrier networks including Twilio, and Plivo for Indian numbers, and works with channel partners who help businesses get set up.</p></div></details>
+      <details class="faq-item"><summary>What is NetherTech?</summary><div class="faq-a"><p>NetherTech is a business communication platform that combines cloud business calling and business SMS and MMS messaging, with AI-powered lead engagement planned for V2. It is built in India by Beeq Media Labs (OPC) Pvt Ltd.</p></div></details>
+      <details class="faq-item"><summary>Which company operates NetherTech?</summary><div class="faq-a"><p>NetherTech is a product of Beeq Media Labs (OPC) Pvt Ltd, a company based in India.</p></div></details>
+      <details class="faq-item"><summary>Who is behind NetherTech?</summary><div class="faq-a"><p>NetherTech's founding team is Arijeet Das, Technical Head, and Priyanka Boral, UI/UX Developer.</p></div></details>
+      <details class="faq-item"><summary>What problem does NetherTech address?</summary><div class="faq-a"><p>NetherTech aims to make professional business communication more accessible for small teams, especially teams serving US customers, who face barriers such as US company details, banking or payment arrangements and complex phone infrastructure.</p></div></details>
+      <details class="faq-item"><summary>When are NetherTech V1 and V2 expected?</summary><div class="faq-a"><p>Development started on 30 November 2026. The V1 target is March 2027 and the V2 target is June 2027. These are target dates, not completed launches.</p></div></details>
     </div>
   </div>
 </section>
 
-<section class="cta">
+<!-- 09 · Closing CTA -->
+<section class="cta ab-cta">
   <div class="container">
-    <h2>Ready when your <span class="serif">phone is.</span></h2>
-    <p class="lead">Pick a plan, choose your number and take your first call in a browser tab.</p>
-    <div class="cta__actions"><a class="btn btn--primary" href="/pricing">Get started</a><a class="btn btn--outline" href="/contact">Talk to us</a></div>
+    <h2>Your business is ready to connect. <span class="serif">Are you?</span></h2>
+    <div class="hero-ctas"><a class="btn btn--outline" href="/">Explore NetherTech</a><a class="btn btn--primary" href="/pricing">Get started</a></div>
   </div>
 </section>

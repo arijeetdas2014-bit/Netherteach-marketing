@@ -31,7 +31,7 @@ const helpers = {
           <li><strong>${numbersText(p)}</strong></li>
           <li>Visual call flows and IVR</li>
           <li>Extensions, departments and user groups</li>
-          <li>Business SMS with approved templates</li>
+          <li>Add the SMS &amp; MMS plan anytime</li>
           <li>Admin two-factor sign-in and audit log</li>
         </ul>
       </article>`).join('\n');
@@ -44,8 +44,31 @@ const helpers = {
         <span class="mini-plan__meta">${p.minutes} min per user · ${numbersText(p)}</span>
       </a>`).join('\n');
   },
+  smsCards() {
+    const inr = (n) => '₹' + n.toLocaleString('en-IN');
+    return site.smsPlans.map((p) => `
+      <article class="plan plan--sms${p.recommended ? ' plan--featured' : ''}" id="${p.code}">
+        ${p.recommended ? '<span class="plan__flag">Most popular</span>' : ''}
+        <h3 class="plan__name">${esc(p.name)}</h3>
+        <p class="plan__tagline">${esc(p.tagline)}</p>
+        <p class="plan__price"><span class="plan__amount plan__amount--inr">${inr(p.price)}</span><span class="plan__per">per company / month</span></p>
+        <ul class="check-list">
+          <li><strong>${p.credits.toLocaleString('en-IN')} credits</strong> every month</li>
+          <li>Shared by your whole company</li>
+          <li>Up to ${p.credits.toLocaleString('en-IN')} SMS segments or ${Math.floor(p.credits / site.smsCredits.mms).toLocaleString('en-IN')} MMS</li>
+          <li>About ${inr(Math.round(p.price / p.credits * 100) / 100)} per credit</li>
+        </ul>
+      </article>`).join('\n');
+  },
+  smsTopups() {
+    const inr = (n) => '₹' + n.toLocaleString('en-IN');
+    return site.smsTopups.map((t) => `<li><b>${t.credits.toLocaleString('en-IN')} credits</b><span>${inr(t.price)}</span></li>`).join('');
+  },
+  smsJson() {
+    return esc(JSON.stringify({ plans: site.smsPlans.map(({ name, credits, price }) => ({ name, credits, price })), credits: site.smsCredits }));
+  },
   plansJson() {
-    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers }))));
+    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
   },
   contactLines() {
     const out = [];
@@ -126,7 +149,7 @@ const organization = {
   slogan: site.tagline,
   description: 'NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.',
   brand: { '@type': 'Brand', name: site.name },
-  parentOrganization: { '@type': 'Organization', '@id': `${site.company.url}/#organization`, name: site.company.name, url: site.company.url },
+  parentOrganization: { '@type': 'Organization', '@id': `${site.company.url}/#organization`, name: site.company.name, legalName: site.company.legalName, url: site.company.url, address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
   knowsAbout: ['Cloud PBX', 'Business phone systems', 'VoIP', 'IVR phone menus', 'Call routing', 'Business SMS', 'Virtual phone numbers'],
   areaServed: ['IN', 'US', 'Worldwide'],
   ...(site.contact.email || site.contact.phone
@@ -153,6 +176,9 @@ for (const file of pages) {
     ...(meta.about && { about: meta.about.map((name) => ({ '@type': 'Thing', name })) }),
   };
   const graph = [organization, webpage];
+  if (meta.people) {
+    for (const p of site.team) graph.push({ '@type': 'Person', '@id': `${site.baseUrl}/about#${p.id}`, name: p.name, jobTitle: p.role, image: `${site.baseUrl}${p.photo}`, sameAs: p.links, worksFor: { '@id': `${site.baseUrl}/#organization` } });
+  }
   if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.baseUrl}/#website`, url: `${site.baseUrl}/`, name: site.name, publisher: { '@id': `${site.baseUrl}/#organization` } });
   if (meta.path !== '/' && meta.crumb) {
     const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.baseUrl}/` }];

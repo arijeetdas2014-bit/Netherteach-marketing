@@ -21,7 +21,7 @@ RewriteRule ^(help-centre|knowledge-base|knowledgebase|support)(\.html)?/?$ /hel
 RewriteRule ^(privacy-policy|privacy\.php)/?$ /privacy [R=301,L]
 RewriteRule ^(terms-and-conditions|terms-of-service|tos)/?$ /terms [R=301,L]
 RewriteRule ^(data-security|trust)/?$ /security [R=301,L]
-RewriteRule ^about(\.html)?/?$ / [R=301,L]
+RewriteRule ^about-us(\.html)?/?$ /about [R=301,L]
 
 # /index.html -> /, /page.html -> /page
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
