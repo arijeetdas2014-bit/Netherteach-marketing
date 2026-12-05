@@ -249,6 +249,61 @@
   });
 
   /* ---------- Pricing calculator ---------- */
+
+  /* ---------- Currency: USD (PayPal) or INR (Razorpay) ----------
+     Same rule as the dashboard's checkout: INR uses the day's ECB reference rate
+     (frankfurter) plus a ₹1-per-dollar markup; USD is billed through PayPal. */
+  const CUR = (() => {
+    const fx = (() => { try { return JSON.parse(document.body.dataset.fx || '{}'); } catch (e) { return {}; } })();
+    const KEY = 'nt-cur', RK = 'nt-fx';
+    let cur = null, rate = null, failed = false;
+    try { cur = localStorage.getItem(KEY); } catch (e) {}
+    if (cur !== 'USD' && cur !== 'INR') { const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); cur = /Kolkata|Calcutta/.test(tz) ? 'INR' : 'USD'; }
+    try { const c = JSON.parse(localStorage.getItem(RK) || 'null'); if (c && Date.now() - c.t < 6 * 3600e3) rate = c.r; } catch (e) {}
+    const listeners = [];
+    const money = (v, c) => {
+      const d = v < 100 && v !== Math.round(v) ? 2 : 0;
+      const opts = { minimumFractionDigits: d, maximumFractionDigits: d };
+      return c === 'INR' ? '₹' + v.toLocaleString('en-IN', opts) : '$' + v.toLocaleString('en-US', opts);
+    };
+    const convert = (v, from) => {
+      if (from === cur) return v;
+      if (!rate) return null;
+      const r = from === 'USD' ? v * rate : v / rate;
+      return r >= 100 ? Math.round(r) : Math.round(r * 100) / 100;
+    };
+    const show = (v, from) => { const c = convert(v, from); return c === null ? money(v, from) : money(c, cur); };
+    const note = () => cur === 'USD'
+      ? 'Prices in US dollars. You pay through PayPal, and a payment processing fee is added at checkout.'
+      : rate ? `Prices in rupees at today's rate (₹${(rate).toFixed(2)} per dollar, including the ₹${fx.markupInr ?? 1} markup). You pay through Razorpay, with GST and a payment processing fee added at checkout.`
+        : failed ? 'Today’s exchange rate couldn’t load, so dollar plans are shown in USD. Your exact rupee price is shown at checkout through Razorpay.'
+        : 'Loading today’s exchange rate…';
+    const render = () => {
+      document.documentElement.dataset.cur = cur;
+      $$('[data-usd]').forEach((el) => { el.textContent = show(+el.dataset.usd, 'USD'); });
+      $$('[data-inr]').forEach((el) => { el.textContent = show(+el.dataset.inr, 'INR'); });
+      $$('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)));
+      $$('[data-cur-note]').forEach((n) => { n.textContent = note(); });
+      listeners.forEach((f) => f());
+    };
+    const load = () => {
+      if (rate || !fx.url) return;
+      fetch(fx.url).then((r) => r.json()).then((b) => {
+        const ref = +b.rates.INR; if (!(ref > 50 && ref < 200)) throw new Error('rate');
+        rate = Math.round((ref + (fx.markupInr ?? 1)) * 10000) / 10000;
+        try { localStorage.setItem(RK, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
+        render();
+      }).catch(() => { failed = true; render(); });
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cur]'); if (!b) return;
+      cur = b.dataset.cur; try { localStorage.setItem(KEY, cur); } catch (e) {}
+      render(); if (cur === 'INR') load();
+    });
+    if ($('[data-usd], [data-inr]')) { render(); load(); }
+    return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
+  })();
+
   const calc = $('[data-calc]');
   if (calc) {
     const plans = JSON.parse(calc.dataset.plans);
@@ -259,11 +314,11 @@
       users = Math.min(Math.max(users, plan.minUsers), plan.maxUsers);
       const packs = users / 3;
       o('users').textContent = `${users} users`;
-      o('total').textContent = `$${(users * plan.price).toLocaleString('en-US')}`;
+      o('total').textContent = CUR.show(users * plan.price, 'USD');
       o('plan-name').textContent = plan.name;
       o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
       o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
-      o('rate').textContent = `$${plan.price} × ${users} users`;
+      o('rate').textContent = `${CUR.show(plan.price, 'USD')} × ${users} users`;
       if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
       o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
@@ -273,6 +328,7 @@
     $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));
     o('minus').addEventListener('click', () => { users -= 3; render(); });
     o('plus').addEventListener('click', () => { users += 3; render(); });
+    CUR.on(render);
     render();
   }
 
@@ -374,9 +430,10 @@
       const credits = v.sms * v.seg * cfg.credits.smsSegment + v.mms * cfg.credits.mms;
       const fit = cfg.plans.find((p) => p.credits >= credits);
       $('[data-credits]', est).textContent = `${fmt(credits)} credits`;
-      $('[data-fit]', est).textContent = fit ? `${fit.name} plan fits (${fmt(fit.credits)} credits, ₹${fmt(fit.price)}/month)` : 'More than Enterprise: add top-ups or talk to us';
+      $('[data-fit]', est).textContent = fit ? `${fit.name} plan fits (${fmt(fit.credits)} credits, ${CUR.show(fit.price, 'INR')}/month)` : 'More than Enterprise: add top-ups or talk to us';
     };
     $$('input[data-k]', est).forEach((i) => i.addEventListener('input', calcEst));
+    CUR.on(calcEst);
     calcEst();
   }
 })();
