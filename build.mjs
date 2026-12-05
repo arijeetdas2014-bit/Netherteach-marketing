@@ -209,6 +209,14 @@ for (const file of pages) {
       offers: site.plans.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD', url: `${site.baseUrl}/pricing#${p.code}`, description: `Per user per month. ${p.users}, ${p.minutes} minutes per user, ${numbersText(p)}.` })),
     });
   }
+  if (meta.service) {
+    graph.push({
+      '@type': 'Service', '@id': `${url}#service`, name: meta.service.name, serviceType: meta.service.type, description: meta.description, url,
+      provider: { '@id': `${site.baseUrl}/#organization` }, brand: { '@type': 'Brand', name: site.name },
+      areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'India' }],
+      offers: { '@type': 'Offer', url: `${site.baseUrl}${meta.service.offerPath || '/pricing'}`, priceCurrency: meta.service.currency || 'USD', ...(meta.service.price && { price: String(meta.service.price) }), description: meta.service.offer },
+    });
+  }
   if (meta.post) {
     const p = site.posts.find((x) => x.slug === meta.post);
     graph.push({ '@type': 'BlogPosting', headline: p.title, description: p.excerpt, image: `${site.baseUrl}${p.image}`, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.baseUrl}/#organization` }, mainEntityOfPage: url });

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Call Flows and IVR Builder, Drag and Drop | NetherTech</title>
+<meta name="description" content="Build your business call flow by dragging boxes: business hours, IVR menus, ring groups, queues, voicemail and forwarding. Test it with a test call, then publish. Included in every NetherTech voice plan.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/call-flows-ivr">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Call Flows and IVR Builder, Drag and Drop | NetherTech">
+<meta property="og:description" content="Build your business call flow by dragging boxes: business hours, IVR menus, ring groups, queues, voicemail and forwarding. Test it with a test call, then publish. Included in every NetherTech voice plan.">
+<meta property="og:url" content="https://netherteach.com/call-flows-ivr">
+<meta property="og:image" content="https://netherteach.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=18">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"BeeQ Media Labs","legalName":"Beeq Media Labs (OPC) Pvt Ltd","url":"https://beeqmedialabs.com","address":{"@type":"PostalAddress","addressCountry":"IN"}},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/call-flows-ivr#webpage","url":"https://netherteach.com/call-flows-ivr","name":"Call Flows and IVR Builder, Drag and Drop | NetherTech","description":"Build your business call flow by dragging boxes: business hours, IVR menus, ring groups, queues, voicemail and forwarding. Test it with a test call, then publish. Included in every NetherTech voice plan.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-03","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]},"about":[{"@type":"Thing","name":"IVR"},{"@type":"Thing","name":"Call flow builder"},{"@type":"Thing","name":"Call routing"},{"@type":"Thing","name":"Auto attendant"},{"@type":"Thing","name":"Call queues"},{"@type":"Thing","name":"Business hours routing"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"Call Flows & IVR","item":"https://netherteach.com/call-flows-ivr"}]},{"@type":"Service","@id":"https://netherteach.com/call-flows-ivr#service","name":"NetherTech Call Flows & IVR","serviceType":"Visual call flow and IVR builder","description":"Build your business call flow by dragging boxes: business hours, IVR menus, ring groups, queues, voicemail and forwarding. Test it with a test call, then publish. Included in every NetherTech voice plan.","url":"https://netherteach.com/call-flows-ivr","provider":{"@id":"https://netherteach.com/#organization"},"brand":{"@type":"Brand","name":"NetherTech"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"India"}],"offers":{"@type":"Offer","url":"https://netherteach.com/pricing","priceCurrency":"USD","price":"25","description":"Included in every NetherTech voice plan, from $25 per user per month."}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an IVR?","acceptedAnswer":{"@type":"Answer","text":"An IVR (interactive voice response) is the phone menu callers hear, such as \"press 1 for Sales, press 2 for Support\". It sends each caller to the right person or team based on the key they press. In NetherTech, the IVR menu is one step in a call flow."}},{"@type":"Question","name":"What is a call flow?","acceptedAnswer":{"@type":"Answer","text":"A call flow is the set of rules for what happens when someone calls your business number: whether you're open, which menu they hear, who rings, whether they wait in a queue, and where voicemail goes. In NetherTech you build it by dragging and connecting steps on a canvas."}},{"@type":"Question","name":"Is the call flow builder included in my plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Call flows, IVR menus, business hours, ring groups, queues and voicemail are included in every NetherTech voice plan (Starter, Business and Enterprise) at no extra charge."}},{"@type":"Question","name":"Can I test a call flow before it goes live?","acceptedAnswer":{"@type":"Answer","text":"Yes. Changes save as a draft and live calls keep using the published version. You can run a test call through the simulator, and NetherTech blocks publishing if a step is missing settings, points to something deleted, or loops forever."}},{"@type":"Question","name":"Can I record my own greetings?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload an MP3 or WAV file up to 5 MB, or type your greeting and have it read aloud in English (India, US or UK) or Hindi. Queues can also play your own hold music."}},{"@type":"Question","name":"What happens to a number without a call flow?","acceptedAnswer":{"@type":"Answer","text":"Each number points to one published call flow. A number without a flow rings extension 101, the default extension every company starts with."}}]}]}</script>
+</head>
+<body data-fx="{&quot;url&quot;:&quot;https://api.frankfurter.dev/v1/latest?base=USD&amp;symbols=INR&quot;,&quot;markupInr&quot;:1}" class="page-service">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=18" alt="NetherTech" width="248" height="33">
+      <img class="logo-on-light" src="/assets/img/logo.png?v=18" alt="" width="248" height="33">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/#product" data-nav="product" aria-current="page">Product</a>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/about" data-nav="about">About</a>
+      <a href="/blog/" data-nav="blog">What's Poppin'</a>
+      <a href="/contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="cur-mini" role="group" aria-label="Currency">
+        <button type="button" data-cur="USD" aria-pressed="true" title="US dollars, pay with PayPal">USD</button>
+        <button type="button" data-cur="INR" aria-pressed="false" title="Indian rupees, pay with Razorpay">INR</button>
+      </div>
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm nav-cta" href="/pricing"><span class="nav-cta__full">Get started</span><span class="nav-cta__short" aria-hidden="true">Start</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a class="brand drawer__logo" href="/" aria-label="NetherTech home">
+    <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=18" alt="NetherTech" width="496" height="66">
+    <img class="logo-on-light" src="/assets/img/logo.png?v=18" alt="" width="496" height="66">
+  </a>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <a href="/#product"><span>01</span>Product</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/about"><span>04</span>About us</a>
+    <a href="/blog/"><span>05</span>What's Poppin'</a>
+    <a href="/help"><span>06</span>Knowledge base</a>
+    <a href="/contact"><span>07</span>Contact</a>
+  </nav>
+  <div class="drawer__cur" role="group" aria-label="Currency">
+    <button type="button" class="flag-btn" data-cur="USD" aria-pressed="true" aria-label="US dollars, pay with PayPal" title="USD · PayPal"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3c3b6e"/><g fill="#fff"><circle cx="4" cy="3.5" r="1"/><circle cx="9.5" cy="3.5" r="1"/><circle cx="15" cy="3.5" r="1"/><circle cx="20.5" cy="3.5" r="1"/><circle cx="6.8" cy="7.5" r="1"/><circle cx="12.3" cy="7.5" r="1"/><circle cx="17.8" cy="7.5" r="1"/><circle cx="4" cy="11.5" r="1"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="15" cy="11.5" r="1"/><circle cx="20.5" cy="11.5" r="1"/><circle cx="6.8" cy="15.5" r="1"/><circle cx="12.3" cy="15.5" r="1"/><circle cx="17.8" cy="15.5" r="1"/><circle cx="4" cy="19" r="1"/><circle cx="9.5" cy="19" r="1"/><circle cx="15" cy="19" r="1"/><circle cx="20.5" cy="19" r="1"/></g></svg></button>
+    <button type="button" class="flag-btn" data-cur="INR" aria-pressed="false" aria-label="Indian rupees, pay with Razorpay" title="INR · Razorpay"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="13.34" fill="#ff9933"/><rect y="13.33" width="60" height="13.34" fill="#fff"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#000080" stroke-width="1"/><circle cx="30" cy="20" r="1" fill="#000080"/><g stroke="#000080" stroke-width=".45"><line x1="30" y1="14.8" x2="30" y2="25.2"/><line x1="24.8" y1="20" x2="35.2" y2="20"/><line x1="26.3" y1="16.3" x2="33.7" y2="23.7"/><line x1="33.7" y1="16.3" x2="26.3" y2="23.7"/></g></svg></button>
+  </div>
+  <div class="drawer__cta">
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a> product</p>
+</aside>
+
+<main id="main">
+<!-- 01 · Hero -->
+<section class="sv-hero" aria-labelledby="sv-h1">
+  <div class="container sv-hero__grid">
+    <div>
+      <p class="eyebrow reveal">Call Flows &amp; IVR</p>
+      <h1 class="reveal" id="sv-h1">Build it like a playlist. <span class="serif grad-text">Test it first.</span></h1>
+      <p class="lead reveal">"Press 1 for Sales" without calling IT. Drag boxes onto a canvas to decide what happens when someone calls: open or closed, which menu, who rings, who waits, where voicemail goes. Run a test call, hit Publish, done.</p>
+      <div class="hero-ctas reveal"><a class="btn btn--solid" href="/pricing">See plans →</a><a class="btn btn--outline" href="/#how-it-works">Watch it build</a></div>
+      <p class="sv-hero__note reveal">Included in every voice plan · no extra charge</p>
+    </div>
+    <div class="sv-visual reveal" data-delay="1" aria-label="Example call flow: incoming call, business hours, IVR menu, then a ring group, a queue or voicemail">
+      <div class="sv-visual__bar"><b>Main line · Call flow</b><span class="sv-live">Published</span></div>
+      <div class="sv-flow" aria-hidden="true">
+        <div class="sv-node sv-node--hot"><span class="k">INCOMING CALL</span><b>Main line rings</b></div>
+        <span class="sv-link"></span>
+        <div class="sv-node" style="--c:#a855f7"><span class="k">BUSINESS HOURS</span><b>Are we open?</b><small>Mon–Fri · 9:00–18:00 IST</small></div>
+        <span class="sv-link"></span>
+        <div class="sv-node" style="--c:#c026d3"><span class="k">MENU (IVR)</span><b>Press a key</b><small>1 Sales · 2 Support · 0 Front desk</small></div>
+        <span class="sv-link"></span>
+        <div class="sv-branches">
+          <div class="sv-node" style="--c:#d946ef"><span class="k">RING GROUP</span><b>1 · Sales</b></div>
+          <div class="sv-node" style="--c:#e9029b"><span class="k">QUEUE</span><b>2 · Support</b></div>
+          <div class="sv-node" style="--c:#1e8e5a"><span class="k">EXTENSION</span><b>0 · Ext 100</b></div>
+        </div>
+      </div>
+      <div class="sv-rows" aria-hidden="true"><div class="sv-row sv-row--ok">✓ Test call passed · no errors found</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · At a glance -->
+<section class="sv-glance" aria-label="NetherTech Call Flows and IVR at a glance">
+  <div class="container">
+    <div class="answer-box reveal"><b>What is the NetherTech call flow builder?</b><p>The NetherTech call flow builder is a drag-and-drop tool for deciding what happens when someone calls your business number. You connect steps such as business hours, an IVR menu, ring groups, queues, voicemail, forwarding to an outside number, a played message and hang-up. You can run a test call before publishing, and only an admin with two-factor sign-in can publish. It is included in every NetherTech voice plan.</p></div>
+  </div>
+</section>
+
+<!-- 03 · The steps -->
+<section class="section" aria-labelledby="sv-blocks">
+  <div class="container sv-split">
+    <div class="reveal">
+      <p class="eyebrow">The building blocks</p>
+      <h2 class="h2" id="sv-blocks">Nine boxes. <span class="serif">Endless ways to say hello.</span></h2>
+      <p class="lead">Drag a step onto the canvas, drag from its exit to the next step, set it up in the side panel. On your phone, the same flow shows as a tidy list.</p>
+    </div>
+    <div class="sv-chips reveal" data-delay="1" style="align-content:start">
+      <span><i>→</i>Incoming call</span>
+      <span><i>◷</i>Business hours</span>
+      <span><i>#</i>IVR menu</span>
+      <span><i>☎</i>Ring extensions</span>
+      <span><i>≡</i>Queue</span>
+      <span><i>✉</i>Voicemail</span>
+      <span><i>↗</i>Forward to an outside number</span>
+      <span><i>♪</i>Play message</span>
+      <span><i>✕</i>Hang up</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Features -->
+<section class="section section--alt" aria-labelledby="sv-feat">
+  <div class="container">
+    <div class="sv-section-head reveal">
+      <p class="eyebrow">What you get</p>
+      <h2 class="h2" id="sv-feat">Every caller, <span class="serif">sent to the right human.</span></h2>
+    </div>
+    <div class="sv-features">
+      <article class="sv-card reveal"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Business hours that get it</h3><p>Set your time zone, several opening periods a day and holidays. Open goes one way, closed goes another.</p></article>
+      <article class="sv-card reveal" data-delay="1"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h.01M12 8h.01M15 8h.01M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><h3>IVR menus</h3><p>"Press 1 for Sales." Use keys 0 to 9, * and #, and choose how long to wait and how often to repeat the menu.</p></article>
+      <article class="sv-card reveal" data-delay="2"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/></svg></span><h3>Ring the right people</h3><p>Ring chosen extensions, a whole department or a user group, all at once or one by one.</p></article>
+      <article class="sv-card reveal"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><h3>Queues with a vibe</h3><p>Callers wait their turn with hold music (ours or your own upload), hear their place in line and get a wait limit you control.</p></article>
+      <article class="sv-card reveal" data-delay="1"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span><h3>Greetings, your voice or ours</h3><p>Type a greeting and have it read aloud in English (India, US or UK) or Hindi, or upload your own MP3 or WAV.</p></article>
+      <article class="sv-card reveal" data-delay="2"><span class="sv-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Voicemail to email</h3><p>Set the greeting and the maximum length, and send new voicemails to the number's owner or your admins by email.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Safe publishing -->
+<section class="section" aria-labelledby="sv-how">
+  <div class="container">
+    <div class="sv-section-head center reveal">
+      <p class="eyebrow">Draft, test, publish</p>
+      <h2 class="h2" id="sv-how">Break things in drafts, <span class="serif">not on live calls.</span></h2>
+    </div>
+    <div class="sv-steps">
+      <div class="sv-step reveal"><h3>Draft</h3><p>Your changes save automatically as a draft. Live calls keep using the published version until you're ready.</p></div>
+      <div class="sv-step reveal" data-delay="1"><h3>Test</h3><p>Run a test call through the simulator. NetherTech blocks publishing if something's missing or loops forever, and warns you about dead ends.</p></div>
+      <div class="sv-step reveal" data-delay="2"><h3>Publish</h3><p>An admin with two-factor sign-in hits Publish. Every version is saved and every change is recorded in the audit history.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · V2 -->
+<section class="section section--alt" aria-labelledby="sv-v2" style="padding-top:60px">
+  <div class="container">
+    <div class="sv-next reveal">
+      <div>
+        <span class="sv-tag">Planned · NetherTech V2</span>
+        <h2 class="h3" id="sv-v2">Outbound gets smart too.</h2>
+        <p>This is the roadmap, not the menu. V2 isn't part of today's plans and has no price yet.</p>
+        <a class="link-arrow" href="/pricing#v2">See the V2 roadmap →</a>
+      </div>
+      <ul>
+        <li><b>Planned</b>A predictive dialler with admin-set calling windows and a press-1 menu</li>
+        <li><b>Planned</b>An AI agent that calls new leads and follows up by voice, WhatsApp and SMS</li>
+        <li><b>Planned</b>HubSpot, Pipedrive and Salesforce connections</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FAQ -->
+<section class="section" id="faq" aria-labelledby="sv-faq">
+  <div class="container">
+    <div class="sv-section-head center reveal">
+      <p class="eyebrow">Quick answers</p>
+      <h2 class="h2" id="sv-faq">Call flows and IVR, <span class="serif">explained.</span></h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item"><summary>What is an IVR?</summary><div class="faq-a"><p>An IVR (interactive voice response) is the phone menu callers hear, such as "press 1 for Sales, press 2 for Support". It sends each caller to the right person or team based on the key they press. In NetherTech, the IVR menu is one step in a call flow.</p></div></details>
+      <details class="faq-item"><summary>What is a call flow?</summary><div class="faq-a"><p>A call flow is the set of rules for what happens when someone calls your business number: whether you're open, which menu they hear, who rings, whether they wait in a queue, and where voicemail goes. In NetherTech you build it by dragging and connecting steps on a canvas.</p></div></details>
+      <details class="faq-item"><summary>Is the call flow builder included in my plan?</summary><div class="faq-a"><p>Yes. Call flows, IVR menus, business hours, ring groups, queues and voicemail are included in every NetherTech voice plan (Starter, Business and Enterprise) at no extra charge.</p></div></details>
+      <details class="faq-item"><summary>Can I test a call flow before it goes live?</summary><div class="faq-a"><p>Yes. Changes save as a draft and live calls keep using the published version. You can run a test call through the simulator, and NetherTech blocks publishing if a step is missing settings, points to something deleted, or loops forever.</p></div></details>
+      <details class="faq-item"><summary>Can I record my own greetings?</summary><div class="faq-a"><p>Yes. Upload an MP3 or WAV file up to 5 MB, or type your greeting and have it read aloud in English (India, US or UK) or Hindi. Queues can also play your own hold music.</p></div></details>
+      <details class="faq-item"><summary>What happens to a number without a call flow?</summary><div class="faq-a"><p>Each number points to one published call flow. A number without a flow rings extension 101, the default extension every company starts with.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · More services -->
+<section class="section section--alt" aria-labelledby="sv-more" style="padding-top:80px">
+  <div class="container">
+    <div class="sv-section-head reveal"><p class="eyebrow">Pairs well with</p><h2 class="h2" id="sv-more">The rest of <span class="serif">the squad.</span></h2></div>
+    <div class="sv-more">
+      <a class="reveal" href="/business-phone"><span class="k">Business Phone</span><h3>Your work phone, in a browser tab.</h3><p>Business numbers, extensions, transfers and voicemail to email. No desk phones required.</p><span class="go">Explore Business Phone →</span></a>
+      <a class="reveal" data-delay="1" href="/business-sms"><span class="k">Business SMS &amp; MMS</span><h3>Texts from your business number.</h3><p>Send SMS and picture messages from approved templates, with safety checks on every message.</p><span class="go">Explore Business SMS →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2 class="reveal">Callers sorted. <span class="serif">Team sane.</span></h2>
+    <div class="hero-ctas"><a class="btn btn--solid" href="/pricing">See pricing →</a><a class="btn btn--outline" href="/contact">Talk to sales</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=18" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png?v=18" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a> product</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/pricing">Pricing</a><a href="/business-sms">Business SMS</a><a href="/business-phone">Business Phone</a><a href="/call-flows-ivr">Call Flows &amp; IVR</a></div>
+      <div><h2>Learn</h2><a href="/pricing#faq">Pricing FAQs</a><a href="/help">Knowledge base</a><a href="/blog/">What's Poppin'</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="/about">About us</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a></nav></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<script src="/assets/js/site.js?v=18" defer></script>
+</body>
+</html>
