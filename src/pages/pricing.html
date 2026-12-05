@@ -21,6 +21,7 @@
       <i aria-hidden="true">+</i>
       <div class="pr-step pr-step--opt"><span>2</span><b>SMS &amp; MMS add-on</b><small>The upgrade · per company</small></div>
     </div>
+    {{@currencySwitch}}
   </div>
 </section>
 
@@ -41,7 +42,7 @@
     <div class="plans">
       {{@pricingCards}}
     </div>
-    <p class="note center" style="margin-top:28px">Prices in US dollars, per user per month, before tax. Customers in India pay in rupees through Razorpay, converted at the day's rate, with GST and a payment processing fee added at checkout. Customers elsewhere pay in US dollars through PayPal.</p>
+    <p class="note center" style="margin-top:28px">Per user per month, before fees and tax. In US dollars you pay through PayPal. In rupees you pay through Razorpay, converted at the day's reference rate plus ₹1 per dollar, with GST added. A payment processing fee is added at checkout either way.</p>
   </div>
 </section>
 
@@ -58,7 +59,7 @@
         <caption class="sr-only">Comparison of NetherTech Starter, Business and Enterprise voice plans</caption>
         <thead><tr><th scope="col">Voice plan details</th><th scope="col">Starter</th><th scope="col">Business</th><th scope="col">Enterprise</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Price per user / month</th><td>$25</td><td>$49</td><td>$99</td></tr>
+          <tr><th scope="row">Price per user / month</th><td data-usd="25">$25</td><td data-usd="49">$49</td><td data-usd="99">$99</td></tr>
           <tr><th scope="row">Team size</th><td>3 users</td><td>3 to 9 users</td><td>3 to 48 users</td></tr>
           <tr><th scope="row">Users sold in packs of</th><td>3</td><td>3</td><td>3</td></tr>
           <tr><th scope="row">Calling minutes per user / month</th><td>2,000</td><td>5,000</td><td>10,000</td></tr>
@@ -121,7 +122,7 @@
           <li><span>Calling minutes</span><b data-minutes></b></li>
         </ul>
         <a class="btn btn--primary" data-cta data-base="{{site.signupUrl}}" href="{{site.signupUrl}}"><span>Get Business</span> →</a>
-        <p class="note" style="margin:14px 0 0">Before tax. INR price is shown at checkout. SMS &amp; MMS is billed separately.</p>
+        <p class="note" style="margin:14px 0 0">Before fees and tax. SMS &amp; MMS is billed separately.</p>
       </div>
     </div>
   </div>
@@ -135,11 +136,12 @@
       <h2 class="h2" id="sms-h">Because your customers <span class="serif">would rather text.</span></h2>
       <p class="lead">Business texting is its own monthly add-on that stacks on any voice plan. Credits go into one company balance everyone on the team can use. No per-person meters, no fights over who used it all.</p>
     </div>
+    {{@currencySwitch}}
     <div class="pr-require reveal"><b>Heads up: voice plan first.</b> The SMS &amp; MMS add-on only works on top of a Starter, Business or Enterprise voice plan. Pick a voice plan, then add texting anytime.</div>
     <div class="plans plans--4">
       {{@smsCards}}
     </div>
-    <p class="note center" style="margin-top:28px">Prices in Indian rupees per company per month, before GST. Messaging credits are separate from voice minutes.</p>
+    <p class="note center" style="margin-top:28px">Per company per month, before fees and tax. SMS &amp; MMS plans are priced in rupees; dollar amounts are converted at the day's rate. Messaging credits are separate from voice minutes.</p>
   </div>
 </section>
 
@@ -161,9 +163,9 @@
         <caption class="sr-only">Comparison of NetherTech SMS and MMS add-on plans</caption>
         <thead><tr><th scope="col">SMS &amp; MMS plan details</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Professional</th><th scope="col">Enterprise</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Price per company / month</th><td>₹999</td><td>₹2,799</td><td>₹8,999</td><td>₹24,999</td></tr>
+          <tr><th scope="row">Price per company / month</th><td data-inr="999">₹999</td><td data-inr="2799">₹2,799</td><td data-inr="8999">₹8,999</td><td data-inr="24999">₹24,999</td></tr>
           <tr><th scope="row">Credits every month</th><td>500</td><td>1,500</td><td>5,000</td><td>15,000</td></tr>
-          <tr><th scope="row">Approximate price per credit</th><td>₹2.00</td><td>₹1.87</td><td>₹1.80</td><td>₹1.67</td></tr>
+          <tr><th scope="row">Approximate price per credit</th><td data-inr="2.00">₹2.00</td><td data-inr="1.87">₹1.87</td><td data-inr="1.80">₹1.80</td><td data-inr="1.67">₹1.67</td></tr>
           <tr><th scope="row">Single-segment SMS, if credits used only for SMS</th><td>500</td><td>1,500</td><td>5,000</td><td>15,000</td></tr>
           <tr><th scope="row">MMS, if credits used only for MMS</th><td>125</td><td>375</td><td>1,250</td><td>3,750</td></tr>
           <tr class="group"><th scope="rowgroup" colspan="5">On every SMS &amp; MMS plan</th></tr>
@@ -182,7 +184,7 @@
         <h3>Running low? Top up.</h3>
         <p>One-off credit packs for your busy months, separate from your monthly plan.</p>
         <ul>{{@smsTopups}}</ul>
-        <p class="note">Prices in Indian rupees, before GST.</p>
+        <p class="note">Before fees and tax.</p>
       </div>
       <div class="pr-est reveal" data-sms-est data-sms="{{@smsJson}}">
         <h3>How many credits do you need?</h3>

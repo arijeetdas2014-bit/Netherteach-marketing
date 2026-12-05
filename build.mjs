@@ -23,7 +23,7 @@ const helpers = {
         ${p.recommended ? '<span class="plan__flag">Most popular</span>' : ''}
         <h3 class="plan__name">${esc(p.name)}</h3>
         <p class="plan__tagline">${esc(p.tagline)}</p>
-        <p class="plan__price"><span class="plan__currency">$</span><span class="plan__amount">${p.price}</span><span class="plan__per">per user / month</span></p>
+        <p class="plan__price"><span class="plan__amount" data-usd="${p.price}">$${p.price}</span><span class="plan__per">/ user / month</span></p>
         <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${site.signupUrl}?plan=${p.code}">Get ${esc(p.name)}</a>
         <ul class="check-list">
           <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
@@ -40,7 +40,7 @@ const helpers = {
     return site.plans.map((p) => `
       <a class="mini-plan${p.recommended ? ' mini-plan--featured' : ''}" href="/pricing#${p.code}">
         <span class="mini-plan__name">${esc(p.name)}${p.recommended ? ' <span class="badge badge--brand">Popular</span>' : ''}</span>
-        <span class="mini-plan__price">$${p.price}<small>/user/mo</small></span>
+        <span class="mini-plan__price"><span data-usd="${p.price}">$${p.price}</span><small>/user/mo</small></span>
         <span class="mini-plan__meta">${p.minutes} min per user · ${numbersText(p)}</span>
       </a>`).join('\n');
   },
@@ -51,22 +51,32 @@ const helpers = {
         ${p.recommended ? '<span class="plan__flag">Most popular</span>' : ''}
         <h3 class="plan__name">${esc(p.name)}</h3>
         <p class="plan__tagline">${esc(p.tagline)}</p>
-        <p class="plan__price"><span class="plan__amount plan__amount--inr">${inr(p.price)}</span><span class="plan__per">per company / month</span></p>
+        <p class="plan__price"><span class="plan__amount plan__amount--sms" data-inr="${p.price}">${inr(p.price)}</span><span class="plan__per">/ company / month</span></p>
         <ul class="check-list">
           <li><strong>${p.credits.toLocaleString('en-IN')} credits</strong> every month</li>
           <li>Shared by your whole company</li>
           <li>Up to ${p.credits.toLocaleString('en-IN')} SMS segments or ${Math.floor(p.credits / site.smsCredits.mms).toLocaleString('en-IN')} MMS</li>
-          <li>About ${inr(Math.round(p.price / p.credits * 100) / 100)} per credit</li>
+          <li>About <span data-inr="${(p.price / p.credits).toFixed(2)}">${inr(Math.round(p.price / p.credits * 100) / 100)}</span> per credit</li>
         </ul>
       </article>`).join('\n');
   },
   smsTopups() {
     const inr = (n) => '₹' + n.toLocaleString('en-IN');
-    return site.smsTopups.map((t) => `<li><b>${t.credits.toLocaleString('en-IN')} credits</b><span>${inr(t.price)}</span></li>`).join('');
+    return site.smsTopups.map((t) => `<li><b>${t.credits.toLocaleString('en-IN')} credits</b><span data-inr="${t.price}">${inr(t.price)}</span></li>`).join('');
   },
   smsJson() {
     return esc(JSON.stringify({ plans: site.smsPlans.map(({ name, credits, price }) => ({ name, credits, price })), credits: site.smsCredits }));
   },
+  currencySwitch() {
+    return `<div class="cur" data-cur-wrap>
+      <div class="cur-switch" role="group" aria-label="Show prices in">
+        <button type="button" data-cur="USD" aria-pressed="true"><b>$ USD</b><small>Pay with PayPal</small></button>
+        <button type="button" data-cur="INR" aria-pressed="false"><b>₹ INR</b><small>Pay with Razorpay</small></button>
+      </div>
+      <p class="cur-note" data-cur-note aria-live="polite">Prices in US dollars. You pay through PayPal, and a payment processing fee is added at checkout.</p>
+    </div>`;
+  },
+  fxJson() { return esc(JSON.stringify(site.fx)); },
   plansJson() {
     return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
   },

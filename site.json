@@ -50,7 +50,7 @@
       "recommended": false
     }
   ],
-  "version": "7",
+  "version": "8",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -228,5 +228,9 @@
   "smsCredits": {
     "smsSegment": 1,
     "mms": 4
+  },
+  "fx": {
+    "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR",
+    "markupInr": 1
   }
 }
