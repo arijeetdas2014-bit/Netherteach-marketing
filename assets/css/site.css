@@ -1085,3 +1085,15 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
   .nav-cta__full { display: none; } .nav-cta__short { display: inline; }
   .nav-actions .nav-cta { padding: 9px 10px; }
 }
+
+/* Mobile menu: close row, full-width logo, flag currency switch */
+.drawer__top { justify-content: flex-end; }
+.drawer__logo { display: block; width: 100%; margin-top: 14px; }
+.drawer__logo img { width: 100%; height: auto; }
+.drawer__tag { margin-top: 14px; }
+.drawer__cur { display: flex; gap: 12px; margin-top: 24px; }
+.flag-btn { flex: 1; display: grid; place-items: center; padding: 10px; border-radius: 5px; border: 1px solid var(--glass-line); background: rgba(127,90,240,.06); cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s; opacity: .55; }
+.flag-btn svg { width: 46px; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.flag-btn[aria-pressed="true"] { opacity: 1; border-color: transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(110deg,#6a03fa,#e9029b) border-box; border: 2px solid transparent; box-shadow: 0 10px 26px -12px rgba(233,2,155,.8); }
+.flag-btn:hover { opacity: 1; }
+.drawer__links a { white-space: nowrap; font-size: clamp(18px, 5.4vw, 28px); }
