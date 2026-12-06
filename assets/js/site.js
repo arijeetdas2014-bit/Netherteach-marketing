@@ -299,6 +299,8 @@
       $$('[data-cur-note]').forEach((n) => { n.textContent = note(); });
       listeners.forEach((f) => f());
     };
+    // a rate is needed whenever a price on the page is in the other currency
+    const needsRate = () => !!$(cur === 'INR' ? '[data-usd]' : '[data-inr]');
     const load = () => {
       if (rate || !fx.url) return;
       fetch(fx.url).then((r) => r.json()).then((b) => {
@@ -311,10 +313,10 @@
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-cur]'); if (!b) return;
       cur = b.dataset.cur; try { localStorage.setItem(KEY, cur); } catch (e) {}
-      render(); if (cur === 'INR' && $('[data-usd], [data-inr]')) load();
+      render(); if (needsRate()) load();
     });
     render();
-    if (cur === 'INR' && $('[data-usd], [data-inr]')) load();
+    if (needsRate()) load();
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
 
