@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v={{site.version}}">
 <script type="application/ld+json">{{page.schema}}</script>
 </head>
-<body data-fx="{{@fxJson}}" data-bill="{{@billJson}}" data-signup="{{@signupJson}}" data-signup-url="{{site.signupUrl}}" class="{{page.bodyClass}}">
+<body data-fx="{{@fxJson}}" data-bill="{{@billJson}}" data-signup="{{@signupJson}}" data-signup-url="{{site.signupUrl}}" data-track="{{site.trackUrl}}" class="{{page.bodyClass}}">
 <a class="skip-link" href="#main">Skip to content</a>
 {{> header}}
 <main id="main">
@@ -49,6 +49,10 @@
   </span>
   <span class="lbl" data-theme-label>Dark</span>
 </button>
+<div class="consent" role="dialog" aria-live="polite" aria-label="Website tracking" data-consent hidden>
+  <div class="consent__txt"><b>Can we measure your visit? 🍪</b><p>If you accept, we keep a random visit ID for 90 days and record which ad or link brought you, the pages and sign-up buttons you click, your IP address, device and approximate location, on our own servers. No third-party ad cookies. <a href="/privacy#cookies">Details</a></p></div>
+  <div class="consent__btns"><button type="button" class="btn btn--secondary" data-consent-choice="declined">Decline</button><button type="button" class="btn btn--primary" data-consent-choice="accepted">Accept</button></div>
+</div>
 <script src="/assets/js/site.js?v={{site.version}}" defer></script>
 </body>
 </html>

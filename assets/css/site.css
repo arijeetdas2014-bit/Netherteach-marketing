@@ -1507,6 +1507,18 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
   .hc-tile__txt small { display: none; }
 }
 /* ===== END Help centre */
+/* ===== Consent banner (website tracking) */
+.consent { position: fixed; left: 20px; bottom: 20px; z-index: 90; width: min(560px, calc(100vw - 40px)); display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass-strong); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: var(--glass-hi), var(--glass-shadow); animation: consent-in .35s ease both; }
+.consent[hidden] { display: none; }
+.consent__txt b { display: block; font-size: 16px; margin-bottom: 6px; }
+.consent__txt p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.consent__txt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.consent__btns { display: flex; gap: 10px; justify-content: flex-end; }
+.consent__btns .btn { min-height: 42px; padding: 0 20px; }
+@keyframes consent-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
+@media (max-width: 560px) { .consent { left: 10px; right: 10px; bottom: 10px; width: auto; } .consent__btns .btn { flex: 1; } }
+/* ===== END Consent banner */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
 .page-service .sv-hero__grid--mac { grid-template-columns: .82fr 1.18fr; gap: 48px; }

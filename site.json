@@ -5,6 +5,7 @@
   "baseUrl": "https://netherteach.com",
   "dashboardUrl": "https://dashboard.netherteach.com",
   "signupUrl": "https://dashboard.netherteach.com/signup",
+  "trackUrl": "https://dashboard.netherteach.com/api/track",
   "loginUrl": "https://dashboard.netherteach.com/login",
   "year": "2026",
   "contact": {
@@ -50,7 +51,7 @@
       "recommended": false
     }
   ],
-  "version": "29",
+  "version": "30",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -88,8 +89,8 @@
     "url": "https://beeqmedialabs.com",
     "legalName": "Beeq Media Labs (OPC) Pvt Ltd"
   },
-  "updated": "2026-12-03",
-  "updatedLabel": "3 December 2026",
+  "updated": "2026-12-07",
+  "updatedLabel": "7 December 2026",
   "partners": [
     {
       "name": "Twilio",
