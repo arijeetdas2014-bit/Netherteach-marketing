@@ -300,7 +300,7 @@
       listeners.forEach((f) => f());
     };
     // a rate is needed whenever a price on the page is in the other currency
-    const needsRate = () => !!$(cur === 'INR' ? '[data-usd]' : '[data-inr]');
+    const needsRate = () => !!$(cur === 'INR' ? '[data-usd], [data-plan-usd], [data-plan-was]' : '[data-inr]');
     const load = () => {
       if (rate || !fx.url) return;
       fetch(fx.url).then((r) => r.json()).then((b) => {
@@ -320,6 +320,36 @@
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
 
+  /* ---------- Billing period: monthly or yearly (yearly = 15% off voice plans only) ---------- */
+  const BILL = (() => {
+    const cfg = (() => { try { return JSON.parse(document.body.dataset.bill || '{}'); } catch (e) { return {}; } })();
+    const off = (cfg.yearlyDiscountPct ?? 15) / 100, KEY = 'nt-bill', listeners = [];
+    let per = null; try { per = localStorage.getItem(KEY); } catch (e) {}
+    if (per !== 'monthly' && per !== 'yearly') per = cfg.default === 'monthly' ? 'monthly' : 'yearly';
+    const factor = () => (per === 'yearly' ? 1 - off : 1);
+    const price = (usd) => Math.round(usd * factor() * 100) / 100;
+    // Signed sign-up links (built at deploy time): signup?c=<token> carries plan + billing period.
+    const tokens = (() => { try { return JSON.parse(document.body.dataset.signup || '{}'); } catch (e) { return {}; } })();
+    const signupBase = document.body.dataset.signupUrl || '';
+    const link = (plan) => { const t = tokens[plan] && tokens[plan][per]; return t ? `${signupBase}?c=${t}` : signupBase; };
+    const render = () => {
+      document.documentElement.dataset.bill = per;
+      $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
+      $$('[data-plan-was]').forEach((el) => { el.textContent = CUR.show(+el.dataset.planWas, 'USD'); el.hidden = per !== 'yearly'; });
+      $$('[data-bill-y]').forEach((el) => { el.textContent = per === 'yearly' ? el.dataset.billY : el.dataset.billM; });
+      $$('[data-bill-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billPick === per)));
+      $$('a[data-signup-plan]').forEach((a) => { a.href = link(a.dataset.signupPlan); });
+      listeners.forEach((f) => f());
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-bill-pick]'); if (!b) return;
+      per = b.dataset.billPick; try { localStorage.setItem(KEY, per); } catch (e) {}
+      render();
+    });
+    CUR.on(render); render();
+    return { get per() { return per; }, off, factor, price, link, on: (f) => listeners.push(f) };
+  })();
+
   const calc = $('[data-calc]');
   if (calc) {
     const plans = JSON.parse(calc.dataset.plans);
@@ -330,21 +360,26 @@
       users = Math.min(Math.max(users, plan.minUsers), plan.maxUsers);
       const packs = users / 3;
       o('users').textContent = `${users} users`;
-      o('total').textContent = CUR.show(users * plan.price, 'USD');
+      const unit = BILL.price(plan.price), month = Math.round(users * unit * 100) / 100;
+      o('total').textContent = CUR.show(month, 'USD');
+      const yl = o('year-line');
+      if (yl) yl.textContent = BILL.per === 'yearly'
+        ? `${CUR.show(Math.round(month * 12 * 100) / 100, 'USD')} billed once a year · you save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')}`
+        : `Billed monthly · go yearly to save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')} a year`;
       o('plan-name').textContent = plan.name;
       o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
       o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
-      o('rate').textContent = `${CUR.show(plan.price, 'USD')} × ${users} users`;
+      o('rate').textContent = `${CUR.show(unit, 'USD')} × ${users} users`;
       if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
       o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
-      const cta = o('cta'); cta.href = cta.dataset.base + '?plan=' + plan.code; cta.querySelector('span').textContent = `Get ${plan.name}`;
+      const cta = o('cta'); cta.href = BILL.link(plan.code); cta.querySelector('span').textContent = `Get ${plan.name}`;
       $$('[data-plan]', calc).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan.code)));
     };
     $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));
     o('minus').addEventListener('click', () => { users -= 3; render(); });
     o('plus').addEventListener('click', () => { users += 3; render(); });
-    CUR.on(render);
+    CUR.on(render); BILL.on(render);
     render();
   }
 
