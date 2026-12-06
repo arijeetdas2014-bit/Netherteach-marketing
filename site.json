@@ -50,7 +50,7 @@
       "recommended": false
     }
   ],
-  "version": "27",
+  "version": "28",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -139,11 +139,11 @@
     },
     {
       "name": "Skynet ERP",
-      "logo": "/assets/img/partners/skynet-erp.svg",
+      "logo": "/assets/img/partners/skynet-erp-light.svg",
       "h": 34,
       "w": 191,
       "keepColor": true,
-      "logoDark": "/assets/img/partners/skynet-erp-dark.svg"
+      "logoDark": "/assets/img/partners/skynet-erp-on-dark.svg"
     },
     {
       "name": "Pepolive",
