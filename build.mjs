@@ -123,6 +123,17 @@ const helpers = {
         <a class="cover-link" href="/blog/${p.slug}" aria-label="${esc(p.title)}"></a>
       </article>`).join('')}</div>`;
   },
+  reviewsSection() {
+    const preview = process.env.PREVIEW_REVIEWS === '1';
+    if (!(site.reviews && site.reviews.live) && !preview) return '';
+    let html = partial('reviews');
+    if (preview) {
+      const data = readFileSync(join(root, 'src/partials', 'reviews-sample.json'), 'utf8');
+      html = html.replace('data-reviews-src="/reviews.php"', 'data-reviews-src="" data-reviews-preview')
+        .replace('</section>', `<script type="application/json" data-rv-sample>${data.replace(/</g, '\\u003c')}</script>\n</section>`);
+    }
+    return html;
+  },
   lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
   highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
 };

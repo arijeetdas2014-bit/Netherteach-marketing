@@ -50,7 +50,7 @@
       "recommended": false
     }
   ],
-  "version": "24",
+  "version": "25",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -232,5 +232,9 @@
   "fx": {
     "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR",
     "markupInr": 1
+  },
+  "reviews": {
+    "live": false,
+    "note": "Set live to true once reviews.php returns real Google reviews (see reviews-config.php)."
   }
 }

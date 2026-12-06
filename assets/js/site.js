@@ -486,4 +486,42 @@
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); run();
   }
+
+  /* ---------- Google reviews (rendered from /reviews.php; hidden when there are none) ---------- */
+  const rv = $('[data-reviews]');
+  if (rv) {
+    const escH = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const card = (r, sample) => `<figure class="rv-card">${sample ? '<span class="rv-sample">Sample</span>' : ''}
+      <figcaption class="rv-who">${r.photo ? `<img src="${escH(r.photo)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : `<span class="rv-av">${escH((r.name || '?').trim().charAt(0))}</span>`}
+      <span><b>${escH(r.name)}</b><small>${escH(r.when)}</small></span><span class="rv-g rv-g--sm" aria-label="Google review">G</span></figcaption>
+      <span class="rv-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(Math.round(r.rating))}<i>${'★'.repeat(5 - Math.round(r.rating))}</i></span>
+      <blockquote>${escH(r.text)}</blockquote></figure>`;
+    const render = (d) => {
+      const list = (d && d.reviews || []).filter((r) => r && r.text);
+      if (!list.length) return;
+      const sample = !!d.sample;
+      $('[data-rv-rating]', rv).textContent = Number(d.rating || 0).toFixed(1);
+      $('[data-rv-total]', rv).textContent = d.total ? `${d.total} review${d.total > 1 ? 's' : ''} on Google` : 'on Google';
+      const link = $('[data-rv-link]', rv); if (d.url) link.href = d.url; else link.removeAttribute('href');
+      let pool = list.slice(); while (pool.length < 10) pool = pool.concat(list);
+      const half = Math.ceil(pool.length / 2), rows = [pool.slice(0, half), pool.slice(half).concat(pool.slice(0, Math.max(0, half - (pool.length - half))))];
+      $('[data-rv-rows]', rv).innerHTML = rows.map((row, i) => `<div class="rv-row${i ? ' rv-row--rev' : ''}"><div class="rv-track">${row.map((r) => card(r, sample)).join('')}${row.map((r) => card(r, sample)).join('').replace(/<figure /g, '<figure aria-hidden="true" ')}</div></div>`).join('');
+      if (sample) rv.insertAdjacentHTML('afterbegin', '<p class="rv-preview">Preview only · sample reviews · this section stays hidden on the live site until real Google reviews are connected</p>');
+      rv.hidden = false;
+    };
+    const inline = $('[data-rv-sample]', rv);
+    if (inline) { try { render(JSON.parse(inline.textContent)); } catch (e) {} }
+    else if (rv.dataset.reviewsSrc) fetch(rv.dataset.reviewsSrc, { headers: { Accept: 'application/json' } }).then((r) => r.ok ? r.json() : null).then(render).catch(() => {});
+  }
+
+  /* ---------- Speed: pause animations that are off screen (CSS + SVG/SMIL) ---------- */
+  if ('IntersectionObserver' in window) {
+    const heavy = $$('.mbk-wrap, .iph, .ag, .rv-rows, .phone-sec, .gs-card, .sv-visual, .xt-grid');
+    const setPaused = (el, paused) => {
+      el.classList.toggle('is-paused', paused);
+      el.querySelectorAll('svg').forEach((s) => { try { paused ? s.pauseAnimations() : s.unpauseAnimations(); } catch (e) {} });
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => setPaused(en.target, !en.isIntersecting)), { rootMargin: '200px 0px' });
+    heavy.forEach((el) => io.observe(el));
+  }
 })();
