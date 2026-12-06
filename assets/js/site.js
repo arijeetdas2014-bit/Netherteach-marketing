@@ -320,6 +320,75 @@
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
 
+  /* ---------- Visit tracking (consent first). A random click id, like Google's gclid, ties ads → visits → sign-ups ---------- */
+  const TRACK = (() => {
+    const CKEY = 'nt-consent', IKEY = 'nt-cid', LKEY = 'nt-landing', DAYS90 = 90 * 864e5, listeners = [];
+    const endpoint = document.body.dataset.track || '';
+    const bar = $('[data-consent]');
+    const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del: (k) => { try { localStorage.removeItem(k); } catch (e) {} } };
+    const PARAMS = { gclid: 'gclid', gbraid: 'gbraid', wbraid: 'wbraid', fbclid: 'fbclid', msclkid: 'msclkid', utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_term: 'utmTerm', utm_content: 'utmContent', kw: 'keyword', mt: 'matchType', cmp: 'campaignId', adg: 'adGroupId', ad: 'adId', net: 'network', dev: 'adsDevice' };
+    // Ad / campaign parameters of this page (kept for the session only until the visitor decides).
+    const q = new URLSearchParams(location.search);
+    const here = {};
+    Object.keys(PARAMS).forEach((p) => { const v = q.get(p); if (v) here[PARAMS[p]] = v.slice(0, 300); });
+    let landing = null; try { landing = JSON.parse(sessionStorage.getItem(LKEY) || 'null'); } catch (e) {}
+    if (!landing || Object.keys(here).length) {
+      landing = { ...here, landingPage: location.pathname, referrer: document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '' };
+      try { sessionStorage.setItem(LKEY, JSON.stringify(landing)); } catch (e) {}
+    }
+    const consent = () => (store.get(CKEY) || {}).choice || null;
+    const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
+    let cid = null;
+    const current = () => {
+      if (consent() !== 'accepted') return null;
+      const v = store.get(IKEY);
+      if (v && v.id && Date.now() - v.at < DAYS90) return v.id;
+      return null;
+    };
+    const send = (kind, extra) => {
+      if (!cid || !endpoint) return;
+      const body = JSON.stringify({ id: cid, kind, consent: true, consentAt: (store.get(CKEY) || {}).at, page: location.pathname, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, ...extra });
+      try { if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+      fetch(endpoint, { method: 'POST', body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+    };
+    const start = () => {
+      cid = current();
+      if (!cid) {
+        cid = uuid();
+        store.set(IKEY, { id: cid, at: Date.now() });
+        send('visit', landing || {});
+      } else {
+        send('page', Object.keys(here).length ? { ...here, referrer: document.referrer } : {});
+      }
+      listeners.forEach((f) => f());
+    };
+    const decide = (choice) => {
+      store.set(CKEY, { choice, at: new Date().toISOString(), v: 1 });
+      if (bar) bar.hidden = true;
+      if (choice === 'accepted') start();
+      else { store.del(IKEY); cid = null; listeners.forEach((f) => f()); }
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-consent-choice]');
+      if (b) return decide(b.dataset.consentChoice);
+      if (e.target.closest('[data-consent-open]')) { e.preventDefault(); if (bar) bar.hidden = false; return; }
+      // Sign-up clicks
+      const a = e.target.closest('a[href*="/signup"]');
+      if (a && cid) {
+        const plan = a.dataset.signupPlan || (/[?&]plan=([a-z]+)/.exec(a.href) || [])[1] || (a.closest('[data-calc]') ? ($('[data-plan][aria-pressed="true"]') || {}).dataset?.plan : undefined);
+        send('cta', { plan, billing: document.documentElement.dataset.bill, label: (a.textContent || '').trim().slice(0, 80) });
+      }
+    });
+    if (consent() === 'accepted') start();
+    else if (!consent() && bar) setTimeout(() => { bar.hidden = false; }, 900);
+    // Plain sign-up links (not plan buttons) carry the click id too.
+    const decorate = () => $$('a[href^="' + (document.body.dataset.signupUrl || '#none') + '"]:not([data-signup-plan]):not([data-cta])').forEach((a) => {
+      try { const u = new URL(a.href); if (cid) u.searchParams.set('cid', cid); else u.searchParams.delete('cid'); a.href = u.toString(); } catch (e) {}
+    });
+    listeners.push(decorate); decorate();
+    return { get id() { return cid; }, on: (f) => listeners.push(f) };
+  })();
+
   /* ---------- Billing period: monthly or yearly (yearly = 15% off voice plans only) ---------- */
   const BILL = (() => {
     const cfg = (() => { try { return JSON.parse(document.body.dataset.bill || '{}'); } catch (e) { return {}; } })();
@@ -331,7 +400,7 @@
     // Signed sign-up links (built at deploy time): signup?c=<token> carries plan + billing period.
     const tokens = (() => { try { return JSON.parse(document.body.dataset.signup || '{}'); } catch (e) { return {}; } })();
     const signupBase = document.body.dataset.signupUrl || '';
-    const link = (plan) => { const t = tokens[plan] && tokens[plan][per]; return t ? `${signupBase}?c=${t}` : signupBase; };
+    const link = (plan) => { const t = tokens[plan] && tokens[plan][per]; const id = TRACK.id; return (t ? `${signupBase}?c=${t}` : signupBase) + (id ? `${t ? '&' : '?'}cid=${id}` : ''); };
     const render = () => {
       document.documentElement.dataset.bill = per;
       $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
@@ -346,7 +415,7 @@
       per = b.dataset.billPick; try { localStorage.setItem(KEY, per); } catch (e) {}
       render();
     });
-    CUR.on(render); render();
+    CUR.on(render); TRACK.on(render); render();
     return { get per() { return per; }, off, factor, price, link, on: (f) => listeners.push(f) };
   })();
 
