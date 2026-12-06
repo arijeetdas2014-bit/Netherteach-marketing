@@ -1423,6 +1423,11 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .cx-swipe { display: block; width: max-content; margin: 0 auto 12px; padding: 6px 12px; border-radius: 5px; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(110deg,#6a03fa,#e9029b); animation: cx-nudge 1.6s ease-in-out infinite; }
 @keyframes cx-nudge { 50% { transform: translateX(6px); } }
 @media (max-width: 760px) { .cx-table tbody th { width: 92px; min-width: 92px; font-size: 11px; } .cx-verdict { grid-template-columns: 1fr; } .cx-table th, .cx-table td { padding: 14px; } .cx-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); } }
+.cx-table tr.cx-hot th, .cx-table tr.cx-hot td { padding-top: 22px; padding-bottom: 22px; background: linear-gradient(90deg, rgba(106,3,250,.16), rgba(233,2,155,.12)); border-bottom: 2px solid rgba(233,2,155,.45); }
+.cx-table tr.cx-hot th { color: var(--ink); font-size: 13.5px; }
+.cx-table tr.cx-hot td.cx-us { background: linear-gradient(180deg, rgba(106,3,250,.3), rgba(233,2,155,.22)); font-size: 16px; line-height: 1.7; }
+.cx-flag { display: block; width: max-content; margin-bottom: 8px; padding: 4px 8px; border-radius: 5px; font-size: 11px; letter-spacing: .08em; color: #fff; background: linear-gradient(110deg,#6a03fa,#e9029b); transform: rotate(-3deg); box-shadow: .2rem .2rem 0 #120b2e; }
+[data-theme="dark"] .cx-flag { box-shadow: .2rem .2rem 0 #fff; }
 /* ===== END Comparison */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
