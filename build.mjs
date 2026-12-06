@@ -23,7 +23,8 @@ const helpers = {
         ${p.recommended ? '<span class="plan__flag">Most popular</span>' : ''}
         <h3 class="plan__name">${esc(p.name)}</h3>
         <p class="plan__tagline">${esc(p.tagline)}</p>
-        <p class="plan__price"><span class="plan__amount" data-usd="${p.price}">$${p.price}</span><span class="plan__per">/ user / month</span></p>
+        <p class="plan__price"><s class="plan__was" data-plan-was="${p.price}">$${p.price}</s><span class="plan__amount" data-plan-usd="${p.price}">$${p.price}</span><span class="plan__per">/ user / month</span></p>
+        <p class="plan__bill" data-bill-y="Billed yearly · you save ${site.billing.yearlyDiscountPct}%" data-bill-m="Billed monthly · switch to yearly to save ${site.billing.yearlyDiscountPct}%">Billed yearly · you save ${site.billing.yearlyDiscountPct}%</p>
         <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${site.signupUrl}?plan=${p.code}">Get ${esc(p.name)}</a>
         <ul class="check-list">
           <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
@@ -40,7 +41,7 @@ const helpers = {
     return site.plans.map((p) => `
       <a class="mini-plan${p.recommended ? ' mini-plan--featured' : ''}" href="/pricing#${p.code}">
         <span class="mini-plan__name">${esc(p.name)}${p.recommended ? ' <span class="badge badge--brand">Popular</span>' : ''}</span>
-        <span class="mini-plan__price"><span data-usd="${p.price}">$${p.price}</span><small>/user/mo</small></span>
+        <span class="mini-plan__price"><span data-plan-usd="${p.price}">$${p.price}</span><small>/user/mo</small></span>
         <span class="mini-plan__meta">${p.minutes} min per user · ${numbersText(p)}</span>
       </a>`).join('\n');
   },
@@ -77,6 +78,10 @@ const helpers = {
     </div>`;
   },
   fxJson() { return esc(JSON.stringify(site.fx)); },
+  billJson() { return esc(JSON.stringify(site.billing)); },
+  billSwitch() {
+    return `<div class="bill" role="group" aria-label="Billing period"><button type="button" data-bill-pick="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill-pick="yearly" aria-pressed="true">Yearly <span class="bill__save">save ${site.billing.yearlyDiscountPct}%</span></button></div>`;
+  },
   plansJson() {
     return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
   },

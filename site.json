@@ -50,7 +50,7 @@
       "recommended": false
     }
   ],
-  "version": "26",
+  "version": "27",
   "posts": [
     {
       "slug": "what-is-a-cloud-pbx",
@@ -236,5 +236,10 @@
   "reviews": {
     "live": false,
     "note": "Set live to true once reviews.php returns real Google reviews (see reviews-config.php)."
+  },
+  "billing": {
+    "default": "yearly",
+    "yearlyDiscountPct": 15,
+    "appliesTo": "voice plans only (not SMS/MMS or other add-ons)"
   }
 }
