@@ -2,3 +2,4 @@ contact-config.php
 .DS_Store
 node_modules/
 reviews-config.php
+signup-link-secret.txt

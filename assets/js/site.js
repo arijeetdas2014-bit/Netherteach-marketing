@@ -328,13 +328,17 @@
     if (per !== 'monthly' && per !== 'yearly') per = cfg.default === 'monthly' ? 'monthly' : 'yearly';
     const factor = () => (per === 'yearly' ? 1 - off : 1);
     const price = (usd) => Math.round(usd * factor() * 100) / 100;
+    // Signed sign-up links (built at deploy time): signup?c=<token> carries plan + billing period.
+    const tokens = (() => { try { return JSON.parse(document.body.dataset.signup || '{}'); } catch (e) { return {}; } })();
+    const signupBase = document.body.dataset.signupUrl || '';
+    const link = (plan) => { const t = tokens[plan] && tokens[plan][per]; return t ? `${signupBase}?c=${t}` : signupBase; };
     const render = () => {
       document.documentElement.dataset.bill = per;
       $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
       $$('[data-plan-was]').forEach((el) => { el.textContent = CUR.show(+el.dataset.planWas, 'USD'); el.hidden = per !== 'yearly'; });
       $$('[data-bill-y]').forEach((el) => { el.textContent = per === 'yearly' ? el.dataset.billY : el.dataset.billM; });
       $$('[data-bill-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billPick === per)));
-      $$('a[href*="plan="]').forEach((a) => { try { const u = new URL(a.href, location.href); u.searchParams.set('billing', per); a.href = u.toString(); } catch (e) {} });
+      $$('a[data-signup-plan]').forEach((a) => { a.href = link(a.dataset.signupPlan); });
       listeners.forEach((f) => f());
     };
     document.addEventListener('click', (e) => {
@@ -343,7 +347,7 @@
       render();
     });
     CUR.on(render); render();
-    return { get per() { return per; }, off, factor, price, on: (f) => listeners.push(f) };
+    return { get per() { return per; }, off, factor, price, link, on: (f) => listeners.push(f) };
   })();
 
   const calc = $('[data-calc]');
@@ -369,7 +373,7 @@
       if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
       o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
-      const cta = o('cta'); cta.href = cta.dataset.base + '?plan=' + plan.code + '&billing=' + BILL.per; cta.querySelector('span').textContent = `Get ${plan.name}`;
+      const cta = o('cta'); cta.href = BILL.link(plan.code); cta.querySelector('span').textContent = `Get ${plan.name}`;
       $$('[data-plan]', calc).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan.code)));
     };
     $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));

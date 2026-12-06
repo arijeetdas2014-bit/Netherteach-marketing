@@ -1,7 +1,8 @@
 // NetherTech marketing site builder. No dependencies: run `node build.mjs`.
 // Reads src/pages/*.html, wraps each in src/partials, fills {{tokens}} from site.json,
 // and writes the finished static pages to the repository root (the Hostinger document root).
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'node:fs';
+import { createHmac } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +13,17 @@ const partial = (name) => readFileSync(join(root, 'src/partials', `${name}.html`
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const lookup = (path, ctx) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx);
+
+// Signed sign-up links (signup?c=<token>): plan + billing period, HMAC-signed so the dashboard can
+// trust them (see the dashboard's packages/billing/src/signupLink.ts). The secret comes from
+// SIGNUP_LINK_SECRET or the gitignored signup-link-secret.txt and is never written to the site.
+const linkSecret = (process.env.SIGNUP_LINK_SECRET || (existsSync(join(root, 'signup-link-secret.txt')) ? readFileSync(join(root, 'signup-link-secret.txt'), 'utf8') : '')).trim();
+if (!linkSecret) console.warn('! No SIGNUP_LINK_SECRET: sign-up links will not carry the plan.');
+const signupToken = (plan, per) => {
+  const payload = Buffer.from(JSON.stringify({ v: 1, p: plan, b: per === 'yearly' ? 'y' : 'm' })).toString('base64url');
+  return `${payload}.${createHmac('sha256', linkSecret).update(payload).digest().subarray(0, 16).toString('base64url')}`;
+};
+const signupHref = (plan, per = site.billing?.default || 'yearly') => (linkSecret ? `${site.signupUrl}?c=${signupToken(plan, per)}` : site.signupUrl);
 
 const numbersText = (p) => `${p.numbersPerPack} business number${p.numbersPerPack > 1 ? 's' : ''} per 3 users`;
 
@@ -25,7 +37,7 @@ const helpers = {
         <p class="plan__tagline">${esc(p.tagline)}</p>
         <p class="plan__price"><s class="plan__was" data-plan-was="${p.price}">$${p.price}</s><span class="plan__amount" data-plan-usd="${p.price}">$${p.price}</span><span class="plan__per">/ user / month</span></p>
         <p class="plan__bill" data-bill-y="Billed yearly · you save ${site.billing.yearlyDiscountPct}%" data-bill-m="Billed monthly · switch to yearly to save ${site.billing.yearlyDiscountPct}%">Billed yearly · you save ${site.billing.yearlyDiscountPct}%</p>
-        <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${site.signupUrl}?plan=${p.code}">Get ${esc(p.name)}</a>
+        <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${signupHref(p.code)}" data-signup-plan="${p.code}">Get ${esc(p.name)}</a>
         <ul class="check-list">
           <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
           <li><strong>${p.minutes} minutes</strong> per user / month</li>
@@ -79,6 +91,10 @@ const helpers = {
   },
   fxJson() { return esc(JSON.stringify(site.fx)); },
   billJson() { return esc(JSON.stringify(site.billing)); },
+  signupJson() {
+    if (!linkSecret) return '{}';
+    return esc(JSON.stringify(Object.fromEntries(site.plans.map((p) => [p.code, { monthly: signupToken(p.code, 'monthly'), yearly: signupToken(p.code, 'yearly') }]))));
+  },
   billSwitch() {
     return `<div class="bill" role="group" aria-label="Billing period"><button type="button" data-bill-pick="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill-pick="yearly" aria-pressed="true">Yearly <span class="bill__save">save ${site.billing.yearlyDiscountPct}%</span></button></div>`;
   },
