@@ -9,5 +9,6 @@ These Python scripts write the device animations into `src/pages/*.html` and app
 | `gs_devices.py` | Homepage "The Good Stuff" cards 01, 02 and the V2 AI Lead Agent (card 04) |
 
 Important: each script cuts `site.css` from its own marker comment to the end of the file before re-appending.
-If you re-run one, re-run every script listed after it, in this order: `mbk.py` → `devpages.py` → `gs_devices.py`,
-and re-add any CSS that was appended by hand after those markers (mega menu, homepage stacking).
+The generated blocks are kept at the very end of `site.css`, in this order. If you re-run one script, re-run the ones after it too:
+`mbk.py` → `devpages.py` → `gs_devices.py`. Hand-written CSS must go above the first marker
+(`/* ===== 3D MacBook with animated call-flow builder`).
