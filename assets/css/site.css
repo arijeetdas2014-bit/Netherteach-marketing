@@ -1463,6 +1463,7 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 .hc-tile__txt small { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .hc-searchband { padding: 40px 0 6px; }
 .hc-search { max-width: none; margin: 0; }
+.hc-search svg { z-index: 1; color: #8a14f0; }
 .hc-hits { min-height: 22px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .page-help .hc-topics { padding-top: 34px; }
 .hc-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start; }
