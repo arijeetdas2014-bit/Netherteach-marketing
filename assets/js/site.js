@@ -404,24 +404,47 @@
     });
   }
 
-  /* ---------- Knowledge base: filter answers as you type ---------- */
-  const kbq = $('[data-kb-search]');
-  if (kbq) {
-    const groups = $$('[data-kb-group]'), empty = $('[data-kb-empty]');
-    kbq.addEventListener('input', () => {
+  /* ---------- Help centre: topic sidebar, quick tiles and search across all answers ---------- */
+  const hc = $('[data-hc]');
+  if (hc) {
+    const panels = $$('[data-kb-group]', hc), tabs = $$('[data-hc-tab]'), empty = $('[data-kb-empty]');
+    const kbq = $('[data-kb-search]'), hits = $('[data-hc-hits]');
+    const ids = panels.map((p) => p.id);
+    let current = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];
+    const show = (id, scroll) => {
+      current = id;
+      panels.forEach((p) => p.classList.toggle('is-on', p.id === id));
+      tabs.forEach((t) => { const on = t.dataset.hcTab === id; t.classList.toggle('is-on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      const onTab = tabs.find((t) => t.dataset.hcTab === id), strip = $('.hc-nav', hc);
+      if (onTab && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = onTab.parentElement.offsetLeft - 8;
+      if (scroll !== null && history.replaceState) history.replaceState(null, '', '#' + id);
+      if (scroll) $('#topics').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    };
+    const clearSearch = () => { if (kbq && kbq.value) { kbq.value = ''; filter(); } };
+    tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); clearSearch(); show(t.dataset.hcTab, matchMedia('(max-width: 860px)').matches); }));
+    $$('[data-hc-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); clearSearch(); show(a.dataset.hcGo, true); }));
+    const filter = () => {
       const words = kbq.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      let any = false;
-      groups.forEach((g) => {
-        let hits = 0;
+      const searching = words.length > 0;
+      hc.classList.toggle('is-searching', searching);
+      let total = 0;
+      panels.forEach((g) => {
+        let n = 0;
         $$('.faq-item', g).forEach((d) => {
-          const ok = !words.length || words.every((w) => d.textContent.toLowerCase().includes(w));
-          d.hidden = !ok; if (ok) hits++;
-          if (words.length) d.open = ok && hits <= 2;
+          const ok = !searching || words.every((w) => d.textContent.toLowerCase().includes(w));
+          d.hidden = !ok; if (ok) n++;
+          d.open = searching && ok && n <= 2;
         });
-        g.hidden = !hits; any = any || hits > 0;
+        g.hidden = searching && !n; total += n;
+        const tab = tabs.find((t) => t.dataset.hcTab === g.id);
+        if (tab) { tab.classList.toggle('is-empty', searching && !n); $('em', tab).textContent = searching ? n : $$('.faq-item', g).length; }
       });
-      if (empty) empty.hidden = any;
-    });
+      if (empty) empty.hidden = !searching || total > 0;
+      if (hits) hits.textContent = searching ? (total ? `${total} answer${total === 1 ? '' : 's'} for “${kbq.value.trim()}”` : '') : '';
+    };
+    if (kbq) kbq.addEventListener('input', filter);
+    hc.classList.add('is-ready');
+    show(current, null); // first paint: leave the address alone so the browser doesn't jump to a fragment
   }
 
   /* ---------- Glass sheen: a soft highlight that follows the pointer ---------- */

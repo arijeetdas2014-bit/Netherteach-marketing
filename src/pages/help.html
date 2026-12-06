@@ -3,107 +3,162 @@
   "description": "Answers to common NetherTech questions: what you need to start, business verification, phone numbers, call flows and IVR, team roles, recordings, billing and security.",
   "path": "/help",
   "out": "help.html",
-  "crumb": "Knowledge base",
+  "crumb": "Help centre",
   "about": ["NetherTech help", "Cloud phone system setup", "IVR call flows", "Business phone numbers"],
   "bodyClass": "page-help"
 } -->
-<section class="page-hero">
-  <div class="container center">
-    <p class="eyebrow">Knowledge base</p>
-    <h1>How can we <span class="serif">help?</span></h1>
+<section class="hc-hero">
+  <div class="container">
+    <p class="eyebrow">Help centre</p>
+    <h1>Hey 👋 What can we <span class="serif">help you with?</span></h1>
     <p class="lead">Straight answers about setting up and running NetherTech, the cloud phone system that works in your browser.</p>
-    <div class="kb-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <label class="sr-only" for="kb-q">Search the knowledge base</label>
-      <input id="kb-q" type="search" placeholder="Search: numbers, refund, IVR, recording…" autocomplete="off" data-kb-search>
-    </div>
-    <nav class="kb-cats" aria-label="Topics">
-      <a href="#start">Getting started</a><a href="#verify">Verification</a><a href="#numbers">Numbers</a><a href="#flows">Call flows</a><a href="#team">Team</a><a href="#recordings">Recordings</a><a href="#billing">Billing</a><a href="#security">Security</a>
-    </nav>
   </div>
 </section>
 
-<section class="section kb">
-  <div class="container kb-wrap">
-    <div class="answer-box"><b>NetherTech in one paragraph</b><p>NetherTech is a cloud phone system (cloud PBX) by {{site.company.name}}. Your team makes and answers business calls in Chrome or Edge, with no desk phones. You get business numbers, extensions, drag-and-drop call flows with IVR menus, queues, voicemail and business SMS, from ${{@lowPrice}} per user per month, sold in packs of 3 users.</p></div>
+<section class="hc-quick">
+  <div class="container">
+    <h2 class="hc-label">Some things you can do here</h2>
+    <div class="hc-tiles">
+      <a class="hc-tile" href="#start" data-hc-go="start">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 1 0 2 0 3 1 1 1 1 2 1 3-1 5-5 8-9 9z"/><circle cx="15" cy="9" r="1.6"/></svg></span>
+        <span class="hc-tile__txt"><b>Getting started</b><small>What you need, how sign-up works and your first calls.</small></span>
+      </a>
+      <a class="hc-tile" href="#verify" data-hc-go="verify">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="hc-tile__txt"><b>Business verification</b><small>KYC documents, deadlines and what happens if it’s rejected.</small></span>
+      </a>
+      <a class="hc-tile" href="#numbers" data-hc-go="numbers">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></span>
+        <span class="hc-tile__txt"><b>Phone numbers</b><small>Included numbers, Indian and US numbers, releasing numbers.</small></span>
+      </a>
+      <a class="hc-tile" href="#flows" data-hc-go="flows">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><path d="M6.5 8v4.5h11V16M10 5.5h4"/></svg></span>
+        <span class="hc-tile__txt"><b>Call flows & IVR</b><small>Build, test and publish the path every call takes.</small></span>
+      </a>
+      <a class="hc-tile" href="#team" data-hc-go="team">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 010 6M18 14.5c1.8.8 3 2.7 3 5"/></svg></span>
+        <span class="hc-tile__txt"><b>Team & roles</b><small>Admins, supervisors, agents and user groups.</small></span>
+      </a>
+      <a class="hc-tile" href="#recordings" data-hc-go="recordings">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
+        <span class="hc-tile__txt"><b>Recordings & voicemail</b><small>Turning recording on, how long it’s kept, voicemail.</small></span>
+      </a>
+      <a class="hc-tile" href="#billing" data-hc-go="billing">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <span class="hc-tile__txt"><b>Billing & plans</b><small>Prices, yearly discount, rupees, changing plans.</small></span>
+      </a>
+      <a class="hc-tile" href="#security" data-hc-go="security">
+        <span class="hc-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+        <span class="hc-tile__txt"><b>Security & privacy</b><small>Where data lives, two-factor sign-in, emergency calls.</small></span>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <div class="kb-group" id="start" data-kb-group>
-      <h2>Getting started</h2>
-      <div class="faq">
+<section class="hc-searchband">
+  <div class="container">
+    <h2 class="hc-label">Search our help library</h2>
+    <div class="kb-search hc-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label class="sr-only" for="kb-q">Search the help library</label>
+      <input id="kb-q" type="search" placeholder="Try: refund, IVR, Indian number, recording…" autocomplete="off" data-kb-search>
+    </div>
+    <p class="hc-hits" data-hc-hits aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section kb hc-topics" id="topics">
+  <div class="container">
+    <h2 class="hc-label">All help topics</h2>
+    <div class="hc-layout" data-hc>
+      <nav class="hc-nav" aria-label="Help topics">
+        <ul>
+          <li><a href="#start" data-hc-tab="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 1 0 2 0 3 1 1 1 1 2 1 3-1 5-5 8-9 9z"/><circle cx="15" cy="9" r="1.6"/></svg><span>Getting started</span><em>3</em></a></li>
+          <li><a href="#verify" data-hc-tab="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Business verification</span><em>4</em></a></li>
+          <li><a href="#numbers" data-hc-tab="numbers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg><span>Phone numbers</span><em>4</em></a></li>
+          <li><a href="#flows" data-hc-tab="flows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><path d="M6.5 8v4.5h11V16M10 5.5h4"/></svg><span>Call flows & IVR</span><em>5</em></a></li>
+          <li><a href="#team" data-hc-tab="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 010 6M18 14.5c1.8.8 3 2.7 3 5"/></svg><span>Team & roles</span><em>2</em></a></li>
+          <li><a href="#recordings" data-hc-tab="recordings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>Recordings & voicemail</span><em>3</em></a></li>
+          <li><a href="#billing" data-hc-tab="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Billing & plans</span><em>6</em></a></li>
+          <li><a href="#security" data-hc-tab="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Security & privacy</span><em>3</em></a></li>
+        </ul>
+      </nav>
+      <div class="hc-content">
+        <div class="kb-group hc-panel" id="start" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 1 0 2 0 3 1 1 1 1 2 1 3-1 5-5 8-9 9z"/><circle cx="15" cy="9" r="1.6"/></svg></span><div><h2>Getting started</h2><p>3 answers · What you need, how sign-up works and your first calls.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>What do I need to use NetherTech?</summary><div class="faq-a"><p>You need a computer with Google Chrome or Microsoft Edge, a stable internet connection and a headset or microphone. There is nothing to install and no desk phone to buy. Your team signs in at dashboard.netherteach.com and takes calls in a browser tab.</p></div></details>
         <details class="faq-item"><summary>How do I sign up for NetherTech?</summary><div class="faq-a"><p>Choose a plan and the number of 3-user packs, pick your first business number, and pay. Then complete your business verification in the dashboard. Calling and SMS switch on once verification is approved.</p></div></details>
         <details class="faq-item"><summary>What happens to calls before I build a call flow?</summary><div class="faq-a"><p>A number without a published call flow rings extension 101. You can build and publish a call flow at any time to route calls by hours, menu choice or team.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="verify" data-kb-group>
-      <h2>Business verification (KYC)</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="verify" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h2>Business verification</h2><p>4 answers · KYC documents, deadlines and what happens if it’s rejected.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>Why do I have to verify my business?</summary><div class="faq-a"><p>Phone carriers require every business to verify its identity before it can use local business numbers. This "know your customer" (KYC) check helps stop spam and fraud on the phone network.</p></div></details>
         <details class="faq-item"><summary>Which documents do I need for NetherTech verification?</summary><div class="faq-a"><p>You need business proof (such as GST, incorporation or US formation documents), a PAN for Indian businesses, and photo ID of the authorised person. For Aadhaar, upload a masked copy only. Address proof is optional. Files can be PDF, JPG or PNG up to 5 MB.</p></div></details>
         <details class="faq-item"><summary>How long do I have to complete verification?</summary><div class="faq-a"><p>You have 30 days from payment. Your number is reserved for you in the meantime. If nothing is submitted within 30 days, the number is released and your payment is refunded.</p></div></details>
         <details class="faq-item"><summary>What if my verification is rejected?</summary><div class="faq-a"><p>If verification is rejected, the reserved number is released and your payment is refunded in full through the original payment method. If the reviewer only asks for changes, you can fix and resubmit within the original 30 days.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="numbers" data-kb-group>
-      <h2>Phone numbers</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="numbers" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></span><div><h2>Phone numbers</h2><p>4 answers · Included numbers, Indian and US numbers, releasing numbers.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>How many numbers come with a NetherTech plan?</summary><div class="faq-a"><p>Every 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise. You pick one number at checkout and the rest after your business is verified.</p></div></details>
         <details class="faq-item"><summary>Can I get an Indian phone number?</summary><div class="faq-a"><p>Yes, if your business is registered in India. Indian numbers come through Plivo, which must approve your KYC before the number is rented. Numbers in other countries, such as US local numbers, come through Twilio.</p></div></details>
         <details class="faq-item"><summary>Can a team in India answer a US number?</summary><div class="faq-a"><p>Yes. US customers dial a local US business number, and the call rings your team in India in their browser. Read the full guide: <a href="/blog/us-business-number-for-teams-in-india">US number, team in India</a>.</p></div></details>
         <details class="faq-item"><summary>What happens if we release a lot of numbers?</summary><div class="faq-a"><p>If a company releases 3 or more numbers within 30 days, calling, SMS and number changes are paused for a short review to prevent abuse. Your dashboard, data and recordings stay available, and you can answer the review from the dashboard.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="flows" data-kb-group>
-      <h2>Call flows and IVR</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="flows" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><path d="M6.5 8v4.5h11V16M10 5.5h4"/></svg></span><div><h2>Call flows & IVR</h2><p>5 answers · Build, test and publish the path every call takes.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>What is a call flow in NetherTech?</summary><div class="faq-a"><p>A call flow is the set of steps a call follows when someone dials your number. You build it by dragging boxes on a canvas in the dashboard. Each number uses one published flow.</p></div></details>
         <details class="faq-item"><summary>Which steps can a NetherTech call flow use?</summary><div class="faq-a"><p>A flow can use business hours (with time zone, several periods a day and holidays), an IVR menu (keys 0–9, * and #), ringing extensions, a department or a user group, a queue with hold music, voicemail, forwarding to an outside number, a played message and hang up.</p></div></details>
         <details class="faq-item"><summary>Can I test a call flow before it goes live?</summary><div class="faq-a"><p>Yes. The built-in test-call simulator walks a pretend call through your flow so you can check every branch. Drafts save automatically, and calls only follow a flow once an admin publishes it.</p></div></details>
         <details class="faq-item"><summary>Can I use my own greetings and hold music?</summary><div class="faq-a"><p>Yes. Greetings can be typed text read by a voice (English for India, the US or the UK, or Hindi) or an MP3 or WAV file you upload, up to 5 MB. Queues can use NetherTech's hold music or your own tune.</p></div></details>
         <details class="faq-item"><summary>How do I set up a good IVR menu?</summary><div class="faq-a"><p>Keep it to 3 or 4 options, put the most common choice first and always give callers a way to reach a person. Our step-by-step guide has a ready-to-copy script: <a href="/blog/how-to-set-up-an-ivr-menu">how to set up an IVR menu</a>.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="team" data-kb-group>
-      <h2>Team and roles</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="team" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 010 6M18 14.5c1.8.8 3 2.7 3 5"/></svg></span><div><h2>Team & roles</h2><p>2 answers · Admins, supervisors, agents and user groups.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>What roles are there in NetherTech?</summary><div class="faq-a"><p>There are three roles. A Company Admin manages the account, numbers, call flows and billing. A Supervisor looks after a team. An Agent makes and takes calls.</p></div></details>
         <details class="faq-item"><summary>What are user groups?</summary><div class="faq-a"><p>A user group is a named set of team members, such as "Weekend support". A call flow can ring a whole group, and every active member's phone rings. A company can have up to 50 groups of up to 200 members each.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="recordings" data-kb-group>
-      <h2>Recordings and voicemail</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="recordings" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span><div><h2>Recordings & voicemail</h2><p>3 answers · Turning recording on, how long it’s kept, voicemail.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>Does NetherTech record calls?</summary><div class="faq-a"><p>Only if you turn it on. Recording is off by default, and an admin can turn it on per company, user or call type. Callers hear a consent announcement before a recorded call.</p></div></details>
         <details class="faq-item"><summary>How long are recordings kept?</summary><div class="faq-a"><p>Recordings are stored in India and deleted after 30 days by default. Each company can choose a different retention period.</p></div></details>
         <details class="faq-item"><summary>Where does voicemail go?</summary><div class="faq-a"><p>Voicemail is emailed to the account owner or the admins you choose, and stored privately in the dashboard.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="billing" data-kb-group>
-      <h2>Billing and plans</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="billing" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><h2>Billing & plans</h2><p>6 answers · Prices, yearly discount, rupees, changing plans.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>How much does NetherTech cost?</summary><div class="faq-a"><p>NetherTech costs ${{@lowPrice}} to ${{@highPrice}} per user per month: Starter $25, Business $49 and Enterprise $99, sold in packs of 3 users. See the <a href="/pricing">pricing page</a> for minutes and numbers per plan.</p></div></details>
+        <details class="faq-item"><summary>Is there a discount for paying yearly?</summary><div class="faq-a"><p>Yes. Pay for 12 months upfront and every voice plan is 15% off. The SMS &amp; MMS add-on and other add-ons are not discounted. See the <a href="/pricing">pricing page</a> for yearly prices.</p></div></details>
+        <details class="faq-item"><summary>What if I cancel a yearly plan?</summary><div class="faq-a"><p>There is no refund for the rest of the year. Your plan keeps working until the end of the year you paid for.</p></div></details>
         <details class="faq-item"><summary>Can I pay in rupees?</summary><div class="faq-a"><p>Yes. Customers in India pay in INR through Razorpay, with GST and a payment processing fee added at checkout. Customers outside India pay in US dollars through PayPal.</p></div></details>
-        <details class="faq-item"><summary>How do I change my plan or add users?</summary><div class="faq-a"><p>Go to Settings → Billing → Change plan and choose the plan and the number of 3-user packs. An upgrade applies at once and you pay only the difference for the rest of the month. A downgrade applies at the end of the paid month.</p></div></details>
+        <details class="faq-item"><summary>How do I change my plan or add users?</summary><div class="faq-a"><p>Go to Settings → Billing → Change plan and choose the plan and the number of 3-user packs. An upgrade applies at once and you pay only the difference for the rest of your paid month, or your paid year on a yearly plan. A downgrade applies when that paid month or year ends.</p></div></details>
         <details class="faq-item"><summary>What happens when I run out of minutes?</summary><div class="faq-a"><p>Minutes are checked when each call starts. A call can be ended when the allowance runs out, so upgrade or add packs before you hit the limit.</p></div></details>
       </div>
-    </div>
-
-    <div class="kb-group" id="security" data-kb-group>
-      <h2>Security and privacy</h2>
-      <div class="faq">
+        </div>
+        <div class="kb-group hc-panel" id="security" data-kb-group>
+          <header class="hc-panel__head"><span class="hc-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><div><h2>Security & privacy</h2><p>3 answers · Where data lives, two-factor sign-in, emergency calls.</p></div></header>
+          <div class="faq">
         <details class="faq-item"><summary>Where is my NetherTech data stored?</summary><div class="faq-a"><p>In India. Account data, recordings, voicemail and verification documents are stored in Mumbai, and each company can only see its own data. Read more on the <a href="/security">data security</a> page.</p></div></details>
         <details class="faq-item"><summary>Does NetherTech have two-factor sign-in?</summary><div class="faq-a"><p>Yes. Admins use two-factor sign-in, and it is required for sensitive actions such as publishing call flows and changing plans. Important actions are also written to an audit log.</p></div></details>
         <details class="faq-item"><summary>Can I call emergency services with NetherTech?</summary><div class="faq-a"><p>No. NetherTech is not a replacement for a regular phone line for emergency calls. Always keep another way to reach emergency services.</p></div></details>
       </div>
+        </div>
+        <p class="kb-empty" data-kb-empty hidden>No answers match that yet. <a href="/contact">Ask us directly</a> and we'll add it here.</p>
+      </div>
     </div>
 
-    <p class="kb-empty" data-kb-empty hidden>No answers match that yet. <a href="/contact">Ask us directly</a> and we'll add it here.</p>
+    <div class="answer-box"><b>NetherTech in one paragraph</b><p>NetherTech is a cloud phone system (cloud PBX) by {{site.company.name}}. Your team makes and answers business calls in Chrome or Edge, with no desk phones. You get business numbers, extensions, drag-and-drop call flows with IVR menus, queues, voicemail and business SMS, from ${{@lowPrice}} per user per month, sold in packs of 3 users.</p></div>
 
     <div class="kb-contact">
       <div><h2>Still stuck?</h2><p>Tell us what you're trying to do and we'll get back to you.</p></div>
