@@ -51,7 +51,7 @@
       "recommended": false
     }
   ],
-  "version": "35",
+  "version": "36",
   "posts": [
     {
       "slug": "dlt-and-10dlc-explained",
@@ -268,7 +268,8 @@
   },
   "reviews": {
     "live": false,
-    "note": "Set live to true once reviews.php returns real Google reviews (see reviews-config.php)."
+    "note": "Set live to true once reviews.php returns real Google reviews (see reviews-config.php).",
+    "writeUrl": "https://g.page/r/CSvLeMekzmlvEAI/review"
   },
   "billing": {
     "default": "yearly",

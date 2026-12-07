@@ -1572,6 +1572,17 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 .foot-pay__chip img { height: 14px; width: auto; max-width: 100%; object-fit: contain; }
 @media (max-width: 640px) { .foot-pay { justify-content: center; } .foot-pay__logos { justify-content: center; gap: 8px; } .foot-pay__chip { width: 84px; height: 28px; padding: 0 8px; } .foot-pay__chip img { height: 14px; } }
 /* ===== END Footer payments */
+/* ===== Review ask */
+.rv-ask { padding-top: 40px; padding-bottom: 40px; }
+.rv-ask__card { display: flex; align-items: center; gap: 24px; padding: 28px 32px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass); box-shadow: var(--glass-hi), .4rem .4rem 0 #e9029b; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.rv-ask__card .rv-g { width: 48px; height: 48px; font-size: 24px; flex: none; }
+.rv-ask__txt { flex: 1; }
+.rv-ask__txt .eyebrow { margin: 0 0 6px; }
+.rv-ask__txt h2 { margin: 0 0 8px; }
+.rv-ask__txt p:last-child { margin: 0; color: var(--muted); line-height: 1.6; max-width: 640px; }
+.rv-ask__card .btn { flex: none; }
+@media (max-width: 760px) { .rv-ask__card { flex-direction: column; align-items: flex-start; padding: 22px; } }
+/* ===== END Review ask */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
 .page-service .sv-hero__grid--mac { grid-template-columns: .82fr 1.18fr; gap: 48px; }

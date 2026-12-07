@@ -146,7 +146,22 @@ const helpers = {
   },
   reviewsSection() {
     const preview = process.env.PREVIEW_REVIEWS === '1';
-    if (!(site.reviews && site.reviews.live) && !preview) return '';
+    if (!(site.reviews && site.reviews.live) && !preview) {
+      const w = site.reviews && site.reviews.writeUrl;
+      return w ? `<section class="section rv-ask" id="reviews" aria-labelledby="rv-ask-h">
+  <div class="container">
+    <div class="rv-ask__card reveal">
+      <span class="rv-g" aria-hidden="true">G</span>
+      <div class="rv-ask__txt">
+        <p class="eyebrow">Fresh on Google</p>
+        <h2 class="h3" id="rv-ask-h">Used NetherTech? <span class="serif">Spill the tea.</span></h2>
+        <p>We're new here, so your review really counts. Good, bad or "it's giving potential", tell people how your calls are going. Reviews go to the Google profile of BeeQ Media Labs, the company behind NetherTech.</p>
+      </div>
+      <a class="btn btn--solid" href="${w}" target="_blank" rel="noopener">Write a Google review →</a>
+    </div>
+  </div>
+</section>` : '';
+    }
     let html = partial('reviews');
     if (preview) {
       const data = readFileSync(join(root, 'src/partials', 'reviews-sample.json'), 'utf8');
