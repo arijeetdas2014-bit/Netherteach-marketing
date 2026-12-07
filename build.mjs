@@ -117,7 +117,7 @@ const helpers = {
     return `<ul class="partners__track" data-marquee>${row(false)}${row(true)}${row(true)}${row(true)}</ul>`;
   },
   blogHome() {
-    const [a, ...rest] = site.posts;
+    const [a, ...rest] = site.posts.slice(0, 3);
     const card = (p, cls, i) => `
       <article class="post-card ${cls} reveal" data-delay="${i}">
         <div class="thumb"><img src="${p.image}" alt="" loading="lazy" width="1200" height="675"></div>
