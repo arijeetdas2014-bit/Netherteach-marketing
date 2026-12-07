@@ -24,6 +24,11 @@
 - [About](https://netherteach.com/about): who builds NetherTech, the roadmap and the team
 - [Knowledge base](https://netherteach.com/help/): 47 answers: V1 setup, verification, numbers, calls, call flows, team, recordings, SMS, billing, security, plus coming-soon and planned V2 features
 - [Contact](https://netherteach.com/contact): talk to sales or support
+- [All features](https://netherteach.com/features): every feature labelled live today, coming soon (V1) or planned for V2
+- [Outbound & preview dialler](https://netherteach.com/outbound-dialler): coming soon in V1: preview dialler, voicemail drop, dispositions, campaigns, click-to-call
+- [Call centre & supervision](https://netherteach.com/call-centre): coming soon in V1: skills routing, callback, listen, whisper, barge, take over, live dashboard, reports
+- [Numbers & caller ID](https://netherteach.com/numbers): US local and Indian numbers today; toll-free, vanity, porting, caller ID name, STIR/SHAKEN and E911 coming soon
+- [Integrations](https://netherteach.com/integrations): coming soon in V1: HubSpot, Salesforce, Pipedrive, Zoho CRM, Zapier, Gmail, Balto, public API
 - [US number for Indian businesses](https://netherteach.com/us-number-for-indian-business): US local numbers answered from India in the browser, billed in rupees through Razorpay with GST
 - [Teams like yours](https://netherteach.com/for/): how sales, support/BPO, e-commerce, real estate, education and clinic teams set up NetherTech
 - [For sales teams](https://netherteach.com/for/sales-teams) · [For support & BPO](https://netherteach.com/for/customer-support) · [For e-commerce](https://netherteach.com/for/ecommerce) · [For real estate](https://netherteach.com/for/real-estate) · [For education](https://netherteach.com/for/education) · [For clinics](https://netherteach.com/for/clinics)
