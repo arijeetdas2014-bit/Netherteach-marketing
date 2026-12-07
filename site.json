@@ -166,7 +166,8 @@
       "h": 26,
       "w": 185,
       "keepColor": true,
-      "logoDark": "/assets/img/partners/admavic-dark.webp"
+      "logoDark": "/assets/img/partners/admavic-dark.webp",
+      "url": "https://www.admavic.com"
     },
     {
       "name": "Skynet ERP",
@@ -174,7 +175,8 @@
       "h": 34,
       "w": 191,
       "keepColor": true,
-      "logoDark": "/assets/img/partners/skynet-erp-on-dark.svg"
+      "logoDark": "/assets/img/partners/skynet-erp-on-dark.svg",
+      "url": "https://skynet.beeqmedialabs.com"
     },
     {
       "name": "Pepolive",
