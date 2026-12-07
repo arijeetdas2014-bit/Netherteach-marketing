@@ -18,7 +18,7 @@ US = {
     "routing": '<span class="cx-yes">✓</span> Drag-and-drop call flows<small>business hours, IVR, ring groups, queues and voicemail on every plan; test call before you publish</small>',
     "recording": '<span class="cx-yes">✓</span> Optional, off by default<small>consent announcement; stored in India, kept 30 days by default</small>',
     "apps": "Browser (Chrome, Edge)<small>desktop and mobile apps planned for V2</small>",
-    "integrations": '<span class="cx-na">Planned</span><small>HubSpot, Pipedrive and Salesforce in V2</small>',
+    "integrations": '<span class="cx-na">Coming soon</span><small>HubSpot, Pipedrive and Salesforce</small>',
     "ai": '<span class="cx-na">Planned</span><small>AI lead agent in V2, target June 2027</small>',
     "data": "India (Mumbai)",
 }

@@ -53,10 +53,10 @@ PAGES = {
         ],
         "flow": [("Incoming call", "Main sales line"), ("Business hours", "Mon–Sat, 9:30–19:00"), ("Ring group", "Sales · all at once"), ("Queue", "hold music · max 2 min"), ("Voicemail", "emailed to the sales lead")],
         "plan": ("Business", "5,000 minutes per user and 2 numbers per 3-user pack give an outbound-heavy team room to dial."),
-        "v2": ["An AI agent that calls new leads and follows up by voice, WhatsApp and SMS", "A predictive dialler with admin-set calling windows", "HubSpot, Pipedrive and Salesforce connections"],
+        "v2": ["An AI agent that calls new leads and follows up by voice, WhatsApp and SMS", "A predictive and progressive dialler connected to your CRM and Google Sheets", "Desktop, iOS and Android apps alongside the browser"],
         "faq": [
             ("Can my reps call from a browser with our company number?", "Yes. Reps sign in to the NetherTech dashboard and call from Chrome or Edge with a headset. Outbound calls show your NetherTech business number as caller ID."),
-            ("Does NetherTech have a dialler or CRM integration?", "Not today. A predictive dialler and HubSpot, Pipedrive and Salesforce connections are planned for NetherTech V2, with a target of June 2027. They aren't part of current plans."),
+            ("Does NetherTech have a dialler or CRM integration?", "Not yet. HubSpot, Pipedrive and Salesforce connections are coming soon. A predictive and progressive dialler that works with your CRM and Google Sheets is planned for NetherTech V2, with a target of June 2027. Neither is part of current plans."),
             ("How many minutes do we get?", "Calling minutes are included per user each month: 2,000 on Starter, 5,000 on Business and 10,000 on Enterprise."),
         ],
     },
@@ -83,7 +83,7 @@ PAGES = {
         ],
         "flow": [("Incoming call", "US support line"), ("Business hours", "US Eastern time · holidays set"), ("IVR menu", "1 Orders · 2 Billing · 0 Agent"), ("Queue", "position announced · max 5 min"), ("Voicemail", "emailed to support leads")],
         "plan": ("Enterprise", "10,000 minutes per user and 5 numbers per 3-user pack suit a busy floor with several client lines."),
-        "v2": ["Desktop, iOS and Android apps alongside the browser", "HubSpot, Pipedrive and Salesforce connections", "Telnyx and Exotel alongside Twilio and Plivo"],
+        "v2": ["Desktop, iOS and Android apps alongside the browser", "AI call summaries and voicemail-to-text", "Telnyx and Exotel alongside Twilio and Plivo"],
         "faq": [
             ("Can agents in India answer a US support number?", "Yes. Choose a US local number and your call flow routes calls to agents who answer in the browser in India, over the internet. Business verification is required before calls go live."),
             ("Do queues announce the caller's position?", "Yes. Callers hear hold music, their position in the queue, and you set a maximum wait after which the call moves to the next step, such as voicemail."),

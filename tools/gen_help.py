@@ -599,8 +599,8 @@ CATS = [
     },
     # ------------------------------------------------------------------ V2
     {
-        "id": "v2", "v": 2, "icon": "spark", "name": "Coming in V2",
-        "desc": "What's planned next. Target June 2027. Not in today's plans and not priced yet.",
+        "id": "v2", "v": 2, "icon": "spark", "name": "Coming next",
+        "desc": "Coming soon, and planned for V2 (target June 2027). Not in today's plans and not priced yet.",
         "articles": [
             {
                 "slug": "v2-ai-agent",
@@ -622,7 +622,8 @@ CATS = [
             {
                 "slug": "v2-crm",
                 "title": "HubSpot, Pipedrive and Salesforce connections",
-                "summary": "Planned: connect NetherTech with HubSpot, Pipedrive and Salesforce.",
+                "soon": True,
+                "summary": "Coming soon, ahead of V2: connect NetherTech with HubSpot, Pipedrive and Salesforce. The V2 dialler and AI agent will use these connections too.",
                 "keywords": "crm hubspot pipedrive salesforce integration",
                 "body": """
 <p>Field mapping, sync direction and duplicate handling will be set out before release.</p>
@@ -638,9 +639,9 @@ CATS = [
             },
             {
                 "slug": "v2-predictive-dialler",
-                "title": "Predictive dialler",
-                "summary": "Planned: a predictive dialler that works through a lead list, with calling windows set by your admin and a press-1 menu.",
-                "keywords": "predictive dialer dialler outbound campaign",
+                "title": "Predictive and progressive dialler",
+                "summary": "Planned: a predictive and progressive dialler that works through your lead lists, connected to your CRM and Google Sheets, with calling windows set by your admin and a press-1 menu.",
+                "keywords": "predictive progressive dialer dialler outbound campaign crm google sheets",
                 "body": """<h2>What you can do today</h2><p>Reps call leads one by one from the browser with your business number as caller ID.</p>""",
             },
             {
@@ -656,6 +657,13 @@ CATS = [
                 "summary": "Planned: Telnyx and Exotel alongside today's carriers, Twilio and Plivo.",
                 "keywords": "carriers telnyx exotel twilio plivo",
                 "body": """<p>Today, US and other international numbers come through Twilio and Indian numbers through Plivo.</p>""",
+            },
+            {
+                "slug": "v2-ai-call-tools",
+                "title": "AI call tools: summaries, voicemail-to-text, answering-machine detection",
+                "summary": "Planned: AI call summaries, voicemail transcribed to text and answering-machine detection for outbound calls, built into NetherTech's own AI agent.",
+                "keywords": "ai summary transcription voicemail to text answering machine detection amd",
+                "body": """<h2>What you can do today</h2><p>Voicemail is emailed to you as audio, and call recordings (when turned on) are kept in the dashboard.</p>""",
             },
             {
                 "slug": "v2-ai-sms-safety",
@@ -683,7 +691,9 @@ def all_articles():
 
 def article_page(cat, art):
     v2 = cat["v"] == 2
-    badge = ('<span class="kb-badge kb-badge--v2">Planned · NetherTech V2</span>' if v2
+    soon = art.get("soon")
+    badge = ('<span class="kb-badge kb-badge--soon">Coming soon</span>' if soon
+             else '<span class="kb-badge kb-badge--v2">Planned · NetherTech V2</span>' if v2
              else '<span class="kb-badge">Available now · V1</span>')
     side = "".join(
         f'<li><a href="/help/{a["slug"]}"{" aria-current=\"page\"" if a["slug"] == art["slug"] else ""}>{esc(a["title"])}</a></li>'
@@ -695,7 +705,8 @@ def article_page(cat, art):
     rel = [a for a in cat["articles"] if a is not art][:3]
     related = "".join(f'<a class="kb-rel" href="/help/{a["slug"]}"><b>{esc(a["title"])}</b><span>{esc(a["summary"][:110])}{"…" if len(a["summary"]) > 110 else ""}</span></a>' for a in rel)
     nxt = cat["articles"][idx + 1] if idx + 1 < len(cat["articles"]) else None
-    v2box = f'<div class="kb-v2note">{esc(V2_NOTE)} <a href="/pricing#v2">See the V2 roadmap →</a></div>' if v2 else ""
+    v2box = ('<div class="kb-v2note">Not available yet and not in today&#39;s plans. We&#39;ll announce it here when it&#39;s ready.</div>' if soon
+             else f'<div class="kb-v2note">{esc(V2_NOTE)} <a href="/pricing#v2">See the V2 roadmap →</a></div>' if v2 else "")
     meta = {
         "title": f'{art["title"]} | NetherTech Help',
         "description": art["summary"],
@@ -753,7 +764,7 @@ def hub():
     popular = ["sign-up", "verification-documents", "us-number-from-india", "call-flow-steps", "pay-in-rupees", "sms-add-on"]
     lookup = {a["slug"]: (c, a) for c, a in all_articles()}
     pop = "".join(f'<a class="kb-pop" href="/help/{s}"><span>{svg(lookup[s][0]["icon"])}</span><b>{esc(lookup[s][1]["title"])}</b></a>' for s in popular)
-    v2cards = "".join(f'<a class="kb-v2card reveal" data-delay="{i % 3}" href="/help/{a["slug"]}"><span class="kb-badge kb-badge--v2">Planned</span><b>{esc(a["title"])}</b><span>{esc(a["summary"])}</span></a>' for i, a in enumerate(v2["articles"]))
+    v2cards = "".join(f'<a class="kb-v2card reveal" data-delay="{i % 3}" href="/help/{a["slug"]}">{'<span class="kb-badge kb-badge--soon">Coming soon</span>' if a.get("soon") else '<span class="kb-badge kb-badge--v2">Planned</span>'}<b>{esc(a["title"])}</b><span>{esc(a["summary"])}</span></a>' for i, a in enumerate(v2["articles"]))
     meta = {
         "title": "Help Centre | NetherTech Knowledge Base: Setup, Calls, Numbers, SMS and Billing",
         "description": f"{n1} answers on setting up and running NetherTech today (V1): sign-up, verification, numbers, browser calls, call flows, team, recordings, SMS, billing and security, plus what's planned for V2.",
@@ -779,7 +790,7 @@ def hub():
     </div>
     <div class="kb-ver" role="navigation" aria-label="Versions">
       <a href="#v1" class="kb-ver__on">Available now · V1 <em>{n1}</em></a>
-      <a href="#v2">Coming in V2 <em>{len(v2["articles"])}</em></a>
+      <a href="#v2">Coming next <em>{len(v2["articles"])}</em></a>
     </div>
   </div>
 </section>
