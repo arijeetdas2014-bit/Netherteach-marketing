@@ -12,7 +12,7 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://netherteach.com%{REQUEST_URI} [R=301,L]
 
 # Keep build sources and config private
-RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|\.git) - [R=404,L]
+RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|reviews-config\.php$|\.git) - [R=404,L]
 
 # Old page names from the previous site (with or without .html)
 RewriteRule ^products-business-phone(\.html)?/?$ /business-phone [R=301,L]
