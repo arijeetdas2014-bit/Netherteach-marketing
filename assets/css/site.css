@@ -1567,10 +1567,10 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 /* ===== END Comparison and industry pages */
 /* ===== Footer payments */
 .foot-pay { display: flex; justify-content: flex-end; max-width: 1360px; margin: 8px auto 0; padding: 22px 0 0; }
-.foot-pay__logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
-.foot-pay__chip { display: flex; align-items: center; justify-content: center; width: 168px; height: 56px; padding: 0 16px; border-radius: 5px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
-.foot-pay__chip img { height: 28px; width: auto; max-width: 100%; object-fit: contain; }
-@media (max-width: 640px) { .foot-pay { justify-content: center; } .foot-pay__logos { width: 100%; justify-content: space-between; gap: 8px; flex-wrap: nowrap; } .foot-pay__chip { width: auto; flex: 1; height: 46px; padding: 0 8px; } .foot-pay__chip img { height: 22px; } }
+.foot-pay__logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.foot-pay__chip { display: flex; align-items: center; justify-content: center; width: 84px; height: 28px; padding: 0 8px; border-radius: 5px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.foot-pay__chip img { height: 14px; width: auto; max-width: 100%; object-fit: contain; }
+@media (max-width: 640px) { .foot-pay { justify-content: center; } .foot-pay__logos { justify-content: center; gap: 8px; } .foot-pay__chip { width: 84px; height: 28px; padding: 0 8px; } .foot-pay__chip img { height: 14px; } }
 /* ===== END Footer payments */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
