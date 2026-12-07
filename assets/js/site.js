@@ -473,6 +473,21 @@
     });
   }
 
+  /* ---------- Features overview: filter by status ---------- */
+  const ftl = $('[data-ftl]');
+  if (ftl) {
+    const tabs = Array.from(ftl.querySelectorAll('[data-ft]'));
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      const f = t.dataset.ft;
+      tabs.forEach((x) => x.classList.toggle('on', x === t));
+      ftl.querySelectorAll('[data-group]').forEach((g) => {
+        let any = false;
+        g.querySelectorAll('li').forEach((li) => { const show = f === 'all' || li.dataset.st === f; li.hidden = !show; if (show) any = true; });
+        g.hidden = !any;
+      });
+    }));
+  }
+
   /* ---------- Knowledge base hub: instant search across every article ---------- */
   const kbh = $('[data-kbh]');
   if (kbh) {
