@@ -24,11 +24,19 @@
 - [About](https://netherteach.com/about): who builds NetherTech, the roadmap and the team
 - [Knowledge base](https://netherteach.com/help): setup, verification, numbers, call flows, team, recordings, billing, security
 - [Contact](https://netherteach.com/contact): talk to sales or support
+- [US number for Indian businesses](https://netherteach.com/us-number-for-indian-business): US local numbers answered from India in the browser, billed in rupees through Razorpay with GST
+- [Teams like yours](https://netherteach.com/for/): how sales, support/BPO, e-commerce, real estate, education and clinic teams set up NetherTech
+- [For sales teams](https://netherteach.com/for/sales-teams) · [For support & BPO](https://netherteach.com/for/customer-support) · [For e-commerce](https://netherteach.com/for/ecommerce) · [For real estate](https://netherteach.com/for/real-estate) · [For education](https://netherteach.com/for/education) · [For clinics](https://netherteach.com/for/clinics)
+- [NetherTech vs Aircall](https://netherteach.com/vs/aircall): side-by-side comparison from public pages, checked 7 Dec 2026
+- [NetherTech vs Dialpad](https://netherteach.com/vs/dialpad): side-by-side comparison from public pages, checked 7 Dec 2026
 
 ## Guides
 - [What is a cloud PBX?](https://netherteach.com/blog/what-is-a-cloud-pbx): plain-English guide to cloud phone systems for small businesses
 - [How to set up a phone menu (IVR)](https://netherteach.com/blog/how-to-set-up-an-ivr-menu): step-by-step IVR setup and best practices
 - [How a team in India can answer a US business number](https://netherteach.com/blog/us-business-number-for-teams-in-india): local US numbers answered from India in the browser
+- [IVR scripts by industry](https://netherteach.com/blog/ivr-scripts-by-industry): copy-ready phone menu greetings for six kinds of business
+- [Cloud PBX vs EPABX](https://netherteach.com/blog/cloud-pbx-vs-epabx): cloud phone system compared with an office exchange and desk phones
+- [DLT and 10DLC explained](https://netherteach.com/blog/dlt-and-10dlc-explained): business SMS registration rules in India and the US
 
 ## Legal
 - [Data security](https://netherteach.com/security)

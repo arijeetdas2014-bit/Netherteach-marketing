@@ -1,0 +1,83 @@
+<!--meta {
+  "title": "DLT and A2P 10DLC Explained: Business SMS Rules in India and the US | NetherTech",
+  "description": "A plain-English guide to India's TRAI DLT registration (entity, header, template) and the US A2P 10DLC registration (brand and campaign) for business SMS, what each one asks for and how they differ.",
+  "path": "/blog/dlt-and-10dlc-explained",
+  "out": "blog/dlt-and-10dlc-explained.html",
+  "nav": "blog",
+  "crumb": "DLT and 10DLC explained",
+  "post": "dlt-and-10dlc-explained",
+  "bodyClass": "page-post"
+} -->
+<article class="article">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">What's Poppin'</a> / India–US</nav>
+    <h1>DLT and 10DLC explained: the business texting rules in India and the US</h1>
+    <div class="meta"><span>By the NetherTech team</span><span>7 Dec 2026</span><span>7 min read</span></div>
+    <div class="cover"><img src="/assets/img/blog/dlt-10dlc.jpg" alt="Illustration of SMS registration steps in India and the US" width="1200" height="675"></div>
+    <div class="answer-box"><b>The short answer</b><p>Both countries make businesses register before texting customers at scale, to cut spam. In India, TRAI's DLT system registers your business (entity), your sender name (header) and every message template. In the US, A2P 10DLC registers your business (brand) and what you send and why (campaign) with The Campaign Registry before you text from a regular 10-digit number. Unregistered messages are likely to be blocked.</p></div>
+    <div class="prose">
+      <h2>Why these rules exist</h2>
+      <p>Spam and scam texts made carriers in both countries tighten the rules. The idea is the same in both places: every business message should be traceable to a verified sender who said up front what they'd send. This is a general guide, not legal advice, and carriers update the details often, so check with your SMS provider before you send.</p>
+
+      <h2>India: DLT, step by step</h2>
+      <p>DLT stands for distributed ledger technology, the blockchain-style registry TRAI asked telecom operators to run for commercial messages. Registration is done on an operator's DLT portal, such as Jio, Airtel, Vodafone Idea or BSNL, and is shared across them.</p>
+      <ol>
+        <li><strong>Entity.</strong> Your business registers as a Principal Entity with its documents and gets an Entity ID (PE ID), a long number that identifies you on every later step.</li>
+        <li><strong>Header.</strong> You register the sender name customers see, such as a short brand code, for each type of message you send.</li>
+        <li><strong>Templates.</strong> You register the text of each message, with blanks for the parts that change, such as a name or order number. Each approved template gets an ID.</li>
+        <li><strong>Consent</strong> (for promotional messages). You record how customers agreed to hear from you.</li>
+        <li><strong>Link your provider.</strong> Your SMS provider sends each message with your entity ID, header and template ID. If the text doesn't match an approved template, it fails.</li>
+      </ol>
+      <p>Messages are sorted by purpose, broadly transactional, service and promotional, and promotional texts face extra limits such as consent and timing. Providers report that entity approval takes several days and headers and templates a few days each.</p>
+
+      <h2>US: A2P 10DLC, step by step</h2>
+      <p>10DLC means a standard 10-digit long code: an ordinary US phone number. A2P (application-to-person) is any text a business sends through software. US carriers require businesses texting from these numbers to register through The Campaign Registry (TCR), usually via their provider.</p>
+      <ol>
+        <li><strong>Brand.</strong> Your business details: legal name, address, tax ID and a contact who verifies by email. Overseas businesses can register with their own country's details.</li>
+        <li><strong>Campaign.</strong> What you'll send and why: the use case (for example customer care, account notifications or marketing), sample messages, and how people opt in and opt out.</li>
+        <li><strong>Numbers.</strong> Your sending numbers are attached to the approved campaign.</li>
+      </ol>
+      <p>Brand approval typically takes a few business days and campaign review a few more. Registration also carries fees set by TCR and the carriers, which your provider passes on.</p>
+
+      <h2>DLT vs 10DLC at a glance</h2>
+      <table>
+        <thead><tr><th></th><th>India DLT</th><th>US A2P 10DLC</th></tr></thead>
+        <tbody>
+          <tr><td>Who sets it</td><td>TRAI, run by Indian telecom operators</td><td>US mobile carriers, through The Campaign Registry</td></tr>
+          <tr><td>You register</td><td>Entity, header (sender ID), templates, consent</td><td>Brand, campaign, numbers</td></tr>
+          <tr><td>Message text</td><td>Each template approved word for word, with blanks</td><td>Sample messages for the use case; text isn't locked</td></tr>
+          <tr><td>Sender shown</td><td>A registered header (brand code)</td><td>Your 10-digit business number</td></tr>
+          <tr><td>If you skip it</td><td>Messages are rejected</td><td>Messages are filtered or blocked</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Tips that save a rejection</h2>
+      <ul>
+        <li>Use your exact legal business name everywhere, matching your documents.</li>
+        <li>Write templates and samples that sound like real messages, including your brand name.</li>
+        <li>Keep marketing and service messages separate; they're registered differently in both countries.</li>
+        <li>Always include a way to opt out of marketing texts, such as "Reply STOP".</li>
+      </ul>
+
+      <h2>How NetherTech handles business texting</h2>
+      <p>With the Business SMS &amp; MMS add-on, you write templates once with blanks like {first_name}, pick a category (Transactional, OTP / Verification, Service or Promotional) and send them for approval, and every message gets a safety check before it goes out. For US numbers, A2P 10DLC registration is submitted from the NetherTech dashboard as a separate paid application, and the fee is shown before you submit. See <a href="/business-sms">Business SMS &amp; MMS</a>.</p>
+    </div>
+    <section class="legal-faq" aria-labelledby="post-faq">
+      <h2 id="post-faq">DLT and 10DLC questions</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>What is DLT registration for SMS in India?</summary><div class="faq-a"><p>DLT registration is TRAI's requirement that businesses sending commercial SMS in India register their business (entity), sender names (headers) and message templates on a telecom operator's distributed ledger platform. Messages that don't match a registered template are rejected.</p></div></details>
+        <details class="faq-item"><summary>What is A2P 10DLC?</summary><div class="faq-a"><p>A2P 10DLC is the US registration system for business texts sent from standard 10-digit phone numbers. Businesses register a brand and a campaign with The Campaign Registry, usually through their SMS provider, before sending.</p></div></details>
+        <details class="faq-item"><summary>Can an Indian company register for A2P 10DLC?</summary><div class="faq-a"><p>Yes. Businesses outside the US can register a brand using their own country's business details. Your SMS provider submits the registration and passes on the fees.</p></div></details>
+      </div>
+    </section>
+    <p class="cx-src">Sources: <a href="https://trai.gov.in/advice-to-senders" target="_blank" rel="noopener nofollow">TRAI: advice to senders</a> · <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc" target="_blank" rel="noopener nofollow">Twilio: A2P 10DLC</a> · <a href="https://www.plivo.com/docs/sms/concepts/dlt-registration-process" target="_blank" rel="noopener nofollow">Plivo: DLT registration</a> · checked 7 Dec 2026.</p>
+  </div>
+</article>
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Text from your business number.</h2><p>Approved templates, a safety check on every send.</p></div>
+      <div class="cta-band__btns"><a class="btn btn--primary" href="/business-sms">See Business SMS →</a><a class="btn btn--outline" href="/blog/">More articles</a></div>
+    </div>
+  </div>
+</section>

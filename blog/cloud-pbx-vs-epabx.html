@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Pick the theme before anything paints: a saved choice wins, otherwise follow the device setting. */
+(function () {
+  var d = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('nt-theme'); } catch (e) {}
+  var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : sys);
+  d.classList.remove('no-js');
+})();
+</script>
+<title>Cloud PBX vs EPABX and Desk Phones: Which Should a Small Business Choose? | NetherTech</title>
+<meta name="description" content="An honest comparison of a cloud PBX and an on-premise EPABX with desk phones: setup, cost structure, working from home, call menus, maintenance and when each one still makes sense for an Indian small business.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://netherteach.com/blog/cloud-pbx-vs-epabx">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05020f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NetherTech">
+<meta property="og:title" content="Cloud PBX vs EPABX and Desk Phones: Which Should a Small Business Choose? | NetherTech">
+<meta property="og:description" content="An honest comparison of a cloud PBX and an on-premise EPABX with desk phones: setup, cost structure, working from home, call menus, maintenance and when each one still makes sense for an Indian small business.">
+<meta property="og:url" content="https://netherteach.com/blog/cloud-pbx-vs-epabx">
+<meta property="og:image" content="https://netherteach.com/assets/img/blog/cloud-vs-epabx.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=31">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://netherteach.com/#organization","name":"NetherTech","url":"https://netherteach.com/","logo":"https://netherteach.com/assets/img/logo.png","slogan":"Make every call count.","description":"NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.","brand":{"@type":"Brand","name":"NetherTech"},"parentOrganization":{"@type":"Organization","@id":"https://beeqmedialabs.com/#organization","name":"BeeQ Media Labs","legalName":"Beeq Media Labs (OPC) Pvt Ltd","url":"https://beeqmedialabs.com","address":{"@type":"PostalAddress","addressCountry":"IN"}},"knowsAbout":["Cloud PBX","Business phone systems","VoIP","IVR phone menus","Call routing","Business SMS","Virtual phone numbers"],"areaServed":["IN","US","Worldwide"]},{"@type":"WebPage","@id":"https://netherteach.com/blog/cloud-pbx-vs-epabx#webpage","url":"https://netherteach.com/blog/cloud-pbx-vs-epabx","name":"Cloud PBX vs EPABX and Desk Phones: Which Should a Small Business Choose? | NetherTech","description":"An honest comparison of a cloud PBX and an on-premise EPABX with desk phones: setup, cost structure, working from home, call menus, maintenance and when each one still makes sense for an Indian small business.","inLanguage":"en","isPartOf":{"@id":"https://netherteach.com/#website"},"publisher":{"@id":"https://netherteach.com/#organization"},"dateModified":"2026-12-07","primaryImageOfPage":"https://netherteach.com/assets/img/og.png","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".answer-box p"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://netherteach.com/"},{"@type":"ListItem","position":2,"name":"What's Poppin'","item":"https://netherteach.com/blog/"},{"@type":"ListItem","position":3,"name":"Cloud PBX vs EPABX","item":"https://netherteach.com/blog/cloud-pbx-vs-epabx"}]},{"@type":"BlogPosting","headline":"Cloud PBX vs EPABX and desk phones: which one fits?","description":"The box in the cupboard or a browser tab? An honest side-by-side, and when the old system still makes sense.","image":"https://netherteach.com/assets/img/blog/cloud-vs-epabx.jpg","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Organization","name":"NetherTech"},"publisher":{"@id":"https://netherteach.com/#organization"},"mainEntityOfPage":"https://netherteach.com/blog/cloud-pbx-vs-epabx"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between EPABX and cloud PBX?","acceptedAnswer":{"@type":"Answer","text":"An EPABX is a physical phone exchange installed in your office and wired to desk phones. A cloud PBX provides the same features, such as extensions, transfers and phone menus, from a provider's servers over the internet, so staff can answer from anywhere."}},{"@type":"Question","name":"Do I need desk phones for a cloud PBX?","acceptedAnswer":{"@type":"Answer","text":"Not usually. Many cloud phone systems, including NetherTech, let staff answer from a web browser with a headset. Some also support IP desk phones."}},{"@type":"Question","name":"What happens if the internet goes down?","acceptedAnswer":{"@type":"Answer","text":"Staff can't answer in the browser while their connection is down. Your call flow can still send calls to voicemail or forward them to an outside number, so callers aren't left hanging."}}]}]}</script>
+</head>
+<body data-fx="{&quot;url&quot;:&quot;https://api.frankfurter.dev/v1/latest?base=USD&amp;symbols=INR&quot;,&quot;markupInr&quot;:1}" data-bill="{&quot;default&quot;:&quot;yearly&quot;,&quot;yearlyDiscountPct&quot;:15,&quot;appliesTo&quot;:&quot;voice plans only (not SMS/MMS or other add-ons)&quot;}" data-signup="{&quot;starter&quot;:{&quot;monthly&quot;:&quot;eyJ2IjoxLCJwIjoic3RhcnRlciIsImIiOiJtIn0.8loTNZjWzyAWWoxZOJdePg&quot;,&quot;yearly&quot;:&quot;eyJ2IjoxLCJwIjoic3RhcnRlciIsImIiOiJ5In0.dWEsYs_CdaOmkDTgLrvDrA&quot;},&quot;business&quot;:{&quot;monthly&quot;:&quot;eyJ2IjoxLCJwIjoiYnVzaW5lc3MiLCJiIjoibSJ9.hcgl39NdLMjDaOafA6o_aw&quot;,&quot;yearly&quot;:&quot;eyJ2IjoxLCJwIjoiYnVzaW5lc3MiLCJiIjoieSJ9.gXrQ96DxaqqgToIvYBylvQ&quot;},&quot;enterprise&quot;:{&quot;monthly&quot;:&quot;eyJ2IjoxLCJwIjoiZW50ZXJwcmlzZSIsImIiOiJtIn0.FyjhDPJMPhyG3VqDOq09hg&quot;,&quot;yearly&quot;:&quot;eyJ2IjoxLCJwIjoiZW50ZXJwcmlzZSIsImIiOiJ5In0.Ib6sSp2jg6pHanas7A7E2w&quot;}}" data-signup-url="https://dashboard.netherteach.com/signup" data-track="https://dashboard.netherteach.com/api/track" class="page-post">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-pill" aria-label="Main" data-nav>
+    <a class="brand" href="/" aria-label="NetherTech home">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=31" alt="NetherTech" width="248" height="33">
+      <img class="logo-on-light" src="/assets/img/logo.png?v=31" alt="" width="248" height="33">
+    </a>
+    <div class="nav-links" id="nav-links">
+      <div class="mega" data-mega>
+        <button class="mega__btn" type="button" aria-expanded="false" aria-controls="mega-panel" data-nav="product" data-mega-btn>The Good Stuff<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="mega__panel" id="mega-panel" data-mega-panel>
+          <div class="mega__inner">
+            <div class="mega__main">
+              <p class="mega__eyebrow">The Good Stuff · what we do</p>
+              <a class="mega__item" href="/business-phone"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Business Phone</b><small>Your work phone is a browser tab now. Real numbers, your own extension, zero hardware.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/business-sms"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Business SMS &amp; MMS</b><small>Texts and pics from your business number, with a vibe check on every send.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/call-flows-ivr"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17M12 12v2.5"/></svg></span><span><b>Call Flows &amp; IVR</b><small>"Press 1 for Sales," but make it aesthetic. Drag, test, publish.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/for/"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.8c2 .9 3.5 3 3.5 6.2"/></svg></span><span><b>Teams like yours</b><small>Sales, support, e-com, real estate, schools, clinics. Same phone, different vibe.</small></span><i aria-hidden="true">→</i></a>
+              <a class="mega__item" href="/us-number-for-indian-business"><span class="mega__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span><span><b>US number for Indian businesses</b><small>Local US number, answered from India, billed in ₹.</small></span><i aria-hidden="true">→</i></a>
+            </div>
+            <div class="mega__side">
+              <span class="mega__tag">Planned · NetherTech V2 · June 2027</span>
+              <b>Your phone system's getting an AI bestie.</b>
+              <p>An AI agent that calls new leads and follows up by voice, WhatsApp and SMS, plus HubSpot, Pipedrive and Salesforce.</p>
+              <a class="mega__more" href="/pricing#v2">Peek the roadmap →</a>
+              <div class="mega__links"><a href="/pricing">Pricing</a><a href="/vs/aircall">vs Aircall</a><a href="/vs/dialpad">vs Dialpad</a><a href="/help">Knowledge base</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="/#how-it-works" data-nav="how">How it works</a>
+      <a href="/pricing" data-nav="pricing">Pricing</a>
+      <a href="/about" data-nav="about">About</a>
+      <a href="/blog/" data-nav="blog" aria-current="page">What's Poppin'</a>
+      <a href="/contact" data-nav="contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="cur-mini" role="group" aria-label="Currency">
+        <button type="button" data-cur="USD" aria-pressed="true" title="US dollars, pay with PayPal">USD</button>
+        <button type="button" data-cur="INR" aria-pressed="false" title="Indian rupees, pay with Razorpay">INR</button>
+      </div>
+      <a class="nav-login" href="https://dashboard.netherteach.com/login">Log in</a>
+      <a class="btn btn--solid btn--sm nav-cta" href="/pricing"><span class="nav-cta__full">Get started</span><span class="nav-cta__short" aria-hidden="true">Start</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="drawer-scrim" data-drawer-scrim hidden></div>
+<aside class="drawer" id="mobile-menu" aria-label="Menu" aria-hidden="true" data-drawer>
+  <div class="drawer__top">
+    <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a class="brand drawer__logo" href="/" aria-label="NetherTech home">
+    <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=31" alt="NetherTech" width="496" height="66">
+    <img class="logo-on-light" src="/assets/img/logo.png?v=31" alt="" width="496" height="66">
+  </a>
+  <p class="drawer__tag">Business calls that don't feel like a chore.</p>
+  <nav class="drawer__links" aria-label="Mobile">
+    <span class="drawer__glabel"><span>01</span>The Good Stuff</span>
+    <a class="drawer__sub" href="/business-phone">Business Phone</a>
+    <a class="drawer__sub" href="/business-sms">Business SMS &amp; MMS</a>
+    <a class="drawer__sub" href="/call-flows-ivr">Call Flows &amp; IVR</a>
+    <a class="drawer__sub" href="/for/">Teams like yours</a>
+    <a class="drawer__sub" href="/us-number-for-indian-business">US number for Indian businesses</a>
+    <a href="/#how-it-works"><span>02</span>How it works</a>
+    <a href="/pricing"><span>03</span>Pricing</a>
+    <a href="/about"><span>04</span>About us</a>
+    <a href="/blog/"><span>05</span>What's Poppin'</a>
+    <a href="/help"><span>06</span>Knowledge base</a>
+    <a href="/contact"><span>07</span>Contact</a>
+  </nav>
+  <div class="drawer__cur" role="group" aria-label="Currency">
+    <button type="button" class="flag-btn" data-cur="USD" aria-pressed="true" aria-label="US dollars, pay with PayPal" title="USD · PayPal"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.3" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.6" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3c3b6e"/><g fill="#fff"><circle cx="4" cy="3.5" r="1"/><circle cx="9.5" cy="3.5" r="1"/><circle cx="15" cy="3.5" r="1"/><circle cx="20.5" cy="3.5" r="1"/><circle cx="6.8" cy="7.5" r="1"/><circle cx="12.3" cy="7.5" r="1"/><circle cx="17.8" cy="7.5" r="1"/><circle cx="4" cy="11.5" r="1"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="15" cy="11.5" r="1"/><circle cx="20.5" cy="11.5" r="1"/><circle cx="6.8" cy="15.5" r="1"/><circle cx="12.3" cy="15.5" r="1"/><circle cx="17.8" cy="15.5" r="1"/><circle cx="4" cy="19" r="1"/><circle cx="9.5" cy="19" r="1"/><circle cx="15" cy="19" r="1"/><circle cx="20.5" cy="19" r="1"/></g></svg></button>
+    <button type="button" class="flag-btn" data-cur="INR" aria-pressed="false" aria-label="Indian rupees, pay with Razorpay" title="INR · Razorpay"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="13.34" fill="#ff9933"/><rect y="13.33" width="60" height="13.34" fill="#fff"/><rect y="26.66" width="60" height="13.34" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#000080" stroke-width="1"/><circle cx="30" cy="20" r="1" fill="#000080"/><g stroke="#000080" stroke-width=".45"><line x1="30" y1="14.8" x2="30" y2="25.2"/><line x1="24.8" y1="20" x2="35.2" y2="20"/><line x1="26.3" y1="16.3" x2="33.7" y2="23.7"/><line x1="33.7" y1="16.3" x2="26.3" y2="23.7"/></g></svg></button>
+  </div>
+  <div class="drawer__cta">
+    <a class="btn btn--outline" href="https://dashboard.netherteach.com/login">Log in</a>
+  </div>
+  <p class="drawer__foot">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a> product</p>
+</aside>
+
+<main id="main">
+<article class="article">
+  <div class="container article-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">What's Poppin'</a> / Guides</nav>
+    <h1>Cloud PBX vs EPABX and desk phones: which one fits your business?</h1>
+    <div class="meta"><span>By the NetherTech team</span><span>7 Dec 2026</span><span>6 min read</span></div>
+    <div class="cover"><img src="/assets/img/blog/cloud-vs-epabx.jpg" alt="Illustration comparing a cloud phone system with an office EPABX box and desk phones" width="1200" height="675"></div>
+    <div class="answer-box"><b>The short answer</b><p>An EPABX is a phone exchange box installed in your office and wired to desk phones. A cloud PBX does the same job (extensions, transfers, menus) over the internet, so staff answer from a browser or app wherever they are. Cloud suits teams that work from more than one place or want to start without buying hardware. An EPABX can still make sense for a single site with good existing wiring and no plans to change.</p></div>
+    <div class="prose">
+      <h2>What each one is</h2>
+      <p><strong>EPABX</strong> (electronic private automatic branch exchange) is the box in the comms cupboard. Phone lines come in, the box shares them across desk phones and handles extensions and transfers. Someone installs it, someone services it, and it lives in one building.</p>
+      <p><strong>Cloud PBX</strong> moves that box to a provider's servers. Your numbers, extensions, menus and routing are settings in a web dashboard, and people answer calls from a browser, app or IP phone over the internet. For the basics, read <a href="/blog/what-is-a-cloud-pbx">what a cloud PBX is</a>.</p>
+
+      <h2>Side by side</h2>
+      <table>
+        <thead><tr><th></th><th>EPABX + desk phones</th><th>Cloud PBX</th></tr></thead>
+        <tbody>
+          <tr><td>Upfront cost</td><td>Box, handsets, wiring and installation</td><td>Usually none beyond headsets; a monthly subscription instead</td></tr>
+          <tr><td>Where people answer</td><td>At the desk the phone is wired to</td><td>Anywhere with internet: office, home, another city</td></tr>
+          <tr><td>Adding a person</td><td>A new handset and often a technician visit</td><td>Add a user in the dashboard</td></tr>
+          <tr><td>Phone menus and queues</td><td>Depends on the model; changes often need the vendor</td><td>Usually included and changed by your own admin</td></tr>
+          <tr><td>Maintenance</td><td>Yours: power, spare parts, service contracts</td><td>The provider's</td></tr>
+          <tr><td>Depends on</td><td>Phone lines and the box staying powered</td><td>A stable internet connection</td></tr>
+          <tr><td>Numbers in other countries</td><td>Hard; needs local lines</td><td>Often available, for example US numbers answered from India</td></tr>
+        </tbody>
+      </table>
+
+      <h2>When a cloud PBX is the better call</h2>
+      <ul>
+        <li>Your team works from home some days, or from more than one office.</li>
+        <li>You're growing and don't want a technician visit every time someone joins.</li>
+        <li>You want to change your menu or business hours yourself, today.</li>
+        <li>You need a number in another country, such as a US number for US customers.</li>
+      </ul>
+
+      <h2>When an EPABX can still make sense</h2>
+      <ul>
+        <li>One building, wiring already in place, and a box that works fine.</li>
+        <li>Internet at the site is unreliable and you can't fix that soon.</li>
+        <li>You need hardware features your current system has and a cloud provider doesn't.</li>
+      </ul>
+      <p>There's no prize for ripping out a system that still does the job. The usual moment to switch is when the box is due for replacement, the team goes hybrid, or a new office would need another one.</p>
+
+      <h2>Switching without chaos</h2>
+      <ol>
+        <li><strong>Map today's calls.</strong> Which numbers ring where, and what happens after hours.</li>
+        <li><strong>Check your internet.</strong> A steady connection and a headset per person matter more than raw speed.</li>
+        <li><strong>Rebuild the flow.</strong> Business hours, menu, ring groups, voicemail. Test-call every branch.</li>
+        <li><strong>Run both for a week.</strong> Move one number first, then the rest.</li>
+      </ol>
+
+      <h2>Where NetherTech fits</h2>
+      <p>NetherTech is a cloud phone system that runs in Chrome or Edge, so there's no hardware to buy. Plans start at $25 per user per month in packs of 3, with calling minutes, business numbers and the drag-and-drop call flow builder included. See <a href="/business-phone">the business phone page</a> or <a href="/pricing">pricing</a>.</p>
+    </div>
+    <section class="legal-faq" aria-labelledby="post-faq">
+      <h2 id="post-faq">Cloud PBX vs EPABX questions</h2>
+      <div class="faq">
+        <details class="faq-item"><summary>What is the difference between EPABX and cloud PBX?</summary><div class="faq-a"><p>An EPABX is a physical phone exchange installed in your office and wired to desk phones. A cloud PBX provides the same features, such as extensions, transfers and phone menus, from a provider's servers over the internet, so staff can answer from anywhere.</p></div></details>
+        <details class="faq-item"><summary>Do I need desk phones for a cloud PBX?</summary><div class="faq-a"><p>Not usually. Many cloud phone systems, including NetherTech, let staff answer from a web browser with a headset. Some also support IP desk phones.</p></div></details>
+        <details class="faq-item"><summary>What happens if the internet goes down?</summary><div class="faq-a"><p>Staff can't answer in the browser while their connection is down. Your call flow can still send calls to voicemail or forward them to an outside number, so callers aren't left hanging.</p></div></details>
+      </div>
+    </section>
+  </div>
+</article>
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Ditch the cupboard box.</h2><p>Business numbers, menus and queues in a browser tab.</p></div>
+      <div class="cta-band__btns"><a class="btn btn--primary" href="/pricing">See pricing →</a><a class="btn btn--outline" href="/blog/">More articles</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo-on-dark" src="/assets/img/logo-on-dark.png?v=31" alt="NetherTech" width="200" height="28">
+      <img class="logo-on-light" src="/assets/img/logo.png?v=31" alt="NetherTech" width="200" height="28">
+      <p class="tag">Make every call count.</p>
+      <p>A cloud phone system that runs in your browser. Business numbers, extensions, call flows and SMS for your whole team.</p>
+      <p class="foot-maker">A <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a> product</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Product</h2><a href="/pricing">Pricing</a><a href="/business-sms">Business SMS</a><a href="/business-phone">Business Phone</a><a href="/call-flows-ivr">Call Flows &amp; IVR</a><a href="/for/">Teams like yours</a><a href="/us-number-for-indian-business">US number from India</a></div>
+      <div><h2>Learn</h2><a href="/pricing#faq">Pricing FAQs</a><a href="/help">Knowledge base</a><a href="/blog/">What's Poppin'</a><a href="/blog/what-is-a-cloud-pbx">What is a cloud PBX?</a><a href="/vs/aircall">NetherTech vs Aircall</a><a href="/vs/dialpad">NetherTech vs Dialpad</a></div>
+      <div><h2>Company</h2><a href="/contact">Contact</a><a href="/about">About us</a><a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a></div>
+      <div><h2>Legal</h2><a href="/security">Data security</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div>
+    </nav>
+  </div>
+  <div class="wordmark" aria-hidden="true">NetherTech</div>
+  <div class="foot-bottom"><span>© 2026 NetherTech™, a product of <a href="https://beeqmedialabs.com" target="_blank" rel="noopener">BeeQ Media Labs</a>. All rights reserved.</span><nav class="foot-legal" aria-label="Legal"><a href="/security">Data security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/help">Knowledge base</a><a href="#" data-consent-open>Tracking settings</a></nav></div>
+</footer>
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span class="knob" aria-hidden="true">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  </span>
+  <span class="lbl" data-theme-label>Dark</span>
+</button>
+<div class="consent" role="dialog" aria-live="polite" aria-label="Website tracking" data-consent hidden>
+  <div class="consent__txt"><b>Can we measure your visit? 🍪</b><p>If you accept, we keep a random visit ID for 90 days and record which ad or link brought you, the pages and sign-up buttons you click, your IP address, device and approximate location, on our own servers. No third-party ad cookies. <a href="/privacy#cookies">Details</a></p></div>
+  <div class="consent__btns"><button type="button" class="btn btn--secondary" data-consent-choice="declined">Decline</button><button type="button" class="btn btn--primary" data-consent-choice="accepted">Accept</button></div>
+</div>
+<script src="/assets/js/site.js?v=31" defer></script>
+</body>
+</html>
