@@ -1519,6 +1519,52 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
 @media (max-width: 560px) { .consent { left: 10px; right: 10px; bottom: 10px; width: auto; } .consent__btns .btn { flex: 1; } }
 /* ===== END Consent banner */
+/* ===== Comparison and industry pages */
+.cx-table--two { min-width: 640px; }
+.cx-table--two th[scope="row"] { width: 24%; }
+.vs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.vs-cols__h { font-size: 20px; font-weight: 800; margin: 0 0 14px; letter-spacing: -.01em; }
+.vs-point { padding: 18px 20px; margin-bottom: 12px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass); box-shadow: var(--glass-hi); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.vs-point--us { border-color: rgba(169, 112, 255, .45); background: linear-gradient(135deg, rgba(106, 3, 250, .14), rgba(233, 2, 155, .07)), var(--glass); }
+.vs-point h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+.vs-point p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ind-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ind-hero .hero-ctas { justify-content: flex-start; }
+.ind-hero .sv-hero__note { text-align: left; }
+.ind-hero .eyebrow a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ind-flow { margin: 0; padding: 22px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass-strong); box-shadow: var(--glass-hi), var(--glass-shadow); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.ind-flow figcaption { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.ind-flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ind-flow li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 12px 40px; border-radius: 5px; border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .03); }
+.ind-flow li + li { margin-top: 18px; }
+.ind-flow li::before { content: ""; position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: linear-gradient(135deg, #6a03fa, #e9029b); box-shadow: 0 0 0 4px rgba(169, 112, 255, .18); }
+.ind-flow li + li::after { content: ""; position: absolute; left: 21px; top: -19px; width: 2px; height: 18px; background: linear-gradient(#a970ff, #e9029b); }
+.ind-flow li:first-child { background: linear-gradient(135deg, rgba(106, 3, 250, .9), rgba(233, 2, 155, .85)); border-color: transparent; color: #fff; }
+.ind-flow li:first-child::before { background: #fff; }
+.ind-flow li:first-child .ind-flow__k { color: rgba(255, 255, 255, .8); }
+.ind-flow__k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a970ff; }
+.ind-flow li b { font-size: 15.5px; }
+.ind-flow__tag { display: block; margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+.ind-pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ind-pain { padding: 22px; border-radius: 5px; border: 1px solid var(--glass-line); border-left: 3px solid #e9029b; background: var(--glass); box-shadow: var(--glass-hi); }
+.ind-pain b { display: block; font-size: 18px; margin-bottom: 6px; }
+.ind-pain p { margin: 0; color: var(--muted); line-height: 1.6; }
+.ind-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ind-card { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass); box-shadow: var(--glass-hi), var(--glass-shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--ink); transition: transform .25s, border-color .25s; }
+.ind-card:hover, .ind-card:focus-visible { transform: translateY(-4px); border-color: rgba(169, 112, 255, .6); }
+.ind-card h2 { margin: 8px 0 0; font-size: 22px; letter-spacing: -.02em; }
+.ind-card p { margin: 0; color: var(--muted); line-height: 1.55; flex: 1; }
+.ind-card .go { font-weight: 700; color: #a970ff; }
+.ind-all { margin: 22px 0 0; }
+@media (max-width: 1000px) {
+  .ind-hero__grid { grid-template-columns: 1fr; gap: 36px; }
+  .ind-pains, .ind-grid { grid-template-columns: 1fr 1fr; }
+  .vs-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ind-pains, .ind-grid { grid-template-columns: 1fr; }
+}
+/* ===== END Comparison and industry pages */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
 .page-service .sv-hero__grid--mac { grid-template-columns: .82fr 1.18fr; gap: 48px; }
