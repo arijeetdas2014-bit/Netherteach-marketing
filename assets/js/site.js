@@ -473,6 +473,33 @@
     });
   }
 
+  /* ---------- Knowledge base hub: instant search across every article ---------- */
+  const kbh = $('[data-kbh]');
+  if (kbh) {
+    const q = $('[data-kbh-q]', kbh), out = $('[data-kbh-results]', kbh);
+    let idx = [];
+    try { idx = JSON.parse($('[data-kbh-index]', kbh).textContent); } catch { idx = []; }
+    const escH = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const run = () => {
+      const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      if (!words.length) { out.hidden = true; out.innerHTML = ''; return; }
+      const scored = idx.map((a) => {
+        const t = a.t.toLowerCase(), k = (a.k + ' ' + a.c).toLowerCase();
+        let s = 0;
+        for (const w of words) { if (t.includes(w)) s += 3; else if (k.includes(w)) s += 1; else return null; }
+        return [s, a];
+      }).filter(Boolean).sort((x, y) => y[0] - x[0]).slice(0, 8);
+      out.innerHTML = scored.length
+        ? scored.map(([, a]) => `<li><a href="${a.u}"><b>${escH(a.t)}</b><small>${escH(a.c)}${a.v === 2 ? ' · Planned' : ''}</small></a></li>`).join('')
+        : '<li class="kb-results__none">No answers match that. Try fewer words, or <a href="/contact">ask us</a>.</li>';
+      out.hidden = false;
+    };
+    q.addEventListener('input', run);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; run(); } if (e.key === 'Enter') { const f = $('a', out); if (f) location.href = f.getAttribute('href'); } });
+    document.addEventListener('click', (e) => { if (!kbh.contains(e.target)) out.hidden = true; });
+    q.addEventListener('focus', () => { if (q.value.trim()) run(); });
+  }
+
   /* ---------- Help centre: topic sidebar, quick tiles and search across all answers ---------- */
   const hc = $('[data-hc]');
   if (hc) {
