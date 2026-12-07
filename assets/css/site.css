@@ -1565,6 +1565,20 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
   .ind-pains, .ind-grid { grid-template-columns: 1fr; }
 }
 /* ===== END Comparison and industry pages */
+/* ===== Footer payments */
+.foot-pay { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 8px 0 0; padding: 22px 0; border-top: 1px solid var(--glass-line); }
+.foot-pay__txt { margin: 0; max-width: 520px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.foot-pay__txt b { display: block; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.foot-pay__logos { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.foot-pay__logos li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.foot-pay__chip { display: flex; align-items: center; justify-content: center; width: 150px; height: 52px; border-radius: 5px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.foot-pay__chip img { height: 26px; width: auto; }
+.foot-pay__chip img[alt="PayPal"] { height: 24px; }
+.foot-pay__chip img[alt="Razorpay"] { height: 22px; }
+.foot-pay__chip img[alt="Axis Bank"] { height: 30px; }
+.foot-pay__logos small { font-size: 11.5px; color: var(--muted); }
+@media (max-width: 640px) { .foot-pay__logos { width: 100%; justify-content: space-between; gap: 8px; } .foot-pay__chip { width: 104px; height: 46px; } .foot-pay__chip img { max-width: 88px; } }
+/* ===== END Footer payments */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
 .page-service .sv-hero__grid--mac { grid-template-columns: .82fr 1.18fr; gap: 48px; }
