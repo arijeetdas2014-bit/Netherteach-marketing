@@ -22,7 +22,7 @@
 - [Business SMS & MMS](https://netherteach.com/business-sms): texts and picture messages from your business number, approved templates, safety checks, shared credits (add-on from ₹999 per company per month)
 - [Call Flows & IVR](https://netherteach.com/call-flows-ivr): drag-and-drop call flow builder with business hours, IVR menus, ring groups, queues, voicemail, test calls and publishing
 - [About](https://netherteach.com/about): who builds NetherTech, the roadmap and the team
-- [Knowledge base](https://netherteach.com/help/): 47 answers: V1 setup, verification, numbers, calls, call flows, team, recordings, SMS, billing, security, plus planned V2 features
+- [Knowledge base](https://netherteach.com/help/): 47 answers: V1 setup, verification, numbers, calls, call flows, team, recordings, SMS, billing, security, plus coming-soon and planned V2 features
 - [Contact](https://netherteach.com/contact): talk to sales or support
 - [US number for Indian businesses](https://netherteach.com/us-number-for-indian-business): US local numbers answered from India in the browser, billed in rupees through Razorpay with GST
 - [Teams like yours](https://netherteach.com/for/): how sales, support/BPO, e-commerce, real estate, education and clinic teams set up NetherTech

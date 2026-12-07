@@ -1613,6 +1613,8 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 .kb-head .lead { margin-top: 12px; max-width: 720px; }
 .kb-badge { display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #0f9d6b; background: rgba(16, 185, 129, .14); border: 1px solid rgba(16, 185, 129, .35); }
 .kb-badge--v2 { color: #c026d3; background: rgba(192, 38, 211, .12); border-color: rgba(192, 38, 211, .35); }
+.kb-badge--soon { color: #b45309; background: rgba(245, 158, 11, .14); border-color: rgba(245, 158, 11, .4); }
+[data-theme="dark"] .kb-badge--soon { color: #fcd34d !important; }
 [data-theme="dark"] .kb-badge { color: #6ee7b7; } [data-theme="dark"] .kb-badge--v2 { color: #f0abfc; }
 .kb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .kb-cat { padding: 22px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass); box-shadow: var(--glass-hi); scroll-margin-top: 110px; }
