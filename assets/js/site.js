@@ -491,16 +491,6 @@
   if (window.matchMedia('(max-width: 760px)').matches) document.querySelectorAll('.nf-row[open]').forEach((d) => d.removeAttribute('open'));
   document.querySelectorAll('.nf-row > summary').forEach((sm) => sm.addEventListener('click', (e) => { if (!window.matchMedia('(max-width: 760px)').matches) e.preventDefault(); }));
 
-  /* ---------- Animated wave under every page's first section ---------- */
-  const firstSec = document.querySelector('main > section, main > article');
-  if (firstSec && !firstSec.querySelector('.nt-wave')) {
-    const w = document.createElement('div');
-    w.className = 'nt-wave nt-wave--hero';
-    w.setAttribute('aria-hidden', 'true');
-    w.innerHTML = '<i></i><i></i><i></i>';
-    firstSec.classList.add('has-wave');
-    firstSec.appendChild(w);
-  }
 
   /* ---------- Contact form: preselect topic from ?topic= ---------- */
   const ftopic = $('#f-topic');
