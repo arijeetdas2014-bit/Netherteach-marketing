@@ -101,7 +101,7 @@ AREAS = {
 }
 AREA_LINK = {"calling": "/business-phone", "flows": "/call-flows-ivr", "messaging": "/business-sms", "security": "/security",
              "outbound": "/outbound-dialler", "callcentre": "/call-centre", "supervision": "/call-centre",
-             "numbers": "/numbers", "integrations": "/integrations", "v2": "/pricing#v2"}
+             "numbers": "/numbers/", "integrations": "/integrations", "v2": "/pricing#v2"}
 
 ICON = {
     "dial": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -224,14 +224,14 @@ def feature_page(slug, title, desc, crumb, eyebrow, h1, lead, vis, areas, answer
     more_html = "".join(f'<a class="reveal" data-delay="{i}" href="{u}"><span class="k">{esc(k)}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><span class="go">Take a look →</span></a>' for i, (k, t, d, u) in enumerate(more))
     sections = "".join(
         f'<div class="ft-area reveal"><h3 class="ft-area__h">{esc(AREAS[a])}</h3><div class="ft-grid">{cards([a])}</div></div>' for a in areas)
-    return meta(title=title, description=desc, path=f"/{slug}", out=f"{slug}.html", crumb=crumb, nav="product", about=about, bodyClass="page-industry page-v1") + f'''
+    return meta(title=title, description=desc, path=(f"/{slug}/" if slug == "numbers" else f"/{slug}"), out=(f"{slug}/index.html" if slug == "numbers" else f"{slug}.html"), crumb=crumb, nav="product", about=about, bodyClass="page-industry page-v1") + f'''
 <section class="page-hero ind-hero v1-hero">
   <div class="container ind-hero__grid">
     <div>
       <p class="eyebrow reveal"><span class="v1-hero__ic">{svg(icon)}</span>{esc(eyebrow)}</p>
       <h1 class="display reveal">{h1}</h1>
       <p class="lead reveal">{esc(lead)}</p>
-      <div class="hero-ctas reveal"><a class="btn btn--solid" href="/features">See every feature →</a><a class="btn btn--outline" href="/contact">Get early access</a></div>
+      <div class="hero-ctas reveal"><a class="btn btn--solid" href="/features/">See every feature →</a><a class="btn btn--outline" href="/contact">Get early access</a></div>
       {LEGEND}
     </div>
     <div class="reveal" data-delay="1">{vis}</div>
@@ -358,7 +358,7 @@ P = [
          faqs=[EARLY, ("Which CRMs are supported?", "HubSpot, Salesforce, Pipedrive and Zoho CRM are planned for V1, plus Zapier for thousands of other apps and a public API for anything custom."),
                ("Will the dialler use my CRM?", "Yes. In V2, the predictive and progressive dialler and the AI lead agent will work from your CRM and Google Sheets through these connections."),
                ("Is NetherTech connected to my CRM today?", "Not yet. Calls and messages are listed in the NetherTech dashboard until the integrations go live.")],
-         more=[("Outbound", "Outbound & preview dialler", "Dispositions that sync to your CRM.", "/outbound-dialler"), ("All features", "Everything NetherTech does", "Live, coming soon and V2, in one list.", "/features")],
+         more=[("Outbound", "Outbound & preview dialler", "Dispositions that sync to your CRM.", "/outbound-dialler"), ("All features", "Everything NetherTech does", "Live, coming soon and V2, in one list.", "/features/")],
          cta='Your CRM called. <span class="serif">It wants the call logs.</span>',
          about=["HubSpot phone integration", "Salesforce calling", "Pipedrive calling", "Zapier", "Telephony API"]),
 ]
@@ -375,7 +375,7 @@ def features_page():
         groups += f'<section class="ftl-group reveal" data-group><header><h2>{esc(label)}</h2><a href="{AREA_LINK[a]}">Learn more →</a></header><ul>{rows}</ul></section>'
     return meta(title="All NetherTech Features: Live, Coming Soon and V2 | NetherTech",
                 description=f"Every NetherTech feature in one list: {counts['live']} live today, {counts['soon']} coming soon in V1 and {counts['v2']} planned for V2, from browser calling and IVR to dialling, supervision, numbers and integrations.",
-                path="/features", out="features.html", crumb="All features", nav="product",
+                path="/features/", out="features/index.html", crumb="All features", nav="product",
                 about=["Cloud phone system features", "Business phone features", "Call centre features"], bodyClass="page-industry page-v1") + f'''
 <section class="page-hero v1-fhero">
   <div class="container">
@@ -403,6 +403,6 @@ def features_page():
 if __name__ == "__main__":
     for p in P:
         slug = p["slug"]
-        (PAGES / f"{slug}.html").write_text(feature_page(**p))
-    (PAGES / "features.html").write_text(features_page())
+        out = PAGES / (f"{slug}/index.html" if slug == "numbers" else f"{slug}.html"); out.parent.mkdir(exist_ok=True); out.write_text(feature_page(**p))
+    (PAGES / "features").mkdir(exist_ok=True); (PAGES / "features/index.html").write_text(features_page())
     print("wrote", len(P), "feature pages + /features;", {k: sum(1 for f in FEATURES if f[4] == k) for k in STATUS})

@@ -473,6 +473,13 @@
     });
   }
 
+  /* ---------- Contact form: preselect topic from ?topic= ---------- */
+  const ftopic = $('#f-topic');
+  if (ftopic) {
+    const want = new URLSearchParams(location.search).get('topic');
+    if (want) Array.from(ftopic.options).forEach((o) => { if (o.text === want) ftopic.value = o.value || o.text; });
+  }
+
   /* ---------- Features overview: filter by status ---------- */
   const ftl = $('[data-ftl]');
   if (ftl) {

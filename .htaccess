@@ -18,7 +18,7 @@ RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|revi
 RewriteRule ^products-business-phone(\.html)?/?$ /business-phone [R=301,L]
 RewriteRule ^(products-business-messaging|sms|business-messaging)(\.html)?/?$ /business-sms [R=301,L]
 RewriteRule ^(ivr|call-flows)(\.html)?/?$ /call-flows-ivr [R=301,L]
-RewriteRule ^(products|solutions)(\.html)?/?$ /features [R=301,L]
+RewriteRule ^(products|solutions)(\.html)?/?$ /features/ [R=301,L]
 RewriteRule ^products-contact-centre(\.html)?/?$ /call-centre [R=301,L]
 RewriteRule ^faq(\.html)?/?$ /help/ [R=301,L]
 RewriteRule ^(help-centre|knowledge-base|knowledgebase|support)(\.html)?/?$ /help/ [R=301,L]

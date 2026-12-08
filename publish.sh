@@ -8,7 +8,7 @@ node build.mjs
 tmp=$(mktemp -d)
 git clone -q --branch live --single-branch "$remote" "$tmp" 2>/dev/null || { git -C "$tmp" init -q -b live; }
 find "$tmp" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-cp -r ./*.html blog for vs help assets sitemap.xml robots.txt llms.txt .htaccess contact.php reviews.php "$tmp"/
+cp -r ./*.html blog for vs help features numbers assets sitemap.xml robots.txt llms.txt .htaccess contact.php reviews.php "$tmp"/
 [ -f favicon.ico ] && cp favicon.ico "$tmp"/
 cd "$tmp"
 git add -A
