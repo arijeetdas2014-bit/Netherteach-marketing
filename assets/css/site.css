@@ -662,7 +662,7 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 .partners__track { display: flex; gap: 22px; width: max-content; animation: partners-scroll var(--dur, 40s) linear infinite; }
 .partners__rail:hover .partners__track, .partners__rail:focus-within .partners__track { animation-play-state: paused; }
 @keyframes partners-scroll { to { transform: translateX(calc(-25% - 5.5px)); } }
-.partners__item { flex: none; border: 1px solid var(--glass-line); border-radius: 5px; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.partners__item { flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-line); border-radius: 5px; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s; }
 .partners__item a, .partners__logo { display: flex; align-items: center; justify-content: center; width: 248px; height: 112px; padding: 0 28px; }
 .partners__item img { width: auto; max-width: 100%; object-fit: contain; transition: filter .3s, opacity .3s, transform .35s; }
 .partners__item:hover { transform: translateY(-4px); border-color: rgba(169,112,255,.6); }
@@ -671,7 +671,7 @@ body::after { background-image: radial-gradient(var(--dot) 1px, transparent 1px)
 [data-theme="light"] .partners__item img.mono { opacity: .95; }
 @media (max-width: 700px) {
   .partners { padding-top: 80px; }
-  .partners__item a { width: 176px; height: 84px; padding: 0 20px; }
+  .partners__item a, .partners__logo { width: 176px; height: 84px; padding: 0 20px; }
   .partners__item img { transform: scale(.86); }
   .partners__track { gap: 14px; }
   @keyframes partners-scroll { to { transform: translateX(calc(-25% - 3.5px)); } }
