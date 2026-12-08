@@ -1948,7 +1948,16 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 .nf-sub button { flex: none; }
 @media (max-width: 760px) { .nf-sub { min-width: 0; } .nf-mark { margin-top: 56px; } .nf-mark > .nt-wave--mark { height: 90px; bottom: 0; } }
 .nf-brand > img { width: 320px; max-width: 100%; height: auto; }
-@media (min-width: 761px) { .nf-row > div { justify-content: flex-end; text-align: right; } }
+@media (min-width: 761px) {
+  .nf-head { margin-top: 44px; }
+  .nf-rows { position: relative; gap: 2px; margin-left: -18px; padding: 8px 0 8px 18px; border-radius: 5px; background: rgba(255, 255, 255, .025); border: 1px solid var(--glass-line); }
+  .nf-rows::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 140px; border-radius: 0 5px 5px 0; background: rgba(0, 0, 0, .18); border-left: 1px solid var(--glass-line); pointer-events: none; }
+  .nf-row > summary { float: right; width: 140px; padding: 9px 0 9px 22px; position: relative; z-index: 1; }
+  .nf-row > summary .nf-ic { display: none; }
+  .nf-row > div { overflow: hidden; justify-content: flex-end; text-align: right; padding-right: 6px; }
+}
+html[data-theme="light"] .nf-rows { background: rgba(80, 20, 140, .03); }
+html[data-theme="light"] .nf-rows::after { background: rgba(80, 20, 140, .06); }
 /* ===== END Animated wave and new footer */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */

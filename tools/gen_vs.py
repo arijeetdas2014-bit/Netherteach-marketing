@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECKED = "7 December 2026"
 
 US = {
-    "rupee": '<span class="cx-yes">✓</span> Sign up with your <b>Indian business identity</b><br><span class="cx-yes">✓</span> Pay in <b>₹ with Indian cards</b> through Razorpay<small>even for US numbers, billed by Beeq Media Labs (OPC) Pvt Ltd, an Indian company</small>',
+    "rupee": '<span class="cx-yes">✓</span> Sign up with your <b>Indian business identity</b><br><span class="cx-yes">✓</span> Pay in <b>₹ with Indian cards</b> through Razorpay<small>even for US numbers, billed by BeeQ Media Labs (OPC) Pvt Ltd, an Indian company</small>',
     "price": '<b data-plan-usd="25">$25</b> per user / month<small data-bill-y="Starter, billed yearly ($25 monthly)" data-bill-m="Starter, billed monthly (15% off yearly)">Starter, billed yearly ($25 monthly)</small>',
     "team": "3 users<small>sold in packs of 3</small>",
     "numbers": "1–5 numbers per pack included<small>US local and Indian numbers; Indian numbers need an Indian registered business</small>",

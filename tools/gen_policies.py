@@ -68,7 +68,7 @@ PAGES = [
       </ul>
 
       <h2 id="how">How refunds are paid</h2>
-      <p>Refunds go back to the original payment method: Razorpay for payments in rupees, PayPal for payments in US dollars. How long the money takes to reach your account depends on your bank or PayPal. Invoices and refunds are issued by Beeq Media Labs (OPC) Pvt Ltd, India.</p>
+      <p>Refunds go back to the original payment method: Razorpay for payments in rupees, PayPal for payments in US dollars. How long the money takes to reach your account depends on your bank or PayPal. Invoices and refunds are issued by BeeQ Media Labs (OPC) Pvt Ltd, India.</p>
 
       <h2 id="ask">Questions and disputes</h2>
       <p>If you think you've been charged by mistake, <a href="/contact">contact us</a> before raising a dispute with your bank or PayPal, and tell us the invoice details. We'll look into it and reply.</p>''',

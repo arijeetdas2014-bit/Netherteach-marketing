@@ -532,7 +532,7 @@ CATS = [
             {
                 "slug": "pay-in-rupees",
                 "title": "Can I pay in rupees? Who bills me?",
-                "summary": "Yes. Customers in India pay in INR through Razorpay, on an Axis Bank merchant account, with GST added. Others pay in US dollars through PayPal. Every invoice comes from Beeq Media Labs (OPC) Pvt Ltd, India.",
+                "summary": "Yes. Customers in India pay in INR through Razorpay, on an Axis Bank merchant account, with GST added. Others pay in US dollars through PayPal. Every invoice comes from BeeQ Media Labs (OPC) Pvt Ltd, India.",
                 "keywords": "inr rupees razorpay paypal usd gst invoice axis bank",
                 "body": """
 <ul>
