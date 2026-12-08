@@ -170,6 +170,21 @@ const helpers = {
     }
     return html;
   },
+  social() {
+    // Follow-us icons appear only for networks with a real URL in site.json "social".
+    const icons = {
+      linkedin: '<path d="M4 9h4v11H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h4v1.6c.6-1 1.9-1.9 3.6-1.9 3.2 0 4.4 2 4.4 5.3V20h-4v-5.3c0-1.5-.4-2.6-1.9-2.6s-2.1 1.1-2.1 2.6V20h-4z"/>',
+      youtube: '<path d="M22 8.2c0-1.6-1.3-2.9-2.9-3C17 5 14.5 5 12 5s-5 0-7.1.2C3.3 5.3 2 6.6 2 8.2v7.6c0 1.6 1.3 2.9 2.9 3 2.1.2 4.6.2 7.1.2s5 0 7.1-.2c1.6-.1 2.9-1.4 2.9-3z"/><path d="M10 9l5 3-5 3z" fill="var(--bg,#0b0716)"/>',
+      instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>',
+      facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>',
+      x: '<path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    };
+    const names = { linkedin: 'LinkedIn', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', x: 'X' };
+    const s = site.social || {};
+    const links = Object.keys(icons).filter((k) => typeof s[k] === 'string' && /^https:\/\//.test(s[k]))
+      .map((k) => `<a href="${s[k]}" target="_blank" rel="noopener" aria-label="NetherTech on ${names[k]}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icons[k]}</svg></a>`);
+    return links.length ? `<div class="nf-follow"><b>Follow us</b><div>${links.join('')}</div></div>` : '';
+  },
   lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
   highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
 };

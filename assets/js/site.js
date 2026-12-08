@@ -473,6 +473,35 @@
     });
   }
 
+  /* ---------- Footer: newsletter sign-up, mobile accordion ---------- */
+  const sub = $('[data-subscribe]');
+  if (sub) {
+    const msg = $('[data-subscribe-msg]', sub);
+    sub.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(sub.action, { method: 'POST', body: new FormData(sub), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        msg.textContent = j.message || (r.ok ? "You're in." : 'Sorry, that did not work. Please try again.');
+        if (r.ok) sub.reset();
+      } catch { msg.textContent = 'Sorry, that did not work. Please try again.'; }
+    });
+  }
+  if (window.matchMedia('(max-width: 760px)').matches) document.querySelectorAll('.nf-row[open]').forEach((d) => d.removeAttribute('open'));
+  document.querySelectorAll('.nf-row > summary').forEach((sm) => sm.addEventListener('click', (e) => { if (!window.matchMedia('(max-width: 760px)').matches) e.preventDefault(); }));
+
+  /* ---------- Animated wave under every page's first section ---------- */
+  const firstSec = document.querySelector('main > section, main > article');
+  if (firstSec && !firstSec.querySelector('.nt-wave')) {
+    const w = document.createElement('div');
+    w.className = 'nt-wave nt-wave--hero';
+    w.setAttribute('aria-hidden', 'true');
+    w.innerHTML = '<i></i><i></i><i></i>';
+    firstSec.classList.add('has-wave');
+    firstSec.appendChild(w);
+  }
+
   /* ---------- Contact form: preselect topic from ?topic= ---------- */
   const ftopic = $('#f-topic');
   if (ftopic) {
