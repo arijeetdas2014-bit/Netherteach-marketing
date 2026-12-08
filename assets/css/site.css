@@ -1913,7 +1913,7 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 .nf-loop { display: flex; align-items: center; gap: 14px; padding-right: 28px; border-right: 1px solid var(--glass-line); }
 .nf-loop b { display: block; font-size: 19px; color: var(--ink); } .nf-loop small { color: var(--muted); font-size: 14px; }
 .nf-sub { position: relative; flex: 1; min-width: 260px; display: flex; }
-.nf-sub input[type=email] { flex: 1; height: 50px; padding: 0 16px; border-radius: 5px 0 0 5px; border: 1px solid rgba(169, 112, 255, .45); border-right: 0; background: rgba(255, 255, 255, .04); color: var(--ink); font: 500 15px var(--font); }
+.nf-sub input[type=email] { flex: 1; height: 50px; padding: 0 16px; border-radius: 5px 0 0 5px; border: 0; background: rgba(255, 255, 255, .06); color: var(--ink); font: 500 15px var(--font); }
 .nf-sub input[type=email]:focus { outline: 2px solid #a970ff; outline-offset: 1px; }
 .nf-sub button { width: 64px; border: 0; border-radius: 0 5px 5px 0; color: #fff; background: linear-gradient(135deg, #a21caf, #e9029b); cursor: pointer; }
 .nf-sub button svg { width: 22px; height: 22px; }
@@ -1945,20 +1945,21 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 }
 .nf .nf-ctas .btn--solid { color: #fff; border-color: transparent; background: linear-gradient(90deg, #c026d3, #e9029b); box-shadow: 0 10px 26px rgba(233, 2, 155, .35); }
 .nf-sub input[type=email] { min-width: 0; width: 0; flex: 1 1 auto; }
-.nf-sub button { flex: none; }
+.nf-sub button { flex: none; display: grid; place-items: center; padding: 0; }
+.nf-sub button svg { display: block; margin: 0; }
 @media (max-width: 760px) { .nf-sub { min-width: 0; } .nf-mark { margin-top: 56px; } .nf-mark > .nt-wave--mark { height: 90px; bottom: 0; } }
 .nf-brand > img { width: 320px; max-width: 100%; height: auto; }
 @media (min-width: 761px) {
   .nf-head { margin-top: 44px; }
-  .nf-rows { position: relative; gap: 2px; margin-left: -18px; padding: 8px 0 8px 18px; border-radius: 5px; background: rgba(255, 255, 255, .025); border: 0; }
+  .nf-rows { position: relative; gap: 2px; margin-left: -18px; padding: 8px 0 8px 18px; border-radius: 5px; background: none; border: 0; }
   .nf-rows::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 140px; border-radius: 0 5px 5px 0; background: rgba(0, 0, 0, .18); border-left: 1px solid var(--glass-line); pointer-events: none; }
-  .nf-row > summary { float: right; width: 140px; padding: 9px 0 9px 22px; position: relative; z-index: 1; }
+  .nf-row > summary { float: right; width: 140px; padding: 9px 20px 9px 0; justify-content: flex-end; text-align: right; position: relative; z-index: 1; }
   .nf-row > summary .nf-ic { display: none; }
   .nf-perks { display: flex; justify-content: flex-end; gap: 44px; }
   .nf-row > div { overflow: hidden; justify-content: flex-end; text-align: right; padding-right: 6px; }
 }
-html[data-theme="light"] .nf-rows { background: rgba(80, 20, 140, .03); }
 html[data-theme="light"] .nf-rows::after { background: rgba(80, 20, 140, .06); }
+[data-theme="light"] .nf-sub input[type=email] { background: rgba(80, 20, 140, .07); }
 /* ===== END Animated wave and new footer */
 
 /* ===== 3D MacBook with animated call-flow builder (Call Flows & IVR hero) ===== */
