@@ -49,7 +49,7 @@ CATS = [
   <li><strong>Internet:</strong> a steady connection. Stability matters more than raw speed.</li>
   <li><strong>A headset:</strong> any USB or Bluetooth headset with a microphone. Laptop speakers work, but callers hear you better with a headset.</li>
 </ul>
-<p>Your team signs in at <a href="https://dashboard.netherteach.com">dashboard.netherteach.com</a> and makes and takes calls in a browser tab.</p>
+<p>Your team signs in at <a href="https://dashboard.nethertech.io">dashboard.nethertech.io</a> and makes and takes calls in a browser tab.</p>
 <h2>Good to know</h2>
 <ul>
   <li>Desktop, iOS and Android apps are planned for NetherTech V2. Today, NetherTech runs in the browser. See <a href="/help/v2-apps">apps for desktop and mobile</a>.</li>
@@ -105,7 +105,7 @@ CATS = [
                 "body": """
 <h2>Step by step</h2>
 <ol>
-  <li>Sign in at <a href="https://dashboard.netherteach.com">dashboard.netherteach.com</a> in Chrome or Edge.</li>
+  <li>Sign in at <a href="https://dashboard.nethertech.io">dashboard.nethertech.io</a> in Chrome or Edge.</li>
   <li>When the browser asks to use your microphone, choose <strong>Allow</strong>.</li>
   <li>Open the dialler, enter your own mobile number and press call.</li>
   <li>Answer on your mobile and check you can hear each other.</li>

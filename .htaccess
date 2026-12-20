@@ -9,7 +9,7 @@ RewriteEngine On
 # Always use HTTPS and the bare domain
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://netherteach.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://nethertech.io%{REQUEST_URI} [R=301,L]
 
 # Keep build sources and config private
 RewriteRule ^(src/|build\.mjs$|site\.json$|README\.md$|contact-config\.php$|reviews-config\.php$|\.git) - [R=404,L]

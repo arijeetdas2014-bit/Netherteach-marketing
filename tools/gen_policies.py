@@ -81,7 +81,7 @@ PAGES = [
          short="NetherTech is an online service, so nothing is shipped. You can sign in to the dashboard as soon as you sign up. Calls and messages go live after your business verification is approved and your number is activated by the carrier.",
          toc=[("what", "What you get"), ("when", "When it's ready"), ("where", "Where it works"), ("issues", "If something's missing")],
          body='''      <h2 id="what">What you get</h2>
-      <p>NetherTech is a cloud phone system delivered online at <a href="https://dashboard.netherteach.com">dashboard.netherteach.com</a>. There are no physical goods and nothing is shipped. Your team uses it in Google Chrome or Microsoft Edge on a computer.</p>
+      <p>NetherTech is a cloud phone system delivered online at <a href="https://dashboard.nethertech.io">dashboard.nethertech.io</a>. There are no physical goods and nothing is shipped. Your team uses it in Google Chrome or Microsoft Edge on a computer.</p>
 
       <h2 id="when">When it's ready</h2>
       <ol>
@@ -134,11 +134,11 @@ PAGES = [
          faqs=[("Can I send marketing texts?", "Yes, to people who agreed to hear from you, with an approved Promotional template and a way to opt out, following the rules where they are."),
                ("Why was my message blocked?", "It matched one of the message rules above. The dashboard shows the reason and an error code straight away.")]),
     dict(slug="cookie-policy", title="Cookie Policy", crumb="Cookie policy",
-         desc="What netherteach.com stores in your browser: theme and currency choices, your tracking choice and, only if you accept, a random visit ID. No third-party advertising or analytics cookies.",
+         desc="What nethertech.io stores in your browser: theme and currency choices, your tracking choice and, only if you accept, a random visit ID. No third-party advertising or analytics cookies.",
          h1="Cookie policy", about=["Cookie policy", "Browser storage", "Consent"],
-         short="netherteach.com uses no third-party advertising or analytics cookies. It remembers your theme and currency, and your tracking choice. Only if you click Accept does it store a random visit ID to measure your visit. The dashboard stores what it needs to keep you signed in.",
+         short="nethertech.io uses no third-party advertising or analytics cookies. It remembers your theme and currency, and your tracking choice. Only if you click Accept does it store a random visit ID to measure your visit. The dashboard stores what it needs to keep you signed in.",
          toc=[("what", "What we store"), ("consent", "Your choice"), ("dashboard", "The dashboard"), ("control", "Controlling it")],
-         body='''      <h2 id="what">What we store on netherteach.com</h2>
+         body='''      <h2 id="what">What we store on nethertech.io</h2>
       <table>
         <thead><tr><th>Item</th><th>What it's for</th><th>How long</th></tr></thead>
         <tbody>
@@ -154,11 +154,11 @@ PAGES = [
       <p>Nothing about your visit is collected until you click <strong>Accept</strong>. If you click <strong>Decline</strong>, nothing is collected. You can change your choice any time with <a href="#" data-consent-open>Tracking settings</a>, also linked in the footer. What we collect when you accept is described in the <a href="/privacy#cookies">privacy policy</a>.</p>
 
       <h2 id="dashboard">The dashboard</h2>
-      <p>dashboard.netherteach.com uses the storage it needs to keep you signed in and secure. It doesn't use advertising cookies.</p>
+      <p>dashboard.nethertech.io uses the storage it needs to keep you signed in and secure. It doesn't use advertising cookies.</p>
 
       <h2 id="control">Controlling it</h2>
       <p>You can clear site data in your browser settings at any time. If you do, the site forgets your theme, currency and tracking choice.</p>''',
-         faqs=[("Do you use Google Analytics or Facebook Pixel?", "No. netherteach.com doesn't use third-party advertising or analytics cookies."),
+         faqs=[("Do you use Google Analytics or Facebook Pixel?", "No. nethertech.io doesn't use third-party advertising or analytics cookies."),
                ("How do I change my tracking choice?", "Click Tracking settings in the footer and choose again.")]),
 ]
 

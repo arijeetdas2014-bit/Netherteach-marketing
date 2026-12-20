@@ -16,7 +16,7 @@ $bucket = sys_get_temp_dir() . '/nt-sub-' . hash('sha256', $ip);
 $now = time();
 $hits = array_filter(is_file($bucket) ? (array)json_decode((string)file_get_contents($bucket), true) : [], fn($t) => is_int($t) && $t > $now - 3600);
 if (count($hits) >= 5) done(false, 'Too many tries. Please try again in an hour.');
-$from = filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'no-reply@netherteach.com';
-$ok = mail($config['to'], 'NetherTech website: newsletter sign-up', "Newsletter sign-up: $email\n\nSent from the netherteach.com footer, " . gmdate('Y-m-d H:i') . " UTC", implode("\r\n", ['From: NetherTech Website <' . $from . '>', 'Reply-To: ' . $email, 'Content-Type: text/plain; charset=utf-8']));
+$from = filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'no-reply@nethertech.io';
+$ok = mail($config['to'], 'NetherTech website: newsletter sign-up', "Newsletter sign-up: $email\n\nSent from the nethertech.io footer, " . gmdate('Y-m-d H:i') . " UTC", implode("\r\n", ['From: NetherTech Website <' . $from . '>', 'Reply-To: ' . $email, 'Content-Type: text/plain; charset=utf-8']));
 if ($ok) { $hits[] = $now; @file_put_contents($bucket, json_encode(array_values($hits))); }
 done($ok, $ok ? "You're in. Watch your inbox for updates." : 'Sorry, that did not work. Please try again.');

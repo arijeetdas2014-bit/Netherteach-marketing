@@ -1,14 +1,14 @@
 # NetherTech Marketing Website
 
-Standalone corporate marketing website for https://netherteach.com.
+Standalone corporate marketing website for https://nethertech.io.
 
-This repository is independent from the NetherTech SaaS dashboard hosted at https://dashboard.netherteach.com. Never place dashboard application code, credentials, environment files, or deployment configuration in this repository.
+This repository is independent from the NetherTech SaaS dashboard hosted at https://dashboard.nethertech.io. Never place dashboard application code, credentials, environment files, or deployment configuration in this repository.
 
 ## Publishing
 Hostinger deploys the `live` branch, which holds only the finished website files. After editing, commit to `main`, then run `./publish.sh`: it rebuilds the site and pushes the output to `live`. Don't edit `live` by hand; it is overwritten on every publish.
 
 ## Hosting
-Deploy the contents of this repository's `main` branch to the document root for `netherteach.com` only. The finished pages are committed, so Hostinger needs no build step.
+Deploy the contents of this repository's `main` branch to the document root for `nethertech.io` only. The finished pages are committed, so Hostinger needs no build step.
 
 ## Editing the site
 - Page content lives in `src/pages/*.html`; the shared header, footer and `<head>` are in `src/partials/`.
@@ -29,7 +29,7 @@ Deploy the contents of this repository's `main` branch to the document root for 
 `contact.php` emails form messages using PHP `mail()`. The recipient is kept out of Git: create `nethertech-contact-config.php` one folder above `public_html` (or `contact-config.php` next to `contact.php`) containing:
 
 ```php
-<?php return ['to' => 'sales@your-domain', 'from' => 'no-reply@netherteach.com'];
+<?php return ['to' => 'sales@your-domain', 'from' => 'no-reply@nethertech.io'];
 ```
 
 ## Clean URLs
