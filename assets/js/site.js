@@ -275,7 +275,7 @@
     try { const c = JSON.parse(localStorage.getItem(RK) || 'null'); if (c && Date.now() - c.t < 6 * 3600e3) rate = c.r; } catch (e) {}
     const listeners = [];
     const money = (v, c) => {
-      const d = v < 100 && v !== Math.round(v) ? 2 : 0;
+      const d = v < 1 && v > 0 ? Math.min(4, Math.max(2, (String(v).split('.')[1] || '').length)) : v < 100 && v !== Math.round(v) ? 2 : 0;
       const opts = { minimumFractionDigits: d, maximumFractionDigits: d };
       return c === 'INR' ? '₹' + v.toLocaleString('en-IN', opts) : '$' + v.toLocaleString('en-US', opts);
     };
@@ -283,7 +283,7 @@
       if (from === cur) return v;
       if (!rate) return null;
       const r = from === 'USD' ? v * rate : v / rate;
-      return r >= 100 ? Math.round(r) : Math.round(r * 100) / 100;
+      return r >= 100 ? Math.round(r) : r >= 1 ? Math.round(r * 100) / 100 : Math.round(r * 10000) / 10000;
     };
     const show = (v, from) => { const c = convert(v, from); return c === null ? money(v, from) : money(c, cur); };
     const note = () => cur === 'USD'
@@ -293,8 +293,9 @@
         : 'Loading today’s exchange rate…';
     const render = () => {
       document.documentElement.dataset.cur = cur;
-      $$('[data-usd]').forEach((el) => { el.textContent = show(+el.dataset.usd, 'USD'); });
-      $$('[data-inr]').forEach((el) => { el.textContent = show(+el.dataset.inr, 'INR'); });
+      // a price already in the chosen currency keeps the text it was written with
+      $$('[data-usd]').forEach((el) => { if (el.dataset.orig == null) el.dataset.orig = el.textContent; el.textContent = cur === 'USD' && el.hasAttribute('data-auto') ? el.dataset.orig : show(+el.dataset.usd, 'USD'); });
+      $$('[data-inr]').forEach((el) => { if (el.dataset.orig == null) el.dataset.orig = el.textContent; el.textContent = cur === 'INR' && el.hasAttribute('data-auto') ? el.dataset.orig : show(+el.dataset.inr, 'INR'); });
       $$('[data-cur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)));
       $$('[data-cur-note]').forEach((n) => { n.textContent = note(); });
       listeners.forEach((f) => f());
@@ -405,7 +406,7 @@
       document.documentElement.dataset.bill = per;
       $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
       $$('[data-plan-was]').forEach((el) => { el.textContent = CUR.show(+el.dataset.planWas, 'USD'); el.hidden = per !== 'yearly'; });
-      $$('[data-bill-y]').forEach((el) => { el.textContent = per === 'yearly' ? el.dataset.billY : el.dataset.billM; });
+      $$('[data-bill-y]').forEach((el) => { el.textContent = (per === 'yearly' ? el.dataset.billY : el.dataset.billM).replace(/\$(\d+(?:\.\d+)?)/g, (m, n) => CUR.show(+n, 'USD')); });
       $$('[data-bill-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billPick === per)));
       $$('a[data-signup-plan]').forEach((a) => { a.href = link(a.dataset.signupPlan); });
       listeners.forEach((f) => f());
