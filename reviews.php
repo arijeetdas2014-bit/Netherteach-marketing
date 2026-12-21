@@ -17,7 +17,7 @@ foreach ([dirname(__DIR__) . '/reviews-config.php', __DIR__ . '/reviews-config.p
 }
 if (!is_array($cfg) || empty($cfg['key'])) out(['reviews' => []]);
 
-// BeeQ Media Labs, New Town, Kolkata (the profile behind netherteach.com). Used to look up the
+// BeeQ Media Labs, New Town, Kolkata (the profile behind nethertech.io). Used to look up the
 // Place ID once when reviews-config.php gives only the key. Maps link: ...!1s0x3a020ba4962cb09d:0x6f69cea4c778cb2b
 const NT_PLACE_NAME = 'BeeQ Media Labs';
 const NT_PLACE_CID  = '8028175017881160491';

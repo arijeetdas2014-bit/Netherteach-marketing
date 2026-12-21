@@ -2,6 +2,30 @@
 // Reads src/pages/*.html, wraps each in src/partials, fills {{tokens}} from site.json,
 // and writes the finished static pages to the repository root (the Hostinger document root).
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync, existsSync } from 'node:fs';
+
+// Prices written straight into page text ("$30 per license", "₹2,499") get the currency switch too:
+// each amount is wrapped in a span the site script converts. Amounts already in a price span, in
+// scripts, styles or attributes are left alone. Mark an element data-no-cur to keep its text as is.
+function wrapMoney(html) {
+  const at = html.indexOf('<body');
+  if (at < 0) return html;
+  const head = html.slice(0, at), body = html.slice(at);
+  const SKIP = /^<(script|style|textarea|noscript|title|code|pre)\b/i;
+  const PRICE_TAG = /data-(usd|inr|plan-usd|plan-was|no-cur)\b/;
+  let skipUntil = null, prevTag = '';
+  const num = (n, d) => String(Number(n.replace(/,/g, '') + (d || '')));
+  return head + body.replace(/<[^>]*>|[^<]+/g, (tok) => {
+    if (tok[0] === '<') {
+      if (skipUntil) { if (new RegExp('^</' + skipUntil + '\\s*>', 'i').test(tok)) skipUntil = null; return tok; }
+      const m = tok.match(SKIP); if (m && !tok.endsWith('/>')) skipUntil = m[1];
+      prevTag = tok; return tok;
+    }
+    if (skipUntil || PRICE_TAG.test(prevTag)) return tok;
+    return tok
+      .replace(/(^|[^\w$&])\$(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\d,]*\d)/g, (all, pre, n, d) => `${pre}<span data-usd="${num(n, d)}" data-auto>$${n}${d || ''}</span>`)
+      .replace(/₹ ?(\d{1,3}(?:,\d{2,3})+|\d+)(\.\d+)?(?![\d,]*\d)(?![ -]per[ -](US )?dollar)/g, (all, n, d) => `<span data-inr="${num(n, d)}" data-auto>${all}</span>`);
+  });
+}
 import { createHmac } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -291,6 +315,7 @@ for (const file of pages) {
   if (faq) graph.push(faq);
 
   let html = fill(partial('layout'), { site, page: { ogType: 'website', image: '/assets/img/og.png', bodyClass: '', ...meta, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
+  html = wrapMoney(html);
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
   mkdirSync(dirname(join(root, meta.out)), { recursive: true });
   writeFileSync(join(root, meta.out), html);

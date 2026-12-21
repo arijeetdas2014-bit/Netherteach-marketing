@@ -1844,7 +1844,7 @@ html[data-bill="monthly"] .calc__year { color: var(--muted); }
 [data-theme="dark"] .dt-note--soon { color: #fcd34d; } [data-theme="dark"] .dt-note--v2 { color: #f0abfc; }
 .ft-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ft-card a { color: #a970ff; font-weight: 600; }
-.dt-rels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+.dt-rels { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
 .dt-rels b { margin-right: 4px; }
 .dt-rel { display: inline-flex; gap: 6px; padding: 8px 14px; border-radius: 5px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-weight: 600; font-size: 14px; }
 .dt-rel:hover { border-color: rgba(169, 112, 255, .6); } .dt-rel span { color: #a970ff; }
@@ -2637,3 +2637,11 @@ html[data-theme="light"] .nf-rows::after { background: rgba(80, 20, 140, .06); }
 @keyframes hh-k1{0%,3.33%{transform:none}4.58%{transform:scale(.92)}6.25%,100%{transform:none}}
 @keyframes hh-pt{0%,22.92%{opacity:0;transform:translateY(8%);}25.42%,68.75%{opacity:1;transform:none}71.25%,100%{opacity:0;transform:none}}
 @keyframes hh-pe{0%,68.75%{opacity:0;transform:translateY(8%);}71.25%,91.67%{opacity:1;transform:none}94.17%,100%{opacity:0;transform:none}}
+/* ===== Centred page heroes (simple heroes: text straight inside the container) */
+.page-hero > .container { text-align: center; }
+.page-hero > .container > .lead { margin-inline: auto; }
+.page-hero > .container > :not(.eyebrow):not(h1):not(.lead):not(.hero-ctas) { text-align: initial; }
+/* ===== END Centred page heroes */
+/* ===== Currency-only text */
+html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; }
+/* ===== END Currency-only text */

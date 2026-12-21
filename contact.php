@@ -1,7 +1,7 @@
 <?php
 // NetherTech contact form handler (Hostinger PHP).
 // The recipient address lives outside the repository, in a config file that returns an array:
-//   <?php return ['to' => 'sales@example.com', 'from' => 'no-reply@netherteach.com'];
+//   <?php return ['to' => 'sales@example.com', 'from' => 'no-reply@nethertech.io'];
 // Looked up one folder above public_html first, then next to this file (that copy is git-ignored).
 declare(strict_types=1);
 
@@ -61,8 +61,8 @@ if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL
 }
 
 $subject = 'NetherTech website: ' . ($topic !== '' ? $topic : 'New message') . ' from ' . $name;
-$body = "Name: $name\nEmail: $email\nCompany: $company\nPhone: $phone\nTeam size: $size\nTopic: $topic\n\n$message\n\n--\nSent from the netherteach.com contact form, " . gmdate('Y-m-d H:i') . " UTC";
-$from = filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'no-reply@netherteach.com';
+$body = "Name: $name\nEmail: $email\nCompany: $company\nPhone: $phone\nTeam size: $size\nTopic: $topic\n\n$message\n\n--\nSent from the nethertech.io contact form, " . gmdate('Y-m-d H:i') . " UTC";
+$from = filter_var($config['from'] ?? '', FILTER_VALIDATE_EMAIL) ?: 'no-reply@nethertech.io';
 $headers = implode("\r\n", [
     'From: NetherTech Website <' . $from . '>',
     'Reply-To: ' . $email,

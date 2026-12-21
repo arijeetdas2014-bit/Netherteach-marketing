@@ -383,11 +383,11 @@ def company_pages():
     out["downloads"] = simple("downloads", "Downloads", "NetherTech runs in Chrome or Edge with nothing to install. A Chrome extension for click-to-call is coming soon, and desktop and mobile apps are planned for V2.",
         "Downloads", "Downloads", 'Nothing to download. <span class="serif grad-text">Seriously.</span>', "NetherTech runs in your browser. Apps and an extension are on the way.",
         sec('Get <span class="serif">NetherTech.</span>', cards([
-            ("Web app", 'Chrome or Edge on any computer. <a href="https://dashboard.netherteach.com">Open the dashboard →</a>', badge("live")),
+            ("Web app", 'Chrome or Edge on any computer. <a href="https://dashboard.nethertech.io">Open the dashboard →</a>', badge("live")),
             ("Chrome extension", "Click any phone number in your browser to call it.", badge(ST["click-to-call"])),
             ("Windows & macOS apps", "Desktop apps alongside the browser.", badge(ST["apps"])),
             ("iOS & Android apps", "Take business calls on your phone.", badge(ST["apps"]))], "ft-grid ft-grid--2")),
-        [("Open the dashboard →", "https://dashboard.netherteach.com"), ("All features", "/features/")], ["NetherTech app", "Download"])
+        [("Open the dashboard →", "https://dashboard.nethertech.io"), ("All features", "/features/")], ["NetherTech app", "Download"])
     return out
 
 
@@ -400,8 +400,8 @@ def html_sitemap(all_paths):
     body = '<div class="ftl">' + "".join(
         f'<section class="ftl-group reveal"><header><h2>{names.get(k, k.title())}</h2></header><ul>' + "".join(f'<li><a href="{p}"><b>{esc(t)}</b></a></li>' for p, t in sorted(v, key=lambda x: x[0])) + "</ul></section>"
         for k, v in groups.items()) + "</div>"
-    return simple("sitemap", "Sitemap", "Every page on netherteach.com: features, numbers, teams, comparisons, help centre, blog and policies.", "Sitemap", "Sitemap",
-                  'Every page, <span class="serif grad-text">one list.</span>', "Lost? Here's everything on netherteach.com.", f'<section class="section" style="padding-top:20px"><div class="container">{body}</div></section>',
+    return simple("sitemap", "Sitemap", "Every page on nethertech.io: features, numbers, teams, comparisons, help centre, blog and policies.", "Sitemap", "Sitemap",
+                  'Every page, <span class="serif grad-text">one list.</span>', "Lost? Here's everything on nethertech.io.", f'<section class="section" style="padding-top:20px"><div class="container">{body}</div></section>',
                   [("Home →", "/"), ("Help centre", "/help/")], ["Sitemap"])
 
 
