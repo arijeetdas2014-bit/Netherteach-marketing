@@ -321,6 +321,10 @@
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
 
+  /* ---------- D-123: "a browser ran this page" ping, for the site's own page-view counts (no cookie, no id, nothing stored
+     in the browser). Pages fetched by bots that don't run scripts never send it. ---------- */
+  try { if (navigator.webdriver !== true) { if (!(navigator.sendBeacon && navigator.sendBeacon('/_h'))) fetch('/_h', { method: 'POST', keepalive: true, credentials: 'omit' }).catch(() => {}); } } catch (e) {}
+
   /* ---------- Visit tracking (consent first). A random click id, like Google's gclid, ties ads → visits → sign-ups ---------- */
   const TRACK = (() => {
     const CKEY = 'nt-consent', IKEY = 'nt-cid', LKEY = 'nt-landing', DAYS90 = 90 * 864e5, listeners = [];
@@ -348,7 +352,7 @@
     };
     const send = (kind, extra) => {
       if (!cid || !endpoint) return;
-      const body = JSON.stringify({ id: cid, kind, consent: true, consentAt: (store.get(CKEY) || {}).at, page: location.pathname, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, ...extra });
+      const body = JSON.stringify({ id: cid, kind, consent: true, consentAt: (store.get(CKEY) || {}).at, page: location.pathname, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, webdriver: navigator.webdriver === true, languages: (navigator.languages || []).length, ...extra });
       try { if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
       fetch(endpoint, { method: 'POST', body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
     };
@@ -362,6 +366,21 @@
         send('page', Object.keys(here).length ? { ...here, referrer: document.referrer } : {});
       }
       listeners.forEach((f) => f());
+      engaged();
+    };
+    // A person moves, scrolls, types or touches; most bots do none of these. Sent once per page.
+    let engagedSent = false;
+    const engaged = () => {
+      if (engagedSent) return;
+      const evs = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
+      const t0 = performance.now();
+      const on = () => {
+        if (engagedSent || !cid || document.visibilityState !== 'visible' || performance.now() - t0 < 800) return;
+        engagedSent = true;
+        evs.forEach((e) => removeEventListener(e, on, { capture: true }));
+        send('engaged');
+      };
+      evs.forEach((e) => addEventListener(e, on, { capture: true, passive: true }));
     };
     const decide = (choice) => {
       store.set(CKEY, { choice, at: new Date().toISOString(), v: 1 });
