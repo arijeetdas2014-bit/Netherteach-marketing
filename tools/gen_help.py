@@ -189,18 +189,24 @@ CATS = [
             {
                 "slug": "included-numbers",
                 "title": "How many numbers come with my plan?",
-                "summary": "Every 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise. Numbers you bring from another carrier use these too.",
-                "keywords": "how many numbers included plan extra ported",
+                "summary": "Every 3-user pack includes number credits: 1 on Starter, 2 on Business and 5 on Enterprise. Each number you get, a replacement number and a number you bring in uses one credit. Released numbers keep their credit.",
+                "keywords": "how many numbers included plan extra ported credits release replace swap",
                 "body": """
 <table>
   <thead><tr><th>Plan</th><th>Numbers per 3-user pack</th></tr></thead>
   <tbody><tr><td>Starter</td><td>1</td></tr><tr><td>Business</td><td>2</td></tr><tr><td>Enterprise</td><td>5</td></tr></tbody>
 </table>
-<p>You pick one number at checkout and the rest after your business is verified. Each number can have its own call flow.</p>
-<h2>Numbers beyond your plan</h2>
+<p>You pick one number at checkout and the rest after your business is verified. Each number can have its own call flow. We buy a number only after it is paid for: your plan pays for numbers on a credit, and your <a href="/help/wallet">Wallet</a> pays for extra numbers.</p>
+<h2>Number credits</h2>
 <ul>
-  <li>You can buy extra numbers. You pay for the rest of the current billing period now, then each extra number is billed with your plan.</li>
-  <li>A number you <a href="/help/port-numbers">bring from another carrier</a> uses one of your included numbers. If none is free, it becomes an extra number in the same way, paid from your <a href="/help/wallet">Wallet</a>.</li>
+  <li>Each number you get uses one credit: the number you pick at checkout, numbers you add later, a new number that replaces one phones flag as spam, and a number you <a href="/help/port-numbers">bring from another carrier</a>.</li>
+  <li><strong>Releasing or replacing a number does not give its credit back.</strong> For example, with 3 credits: 2 numbers in your first month, then one is replaced, means all 3 credits are used.</li>
+  <li>You see how many you have used in Call flows → Buy number. A bigger plan gives you more credits.</li>
+</ul>
+<h2>Numbers beyond your credits</h2>
+<ul>
+  <li>Extra numbers cost $7 a month (local) or $9.99 a month (toll-free). The rest of the current billing period is paid from your Wallet straight away, then each extra number is billed with your plan.</li>
+  <li>If your Wallet is too low, top it up first: nothing is bought until it is paid.</li>
 </ul>""",
             },
             {
@@ -300,6 +306,7 @@ CATS = [
   <li>The review protects the phone network from number churning, which is a common spam pattern.</li>
   <li>During the review, your dashboard, data and recordings stay available.</li>
   <li>You can answer the review from the dashboard.</li>
+  <li>A released number keeps its <a href="/help/included-numbers">number credit</a>: a new number afterwards uses another credit, or is paid from your Wallet as an extra number once your credits are used.</li>
 </ul>""",
             },
         ],
@@ -664,7 +671,7 @@ CATS = [
             {
                 "slug": "wallet",
                 "title": "What is the Wallet?",
-                "summary": "Your company's prepaid balance in Billing → Wallet. It pays for calls abroad, number porting, emergency calling (911) and extra numbers you bring in. It's in your account's currency: rupees topped up through Razorpay, or US dollars through PayPal.",
+                "summary": "Your company's prepaid balance in Billing → Wallet. It pays for calls abroad, number porting, emergency calling (911) and extra numbers. It's in your account's currency: rupees topped up through Razorpay, or US dollars through PayPal.",
                 "keywords": "wallet balance top up prepaid international calls abroad porting 911 rupees dollars",
                 "body": """
 <h2>What it pays for</h2>
@@ -672,6 +679,7 @@ CATS = [
   <li><strong>Calls to other countries</strong>, at the price per minute shown before you dial.</li>
   <li><strong><a href="/help/port-numbers">Number porting</a></strong> fees.</li>
   <li><strong><a href="/help/emergency-calls">Emergency calling (911)</a></strong>, a monthly fee per number.</li>
+  <li><strong><a href="/help/included-numbers">Extra numbers</a></strong> once your number credits are used, including numbers in other countries and replacement numbers, for the rest of the billing period.</li>
 </ul>
 <h2>Topping up</h2>
 <ul>
