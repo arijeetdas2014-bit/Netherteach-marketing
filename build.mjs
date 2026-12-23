@@ -209,6 +209,14 @@ const helpers = {
       .map((k) => `<a href="${s[k]}" target="_blank" rel="noopener" aria-label="NetherTech on ${names[k]}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icons[k]}</svg></a>`);
     return links.length ? `<div class="nf-follow"><b>Follow us</b><div>${links.join('')}</div></div>` : '';
   },
+  // D-118: the yearly discount is set in SKYNET; pages are built with site.json's value and site.js swaps in the live one.
+  pct() { return `<span data-yearly-pct>${site.billing.yearlyDiscountPct}</span>`; },
+  yearly(code) {
+    const p = site.plans.find((x) => x.code === code);
+    if (!p) throw new Error(`Unknown plan ${code}`);
+    const v = Math.round(p.price * (100 - site.billing.yearlyDiscountPct)) / 100;
+    return `<span data-yearly-usd="${p.price}">$${v.toFixed(2)}</span>`;
+  },
   lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
   highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
 };
@@ -216,9 +224,9 @@ const helpers = {
 function fill(text, ctx) {
   return text
     .replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => fill(partial(n), ctx))
-    .replace(/\{\{@(\w+)\}\}/g, (_, n) => {
+    .replace(/\{\{@(\w+)(?::([\w-]+))?\}\}/g, (_, n, arg) => {
       if (!helpers[n]) throw new Error(`Unknown helper @${n}`);
-      return helpers[n]();
+      return helpers[n](arg);
     })
     .replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => {
       const v = lookup(p, ctx);
