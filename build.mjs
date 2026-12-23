@@ -49,7 +49,7 @@ const signupToken = (plan, per) => {
 };
 const signupHref = (plan, per = site.billing?.default || 'yearly') => (linkSecret ? `${site.signupUrl}?c=${signupToken(plan, per)}` : site.signupUrl);
 
-const numbersText = (p) => `${p.numbersPerPack} business number${p.numbersPerPack > 1 ? 's' : ''} per 3 users`;
+const numbersText = (p) => `${p.numbers} free business number${p.numbers > 1 ? 's' : ''}`;
 
 // Helpers usable in pages as {{@name}}.
 const helpers = {
@@ -63,7 +63,7 @@ const helpers = {
         <p class="plan__bill" data-bill-y="Billed yearly · you save ${site.billing.yearlyDiscountPct}%" data-bill-m="Billed monthly · switch to yearly to save ${site.billing.yearlyDiscountPct}%">Billed yearly · you save ${site.billing.yearlyDiscountPct}%</p>
         <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${signupHref(p.code)}" data-signup-plan="${p.code}">Get ${esc(p.name)}</a>
         <ul class="check-list">
-          <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
+          <li><strong>${esc(p.users)}</strong>, each extra user $${p.price} a month</li>
           <li><strong>${p.minutes} minutes</strong> per user / month</li>
           <li><strong>${numbersText(p)}</strong></li>
           <li>Visual call flows and IVR</li>
@@ -123,7 +123,7 @@ const helpers = {
     return `<div class="bill" role="group" aria-label="Billing period"><button type="button" data-bill-pick="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill-pick="yearly" aria-pressed="true">Yearly <span class="bill__save">save ${site.billing.yearlyDiscountPct}%</span></button></div>`;
   },
   plansJson() {
-    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
+    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbers, minUsers, maxUsers, minutes }) => ({ code, name, price, numbers, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
   },
   contactLines() {
     const out = [];
