@@ -390,10 +390,13 @@
     return { get id() { return cid; }, on: (f) => listeners.push(f) };
   })();
 
-  /* ---------- Billing period: monthly or yearly (yearly = 15% off voice plans only) ---------- */
+  /* ---------- Billing period: monthly or yearly (yearly discount set in SKYNET, voice plans only) ---------- */
   const BILL = (() => {
     const cfg = (() => { try { return JSON.parse(document.body.dataset.bill || '{}'); } catch (e) { return {}; } })();
-    const off = (cfg.yearlyDiscountPct ?? 15) / 100, KEY = 'nt-bill', listeners = [];
+    // D-118: the discount is set in SKYNET; the page starts with the built value and takes the live one from the dashboard.
+    let off = (cfg.yearlyDiscountPct ?? 10) / 100;
+    const KEY = 'nt-bill', listeners = [];
+    const pctText = () => String(Math.round(off * 10000) / 100);
     let per = null; try { per = localStorage.getItem(KEY); } catch (e) {}
     if (per !== 'monthly' && per !== 'yearly') per = cfg.default === 'monthly' ? 'monthly' : 'yearly';
     const factor = () => (per === 'yearly' ? 1 - off : 1);
@@ -406,7 +409,10 @@
       document.documentElement.dataset.bill = per;
       $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
       $$('[data-plan-was]').forEach((el) => { el.textContent = CUR.show(+el.dataset.planWas, 'USD'); el.hidden = per !== 'yearly'; });
-      $$('[data-bill-y]').forEach((el) => { el.textContent = (per === 'yearly' ? el.dataset.billY : el.dataset.billM).replace(/\$(\d+(?:\.\d+)?)/g, (m, n) => CUR.show(+n, 'USD')); });
+      $$('[data-bill-y]').forEach((el) => { el.textContent = (per === 'yearly' ? el.dataset.billY : el.dataset.billM).replace(/\d+(?:\.\d+)?%/g, pctText() + '%').replace(/\$(\d+(?:\.\d+)?)/g, (m, n) => CUR.show(+n, 'USD')); });
+      $$('[data-yearly-pct]').forEach((el) => { el.textContent = pctText(); });
+      $$('[data-yearly-usd]').forEach((el) => { el.textContent = CUR.show(Math.round(+el.dataset.yearlyUsd * (1 - off) * 100) / 100, 'USD'); });
+      $$('.bill__save').forEach((el) => { el.textContent = `save ${pctText()}%`; });
       $$('[data-bill-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billPick === per)));
       $$('a[data-signup-plan]').forEach((a) => { a.href = link(a.dataset.signupPlan); });
       listeners.forEach((f) => f());
@@ -417,7 +423,14 @@
       render();
     });
     CUR.on(render); TRACK.on(render); render();
-    return { get per() { return per; }, off, factor, price, link, on: (f) => listeners.push(f) };
+    // Live discount from the dashboard (cached by the server for 5 minutes).
+    try {
+      const base = new URL(signupBase || 'https://dashboard.nethertech.io/signup');
+      fetch(`${base.origin}/api/public/pricing`, { credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+        if (j && Number.isFinite(j.yearlyDiscountPct) && j.yearlyDiscountPct >= 0 && j.yearlyDiscountPct <= 50 && j.yearlyDiscountPct / 100 !== off) { off = j.yearlyDiscountPct / 100; render(); }
+      }).catch(() => {});
+    } catch (e) {}
+    return { get per() { return per; }, get off() { return off; }, factor, price, link, on: (f) => listeners.push(f) };
   })();
 
   const calc = $('[data-calc]');

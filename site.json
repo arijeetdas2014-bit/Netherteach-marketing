@@ -51,7 +51,7 @@
       "recommended": false
     }
   ],
-  "version": "52",
+  "version": "54",
   "posts": [
     {
       "slug": "dlt-and-10dlc-explained",
@@ -273,7 +273,7 @@
   },
   "billing": {
     "default": "yearly",
-    "yearlyDiscountPct": 15,
+    "yearlyDiscountPct": 10,
     "appliesTo": "voice plans only (not SMS/MMS or other add-ons)"
   },
   "social": {}
