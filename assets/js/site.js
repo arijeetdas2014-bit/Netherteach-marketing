@@ -441,7 +441,7 @@
     const o = (k) => $(`[data-${k}]`, calc);
     const render = () => {
       users = Math.min(Math.max(users, plan.minUsers), plan.maxUsers);
-      const packs = users / 3;
+      // D-122: per user, at least 3 / 5 / 10; free numbers per plan.
       o('users').textContent = `${users} users`;
       const unit = BILL.price(plan.price), month = Math.round(users * unit * 100) / 100;
       o('total').textContent = CUR.show(month, 'USD');
@@ -450,18 +450,18 @@
         ? `${CUR.show(Math.round(month * 12 * 100) / 100, 'USD')} billed once a year · you save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')}`
         : `Billed monthly · go yearly to save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')} a year`;
       o('plan-name').textContent = plan.name;
-      o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
-      o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
+      if (o('packs')) o('packs').textContent = `At least ${plan.minUsers}`;
+      o('numbers').textContent = `${plan.numbers} free`;
       o('rate').textContent = `${CUR.show(unit, 'USD')} × ${users} users`;
       if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
-      o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
+      o('hint').textContent = `${plan.name}: at least ${plan.minUsers} users; each extra user is ${CUR.show(BILL.price(plan.price), 'USD')} a month.`;
       const cta = o('cta'); cta.href = BILL.link(plan.code); cta.querySelector('span').textContent = `Get ${plan.name}`;
       $$('[data-plan]', calc).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan.code)));
     };
     $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));
-    o('minus').addEventListener('click', () => { users -= 3; render(); });
-    o('plus').addEventListener('click', () => { users += 3; render(); });
+    o('minus').addEventListener('click', () => { users -= 1; render(); });
+    o('plus').addEventListener('click', () => { users += 1; render(); });
     CUR.on(render); BILL.on(render);
     render();
   }
