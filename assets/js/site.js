@@ -272,7 +272,7 @@
     let cur = null, rate = null, failed = false;
     try { cur = localStorage.getItem(KEY); } catch (e) {}
     if (cur !== 'USD' && cur !== 'INR') { const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); cur = /Kolkata|Calcutta/.test(tz) ? 'INR' : 'USD'; }
-    try { const c = JSON.parse(localStorage.getItem(RK) || 'null'); if (c && Date.now() - c.t < 6 * 3600e3) rate = c.r; } catch (e) {}
+    try { const c = JSON.parse(localStorage.getItem(RK) || 'null'); if (c && Date.now() - c.t < 6 * 3600e3 && c.m === (fx.markupInr ?? 3)) rate = c.r; } catch (e) {}
     const listeners = [];
     const money = (v, c) => {
       const d = v < 1 && v > 0 ? Math.min(4, Math.max(2, (String(v).split('.')[1] || '').length)) : v < 100 && v !== Math.round(v) ? 2 : 0;
@@ -307,7 +307,7 @@
       fetch(fx.url).then((r) => r.json()).then((b) => {
         const ref = +b.rates.INR; if (!(ref > 50 && ref < 200)) throw new Error('rate');
         rate = Math.round((ref + (fx.markupInr ?? 3)) * 10000) / 10000;
-        try { localStorage.setItem(RK, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
+        try { localStorage.setItem(RK, JSON.stringify({ r: rate, t: Date.now(), m: fx.markupInr ?? 3 })); } catch (e) {}
         render();
       }).catch(() => { failed = true; render(); });
     };
