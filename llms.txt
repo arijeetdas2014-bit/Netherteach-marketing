@@ -1,8 +1,11 @@
 # NetherTech
 
-> NetherTech™ is a cloud phone system (cloud PBX) by BeeQ Media Labs (https://beeqmedialabs.com). Teams make and answer business calls in a Chrome or Edge browser tab, with business numbers, extensions, drag-and-drop call flows, IVR menus, queues, voicemail and business SMS in one dashboard. Data is stored in India (Mumbai).
+> NetherTech™ is a business telephony and cloud contact centre platform (cloud PBX) by BeeQ Media Labs (https://beeqmedialabs.com), for BPOs, outsourcing companies and businesses with teams in India, the United States, the Philippines and Vietnam. Agents make and answer business calls in a Chrome or Edge browser tab, with US and Indian business numbers, extensions, drag-and-drop call flows, IVR menus, queues, call recording, voicemail and business SMS in one dashboard. Data is stored in India (Mumbai).
 
 ## Key facts
+- Positioning: business telephony and cloud contact centre for BPOs, enterprises and global operations
+- Markets served: India, United States, Philippines and Vietnam (customers outside India pay in USD through PayPal; Philippine and Vietnamese numbers are not offered yet)
+- Not offered: SIP trunks for your own PBX; PCI-DSS or banking certification; emergency calling (E911 coming soon)
 - Product: cloud phone system that runs in a web browser; no desk phones or apps required
 - Maker: BeeQ Media Labs (https://beeqmedialabs.com)
 - Plans (voice, priced per user per month, monthly billing): Starter $25 (at least 3 users, 2,000 minutes per user), Business $49 (at least 5 users, 5,000 minutes per user), Enterprise $99 (at least 10 users, 10,000 minutes per user); after the minimum, users are added one at a time at the plan's price
@@ -41,6 +44,20 @@
 - [For sales teams](https://nethertech.io/for/sales-teams) · [For support & BPO](https://nethertech.io/for/customer-support) · [For e-commerce](https://nethertech.io/for/ecommerce) · [For real estate](https://nethertech.io/for/real-estate) · [For education](https://nethertech.io/for/education) · [For clinics](https://nethertech.io/for/clinics)
 - [NetherTech vs Aircall](https://nethertech.io/vs/aircall): side-by-side comparison from public pages, checked 7 Dec 2026
 - [NetherTech vs Dialpad](https://nethertech.io/vs/dialpad): side-by-side comparison from public pages, checked 7 Dec 2026
+
+## Solutions
+- [Solutions overview](https://nethertech.io/solutions/): cloud telephony, VoIP, hosted PBX and virtual numbers in one platform
+- [Cloud telephony](https://nethertech.io/solutions/cloud-telephony) · [VoIP phone system](https://nethertech.io/solutions/voip-phone-system) · [Hosted PBX](https://nethertech.io/solutions/hosted-pbx) · [Virtual phone system](https://nethertech.io/solutions/virtual-phone-system)
+
+## Industries
+- [Industries overview](https://nethertech.io/industries/): how each industry sets up NetherTech, with an honest roadmap per page
+- [BPO call centres](https://nethertech.io/industries/bpo-call-center) · [Automotive and auto parts](https://nethertech.io/industries/automotive-call-center) · [Travel and flight booking](https://nethertech.io/industries/travel-airline) · [Financial services](https://nethertech.io/industries/financial-services) · [Fintech](https://nethertech.io/industries/fintech) · [Survey campaigns](https://nethertech.io/industries/survey-campaigns) · [Courier and logistics](https://nethertech.io/industries/courier-logistics) · [Customer support](https://nethertech.io/for/customer-support)
+
+## Countries
+- [India](https://nethertech.io/india/): Indian numbers, US numbers answered from India, rupee billing with GST
+- [United States](https://nethertech.io/usa/): US local numbers, A2P 10DLC texting; toll-free, CNAM and E911 coming soon
+- [Philippines](https://nethertech.io/philippines/): BPO agents answer US numbers in the browser, billed in USD
+- [Vietnam](https://nethertech.io/vietnam/): outsourcing teams answer US numbers in the browser, billed in USD
 
 ## Guides
 - [What is a cloud PBX?](https://nethertech.io/blog/what-is-a-cloud-pbx): plain-English guide to cloud phone systems for small businesses

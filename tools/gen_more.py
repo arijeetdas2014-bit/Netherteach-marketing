@@ -5,6 +5,7 @@ Re-run: python3 tools/gen_more.py
 """
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from gen_v1 import FEATURES, STATUS, badge  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "src/pages"
 ST = {f[0]: f[4] for f in FEATURES}
+from seo_extra import X as EXTRA, AVAIL  # noqa: E402
 
 ICONS = {
     "web": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -75,6 +77,16 @@ NOTE = {
 
 def detail(base, slug, d):
     st = status_of(d["keys"])
+    x = EXTRA.get(slug, {})
+    d = {**d, "title": x.get("title", d["title"]), "desc": x.get("desc", d["desc"]), "faq": list(d["faq"]) + x.get("faq", [])}
+    who = "".join(f'<article class="ft-card reveal" data-delay="{i % 3}"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for i, (a, b) in enumerate(x.get("who", [])))
+    who_sec = f'''<section class="section" aria-labelledby="dt-who">
+  <div class="container">
+    <div class="sv-section-head reveal"><p class="eyebrow">Who it's for</p><h2 class="h2" id="dt-who">Made for teams <span class="serif">like these.</span></h2></div>
+    <div class="ft-grid">{who}</div>
+    <p class="dt-avail reveal"><b>Availability and price.</b> {esc(AVAIL[st])}</p>
+  </div>
+</section>''' if who else ""
     hero_badge = badge(st)
     note = f'<p class="dt-note dt-note--{st}">{esc(NOTE[st])}</p>' if st != "live" else ""
     points = "".join(f'<article class="ft-card reveal" data-delay="{i % 2}"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for i, (a, b) in enumerate(d["points"]))
@@ -83,7 +95,7 @@ def detail(base, slug, d):
     faqs = "\n      ".join(f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-a"><p>{esc(a)}</p></div></details>' for q, a in d["faq"])
     rel = "".join(f'<a class="dt-rel" href="{u}">{esc(t)} <span>→</span></a>' for t, u in d["related"])
     answer = d["answer"][st] if isinstance(d["answer"], dict) else d["answer"]
-    return meta(title=f'{d["title"]} | NetherTech', description=d["desc"], path=f"/{base}/{slug}", out=f"{base}/{slug}.html",
+    return meta(title=f'{d["title"]} | NetherTech', description=d["desc"], ogTitle=x.get("og", d["title"]), path=f"/{base}/{slug}", out=f"{base}/{slug}.html",
                 crumb=d["name"], nav="product", about=d.get("about", [d["name"]]), bodyClass="page-industry page-v1 page-dt") + f'''
 <section class="page-hero dt-hero">
   <div class="container dt-hero__in">
@@ -108,6 +120,7 @@ def detail(base, slug, d):
     <div class="sv-steps">{steps}</div>
   </div>
 </section>
+{who_sec}
 <section class="section" id="faq" aria-labelledby="dt-faq">
   <div class="container">
     <div class="sv-section-head center reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="dt-faq">Quick <span class="serif">answers.</span></h2></div>
@@ -199,7 +212,7 @@ FEAT = {
         answer="An extension is a short internal number for each teammate. In NetherTech every user gets an extension and a department, teammates call each other by extension, and call flows can ring one extension, a department or a group.",
         points=[("Day-one setup", "Every company starts with a General department and extension 101."), ("Departments", "Sales rings Sales, Support rings Support."), ("Internal calls", "Call a teammate by dialling their extension."), ("Groups", "Ring a user group from your call flow.")],
         steps=[("Add teammates", "Settings → Team."), ("Assign", "Give each an extension and department."), ("Route", "Point call flows at extensions or departments.")],
-        faq=[("How many extensions can I have?", "One per user; plans come in packs of 3 users."), ("Are internal calls charged?", "Internal calls between extensions are included.")],
+        faq=[("How many extensions can I have?", "One per user. Plans start at 3, 5 or 10 users, and you add users one at a time after that."), ("Are internal calls charged?", "Internal calls between extensions are included.")],
         related=[("Webphone", "/features/webphone"), ("Call routing", "/features/call-routing")], about=["Extensions", "Departments"]),
     "do-not-disturb": dict(keys=["dnd", "statuses"], icon="moon", name="Do Not Disturb", lower=False, title="Do Not Disturb and Custom Statuses",
         desc="Coming soon to NetherTech: Do Not Disturb and custom user statuses like lunch or training that control who receives calls.",
@@ -264,12 +277,12 @@ NUM = {
         faq=[("Which prefixes are there?", "800, 833, 844, 855, 866, 877 and 888. They all work the same way."), ("Is it available today?", "Not yet. Toll-free numbers are part of V1 and coming soon.")],
         related=[("800 numbers", "/numbers/800-numbers"), ("Vanity numbers", "/numbers/vanity"), ("Local numbers", "/numbers/local")], about=["Toll-free number"]),
     "local": dict(keys=["us-numbers", "in-numbers"], icon="map", name="Local numbers", title="Local Business Numbers: US and India",
-        desc="Get US local numbers, and Indian numbers for India-registered businesses, with NetherTech. Numbers are included with every 3-user pack and answered in the browser.",
+        desc="Get US local numbers, and Indian numbers for India-registered businesses, with NetherTech. 1, 2 or 5 free numbers per company, answered in the browser.",
         h1='A local number, <span class="serif grad-text">wherever you are.</span>', lead="US local numbers your customers trust, and Indian numbers for India-registered businesses. Included with every plan.",
-        answer="A local number has an area code tied to a city or region, so callers see a familiar number. NetherTech offers US local numbers and, for businesses registered in India, Indian numbers. Each 3-user pack includes 1, 2 or 5 numbers depending on the plan.",
-        points=[("US local", "Area codes your US customers recognise."), ("India", "For India-registered businesses, after verification."), ("Included", "1, 2 or 5 numbers per 3-user pack."), ("Answered anywhere", "Your team picks up in the browser.")],
+        answer="A local number has an area code tied to a city or region, so callers see a familiar number. NetherTech offers US local numbers and, for businesses registered in India, Indian numbers. Each company gets 1, 2 or 5 free numbers depending on the plan.",
+        points=[("US local", "Area codes your US customers recognise."), ("India", "For India-registered businesses, after verification."), ("Included", "1, 2 or 5 free numbers per company."), ("Answered anywhere", "Your team picks up in the browser.")],
         steps=[("Pick at checkout", "Choose your first number when you sign up."), ("Verify", "Complete business verification."), ("Go live", "Add a call flow and start taking calls.")],
-        faq=[("Can a team in India answer a US number?", "Yes. That's one of the most common setups."), ("How many numbers do I get?", "1 on Starter, 2 on Business and 5 on Enterprise per 3-user pack.")],
+        faq=[("Can a team in India answer a US number?", "Yes. That's one of the most common setups."), ("How many numbers do I get?", "1 on Starter, 2 on Business and 5 on Enterprise, per company.")],
         related=[("US number for Indian businesses", "/us-number-for-indian-business"), ("Virtual numbers", "/numbers/virtual")], about=["Local phone number"]),
     "virtual": dict(keys=["us-numbers"], icon="cloud", name="Virtual phone numbers", title="Virtual Phone Numbers Not Tied to a SIM or Desk",
         desc="A NetherTech virtual number lives in the cloud, not on a SIM or desk phone. Answer it in the browser from anywhere, with call flows, queues and voicemail.",
@@ -371,7 +384,7 @@ def company_pages():
     out["onboarding"] = simple("onboarding", "Setup and Onboarding", "How to get NetherTech set up: the Getting started checklist, business verification, your first call flow and test call, plus how to ask our team for help.",
         "Onboarding", "Onboarding", 'From sign-up to first call, <span class="serif grad-text">no stress.</span>', "The dashboard walks you through setup step by step. Stuck anywhere? Ask our team and we'll help you finish.",
         sec('The <span class="serif">checklist.</span>', '<ol class="ob-list">' + "".join(f'<li class="reveal" data-delay="{i % 3}"><span>{i + 1}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate([
-            ("Verify your email address", "Confirm the address you signed up with."), ("Choose your number and pay", "Pick a plan, packs of 3 users and your first number."),
+            ("Verify your email address", "Confirm the address you signed up with."), ("Choose your number and pay", "Pick a plan, the number of users and your first number."),
             ("Upload business documents", "Business verification (KYC), within 30 days."), ("Verification approved", "Your number is activated by the carrier."),
             ("Turn on two-factor sign-in", "Needed for admin actions like publishing call flows."), ("Invite your team", "Add teammates with roles, departments and extensions."),
             ("Make a test call", "Check audio both ways from the browser.")])) + '</ol>') +
@@ -388,6 +401,24 @@ def company_pages():
             ("Windows & macOS apps", "Desktop apps alongside the browser.", badge(ST["apps"])),
             ("iOS & Android apps", "Take business calls on your phone.", badge(ST["apps"]))], "ft-grid ft-grid--2")),
         [("Open the dashboard →", "https://dashboard.nethertech.io"), ("All features", "/features/")], ["NetherTech app", "Download"])
+    from seo_extra import CO
+    for slug, c in CO.items():
+        page = out[slug]
+        page = re.sub(r'"title": "[^"]*"', '"title": ' + json.dumps(c["title"]), page, count=1)
+        page = re.sub(r'"description": "[^"]*"', '"description": ' + json.dumps(c["desc"]), page, count=1)
+        faq = "\n      ".join(f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-a"><p>{esc(a)}</p></div></details>' for q, a in c["faq"])
+        hero_end = page.index("</section>") + len("</section>")
+        page = (page[:hero_end] + f'\n<section class="sv-glance"><div class="container"><div class="answer-box reveal"><b>{esc(c["q"])}</b><p>{esc(c["a"])}</p></div></div></section>' + page[hero_end:]
+                + f'''<section class="section" id="faq" aria-labelledby="co-faq">
+  <div class="container">
+    <div class="sv-section-head center reveal"><p class="eyebrow">FAQ</p><h2 class="h2" id="co-faq">Quick <span class="serif">answers.</span></h2></div>
+    <div class="faq">
+      {faq}
+    </div>
+  </div>
+</section>
+''')
+        out[slug] = page
     return out
 
 
@@ -396,7 +427,7 @@ def html_sitemap(all_paths):
     for path, title in all_paths:
         k = path.strip("/").split("/")[0] if "/" in path.strip("/") else "Main"
         groups.setdefault(k, []).append((path, title))
-    names = {"Main": "Main pages", "features": "Features", "numbers": "Numbers", "help": "Help centre", "blog": "Blog", "for": "Teams", "vs": "Comparisons"}
+    names = {"Main": "Main pages", "features": "Features", "numbers": "Numbers", "help": "Help centre", "blog": "Blog", "for": "Teams", "vs": "Comparisons", "industries": "Industries", "solutions": "Solutions"}
     body = '<div class="ftl">' + "".join(
         f'<section class="ftl-group reveal"><header><h2>{names.get(k, k.title())}</h2></header><ul>' + "".join(f'<li><a href="{p}"><b>{esc(t)}</b></a></li>' for p, t in sorted(v, key=lambda x: x[0])) + "</ul></section>"
         for k, v in groups.items()) + "</div>"

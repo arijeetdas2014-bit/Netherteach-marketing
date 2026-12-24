@@ -2645,3 +2645,7 @@ html[data-theme="light"] .nf-rows::after { background: rgba(80, 20, 140, .06); }
 /* ===== Currency-only text */
 html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; }
 /* ===== END Currency-only text */
+/* ===== SEO content blocks (25 Dec 2026) */
+.dt-avail { max-width: 860px; margin: 28px 0 0; padding: 16px 18px; border-radius: 5px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 15px; line-height: 1.6; }
+.dt-avail b { color: var(--ink); }
+/* ===== END SEO content blocks */

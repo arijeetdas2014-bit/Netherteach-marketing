@@ -60,13 +60,13 @@ CATS = [
             {
                 "slug": "sign-up",
                 "title": "How do I sign up for NetherTech?",
-                "summary": "Pick a plan and the number of 3-user packs, reserve your first business number, pay, then verify your business. Calls go live once verification is approved.",
+                "summary": "Pick a plan and the number of users, reserve your first business number, pay, then verify your business. Calls go live once verification is approved.",
                 "keywords": "signup register account create plan checkout start",
                 "body": """
 <h2>Step by step</h2>
 <ol>
   <li><strong>Choose a plan</strong> on the <a href="/pricing">pricing page</a>: Starter, Business or Enterprise, monthly or yearly.</li>
-  <li><strong>Set your team size</strong> in packs of 3 users.</li>
+  <li><strong>Set your team size:</strong> at least 3 users on Starter, 5 on Business or 10 on Enterprise. You can add users one at a time later.</li>
   <li><strong>Create your account</strong> and verify your email address.</li>
   <li><strong>Choose your number and pay.</strong> The number is reserved for you while your business is verified. Pay in rupees through Razorpay or in US dollars through PayPal.</li>
   <li><strong>Upload your business documents</strong> for verification (KYC). See <a href="/help/verification-documents">which documents you need</a>.</li>
@@ -189,11 +189,11 @@ CATS = [
             {
                 "slug": "included-numbers",
                 "title": "How many numbers come with my plan?",
-                "summary": "Every 3-user pack includes number credits: 1 on Starter, 2 on Business and 5 on Enterprise. Each number you get, a replacement number and a number you bring in uses one credit. Released numbers keep their credit.",
+                "summary": "Every plan includes number credits for your company: 1 on Starter, 2 on Business and 5 on Enterprise. Each number you get, a replacement number and a number you bring in uses one credit. Released numbers keep their credit.",
                 "keywords": "how many numbers included plan extra ported credits release replace swap",
                 "body": """
 <table>
-  <thead><tr><th>Plan</th><th>Numbers per 3-user pack</th></tr></thead>
+  <thead><tr><th>Plan</th><th>Free numbers per company</th></tr></thead>
   <tbody><tr><td>Starter</td><td>1</td></tr><tr><td>Business</td><td>2</td></tr><tr><td>Enterprise</td><td>5</td></tr></tbody>
 </table>
 <p>You pick one number at checkout and the rest after your business is verified. Each number can have its own call flow. We buy a number only after it is paid for: your plan pays for numbers on a credit, and your <a href="/help/wallet">Wallet</a> pays for extra numbers.</p>
@@ -487,7 +487,7 @@ CATS = [
             {
                 "slug": "invite-team",
                 "title": "How do I add people to my team?",
-                "summary": "Go to Contacts & Team → Team → Team Members, add the person, choose their role and department, and give them an extension. Users come in packs of 3.",
+                "summary": "Go to Contacts & Team → Team → Team Members, add the person, choose their role and department, and give them an extension. Add users one at a time after your plan's minimum.",
                 "keywords": "invite add user team member seat",
                 "body": """
 <ol>
@@ -496,7 +496,7 @@ CATS = [
   <li>They sign in at the dashboard and can take calls once your business is verified.</li>
 </ol>
 <h2>Need more seats?</h2>
-<p>Add a 3-user pack in <strong>Billing → Subscription → Change plan</strong>. Starter covers up to 3 users, Business up to 9 and Enterprise up to 48.</p>""",
+<p>Add users in <strong>Billing → Subscription → Change plan</strong>. Starter starts at 3 users, Business at 5 and Enterprise at 10; after that you add users one at a time, up to 100.</p>""",
             },
             {
                 "slug": "roles",
@@ -652,9 +652,9 @@ CATS = [
             {
                 "slug": "pricing",
                 "title": "How much does NetherTech cost?",
-                "summary": "Starter $25, Business $49 and Enterprise $99 per user per month, sold in packs of 3 users, with calling minutes and business numbers included.",
+                "summary": "Starter $25, Business $49 and Enterprise $99 per user per month (at least 3, 5 or 10 users), with calling minutes and business numbers included.",
                 "keywords": "price cost plans starter business enterprise",
-                "body": """<p>Pay yearly and every voice plan is 15% off. See the full comparison on the <a href="/pricing">pricing page</a>.</p>""",
+                "body": """<p>Pay yearly and every voice plan is 10% off. See the full comparison on the <a href="/pricing">pricing page</a>.</p>""",
             },
             {
                 "slug": "pay-in-rupees",
@@ -692,7 +692,7 @@ CATS = [
             {
                 "slug": "yearly-billing",
                 "title": "How does yearly billing work?",
-                "summary": "Pay for 12 months upfront and every voice plan is 15% off. Add-ons such as SMS & MMS aren't discounted. If you cancel a yearly plan, there's no refund for the rest of the year.",
+                "summary": "Pay for 12 months upfront and every voice plan is 10% off. Add-ons such as SMS & MMS aren't discounted. If you cancel a yearly plan, there's no refund for the rest of the year.",
                 "keywords": "yearly annual discount cancel refund",
                 "body": """<p>Your plan keeps working until the end of the year you paid for.</p>""",
             },
@@ -701,7 +701,7 @@ CATS = [
                 "title": "How do I change my plan or add users?",
                 "summary": "Go to Billing → Subscription → Change plan. An upgrade applies at once and you pay only the difference for the rest of your billing period. A downgrade applies when the paid period ends.",
                 "keywords": "upgrade downgrade change plan add users packs",
-                "body": """<p>Changing plans needs two-factor sign-in. Add or remove 3-user packs in the same place.</p>""",
+                "body": """<p>Changing plans needs two-factor sign-in. Add or remove users in the same place.</p>""",
             },
         ],
     },
@@ -916,9 +916,26 @@ def article_page(cat, art):
     nxt = cat["articles"][idx + 1] if idx + 1 < len(cat["articles"]) else None
     v2box = ('<div class="kb-v2note">Not available yet and not in today&#39;s plans. We&#39;ll announce it here when it&#39;s ready.</div>' if soon
              else f'<div class="kb-v2note">{esc(V2_NOTE)} <a href="/pricing#v2">See the V2 roadmap →</a></div>' if v2 else "")
+    title = art["title"]
+    if len(title) > 47 and ":" in title:
+        title = title.split(":")[0]
+    title = next((t for t in (f"{title} | NetherTech Help", f"{title} | NetherTech") if len(t) <= 60), title)
+    desc = art["summary"]
+    if len(desc) > 160:
+        cut = desc[:157]
+        desc = cut[:cut.rfind(" ")].rstrip(",;:") + "…"
+    elif len(desc) < 120:
+        for tail in (" A short answer from the NetherTech help centre, with steps and links.", " Answer from the NetherTech help centre.", " NetherTech help."):
+            if len(desc) + len(tail) <= 160:
+                desc += tail
+                break
+    paa = "\n      ".join(
+        f'<details class="faq-item"><summary>{esc(a["title"])}</summary><div class="faq-a"><p>{esc(a["summary"])} <a href="/help/{a["slug"]}">Read the full answer →</a></p></div></details>'
+        for a in rel)
     meta = {
-        "title": f'{art["title"]} | NetherTech Help',
-        "description": art["summary"],
+        "title": title,
+        "description": desc,
+        "ogTitle": art["title"],
         "path": f'/help/{art["slug"]}',
         "out": f'help/{art["slug"]}.html',
         "crumb": art["title"],
@@ -943,7 +960,7 @@ def article_page(cat, art):
       {v2box}
       <div class="prose kb-prose">{art["body"].strip()}</div>
       {f'<a class="kb-next" href="/help/{nxt["slug"]}"><small>Next in {esc(cat["name"])}</small><b>{esc(nxt["title"])} →</b></a>' if nxt else ''}
-      {f'<h2 class="kb-rel__h">Related answers</h2><div class="kb-rels">{related}</div>' if related else ''}
+      {f'<section class="kb-paa" id="faq"><h2 class="kb-rel__h">People also ask</h2><div class="faq">{paa}</div></section>' if paa else ''}
       <div class="kb-help">
         <div><b>Still stuck?</b><p>Tell us what you tried and we'll help you sort it.</p></div>
         <a class="btn btn--solid" href="/contact">Contact support →</a>
@@ -960,6 +977,10 @@ def hub():
     v1 = [c for c in CATS if c["v"] == 1]
     v2 = [c for c in CATS if c["v"] == 2][0]
     n1 = sum(len(c["articles"]) for c in v1)
+    by_slug = {a["slug"]: a for _, a in all_articles()}
+    top_faq = "\n      ".join(
+        f'<details class="faq-item"><summary>{esc(by_slug[x]["title"])}</summary><div class="faq-a"><p>{esc(by_slug[x]["summary"])} <a href="/help/{x}">Read more →</a></p></div></details>'
+        for x in ("pricing", "sign-up", "us-number-from-india", "what-you-need", "data-storage", "emergency-calls") if x in by_slug)
 
     def card(c, i):
         links = "".join(f'<li><a href="/help/{a["slug"]}">{esc(a["title"])}</a></li>' for a in c["articles"])
@@ -1023,6 +1044,15 @@ def hub():
   <div class="container">
     <div class="kb-head reveal"><span class="kb-badge kb-badge--v2">Planned · NetherTech V2 · target June 2027</span><h2 class="h2" id="kb-v2-h">What's <span class="serif">coming next.</span></h2><p class="lead">{esc(V2_NOTE)}</p></div>
     <div class="kb-v2cards">{v2cards}</div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="kb-faq">
+  <div class="container">
+    <div class="sv-section-head center reveal"><p class="eyebrow">Most asked</p><h2 class="h2" id="kb-faq">Top <span class="serif">questions.</span></h2></div>
+    <div class="faq">
+      {top_faq}
+    </div>
   </div>
 </section>
 
