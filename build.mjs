@@ -22,7 +22,7 @@ function wrapMoney(html) {
     }
     if (skipUntil) return tok;
     // founder, 24 Dec 2026: the trade mark sign after every NetherTech in page text
-    tok = tok.replace(/(?<![A-Za-z])NetherTech(?![A-Za-z0-9™])/g, 'NetherTech™');
+    if (!/data-no-tm\b/.test(prevTag)) tok = tok.replace(/(?<![A-Za-z])NetherTech(?![A-Za-z0-9™])/g, 'NetherTech™');
     if (PRICE_TAG.test(prevTag)) return tok;
     return tok
       .replace(/(^|[^\w$&])\$(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\d,]*\d)/g, (all, pre, n, d) => `${pre}<span data-usd="${num(n, d)}" data-auto>$${n}${d || ''}</span>`)
