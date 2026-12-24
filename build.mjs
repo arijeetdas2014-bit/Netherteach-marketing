@@ -257,8 +257,8 @@ const organization = {
   description: 'NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.',
   brand: { '@type': 'Brand', name: site.name },
   parentOrganization: { '@type': 'Organization', '@id': `${site.company.url}/#organization`, name: site.company.name, legalName: site.company.legalName, url: site.company.url, address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
-  knowsAbout: ['Cloud PBX', 'Business phone systems', 'VoIP', 'IVR phone menus', 'Call routing', 'Business SMS', 'Virtual phone numbers'],
-  areaServed: ['IN', 'US', 'Worldwide'],
+  knowsAbout: ['Cloud telephony', 'Cloud PBX', 'Hosted PBX', 'Business phone systems', 'VoIP', 'Call center software', 'Contact center software', 'BPO telephony', 'IVR phone menus', 'Call routing', 'Call recording', 'Business SMS', 'Virtual phone numbers'],
+  areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Philippines' }, { '@type': 'Country', name: 'Vietnam' }],
   ...(site.contact.email || site.contact.phone
     ? { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', ...(site.contact.email && { email: site.contact.email }), ...(site.contact.phone && { telephone: site.contact.phone }) } }
     : {}),
@@ -325,7 +325,10 @@ for (const file of pages) {
   const faq = faqSchema(body);
   if (faq) graph.push(faq);
 
-  let html = fill(partial('layout'), { site, page: { ogType: 'website', image: '/assets/img/og.png', bodyClass: '', ...meta, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
+  // Open Graph: a short share title (no "| NetherTech") and the page's description unless the page sets its own.
+  const ogTitle = meta.ogTitle || meta.title.replace(/\s*\|\s*NetherTech\s*$/, '');
+  const ogDescription = meta.ogDescription || meta.description;
+  let html = fill(partial('layout'), { site, page: { ogType: 'website', image: '/assets/img/og.png', bodyClass: '', ...meta, ogTitle, ogDescription, url, body, schema: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'), robots: meta.noindex ? 'noindex, follow' : 'index, follow' } });
   html = wrapMoney(html);
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
   mkdirSync(dirname(join(root, meta.out)), { recursive: true });
