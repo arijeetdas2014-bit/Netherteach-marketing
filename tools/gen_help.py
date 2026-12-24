@@ -21,6 +21,7 @@ ICONS = {
     "sms": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
     "card": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
     "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+    "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
 }
 
@@ -53,7 +54,7 @@ CATS = [
 <h2>Good to know</h2>
 <ul>
   <li>Desktop, iOS and Android apps are planned for NetherTech V2. Today, NetherTech runs in the browser. See <a href="/help/v2-apps">apps for desktop and mobile</a>.</li>
-  <li>NetherTech is not for emergency calls. Keep another way to reach emergency services.</li>
+  <li>Emergency calls (911) work from US and Canadian numbers only after you register an emergency address on the number. See <a href="/help/emergency-calls">emergency calling</a>. Keep another way to reach emergency services.</li>
 </ul>""",
             },
             {
@@ -188,14 +189,25 @@ CATS = [
             {
                 "slug": "included-numbers",
                 "title": "How many numbers come with my plan?",
-                "summary": "Every 3-user pack includes business numbers at no extra cost: 1 on Starter, 2 on Business and 5 on Enterprise.",
-                "keywords": "how many numbers included plan extra",
+                "summary": "Every 3-user pack includes number credits: 1 on Starter, 2 on Business and 5 on Enterprise. Each number you get, a replacement number and a number you bring in uses one credit. Released numbers keep their credit.",
+                "keywords": "how many numbers included plan extra ported credits release replace swap",
                 "body": """
 <table>
   <thead><tr><th>Plan</th><th>Numbers per 3-user pack</th></tr></thead>
   <tbody><tr><td>Starter</td><td>1</td></tr><tr><td>Business</td><td>2</td></tr><tr><td>Enterprise</td><td>5</td></tr></tbody>
 </table>
-<p>You pick one number at checkout and the rest after your business is verified. Each number can have its own call flow.</p>""",
+<p>You pick one number at checkout and the rest after your business is verified. Each number can have its own call flow. We buy a number only after it is paid for: your plan pays for numbers on a credit, and your <a href="/help/wallet">Wallet</a> pays for extra numbers.</p>
+<h2>Number credits</h2>
+<ul>
+  <li>Each number you get uses one credit: the number you pick at checkout, numbers you add later, a new number that replaces one phones flag as spam, and a number you <a href="/help/port-numbers">bring from another carrier</a>.</li>
+  <li><strong>Releasing or replacing a number does not give its credit back.</strong> For example, with 3 credits: 2 numbers in your first month, then one is replaced, means all 3 credits are used.</li>
+  <li>You see how many you have used in Call flows → Buy number. A bigger plan gives you more credits.</li>
+</ul>
+<h2>Numbers beyond your credits</h2>
+<ul>
+  <li>Extra numbers cost $7 a month (local) or $9.99 a month (toll-free). The rest of the current billing period is paid from your Wallet straight away, then each extra number is billed with your plan.</li>
+  <li>If your Wallet is too low, top it up first: nothing is bought until it is paid.</li>
+</ul>""",
             },
             {
                 "slug": "indian-numbers",
@@ -224,6 +236,67 @@ CATS = [
 <p>Read more on <a href="/us-number-for-indian-business">US numbers for Indian businesses</a> or the guide <a href="/blog/us-business-number-for-teams-in-india">how a team in India can answer a US number</a>.</p>""",
             },
             {
+                "slug": "port-numbers",
+                "title": "Can I bring my existing number to NetherTech?",
+                "summary": "Yes, for US local numbers. In Call Management → Numbers & Devices, enter the numbers and your current carrier's account details, upload a recent bill and send the request. The fee comes from your Wallet.",
+                "keywords": "port porting transfer bring existing number carrier loa",
+                "body": """
+<h2>What you need</h2>
+<ul>
+  <li>The numbers to move (US local numbers, up to 50 in one request, all on the same account).</li>
+  <li>The account details exactly as your current carrier has them: account name, account number, main number and service address.</li>
+  <li>The port-out PIN, if your carrier uses one (mobile numbers always do).</li>
+  <li>A recent bill (from the last 30 days) as a PDF, PNG or JPG.</li>
+  <li>The name and email of the person allowed to sign for the account.</li>
+</ul>
+<h2>Step by step</h2>
+<ol>
+  <li>Open <strong>Call Management → Numbers &amp; Devices → Bring your numbers</strong> and choose <strong>Move numbers</strong>.</li>
+  <li>Fill in the form and attach the bill. NetherTech first checks that each number can move.</li>
+  <li>Send the request. The porting fee is taken from your <a href="/help/wallet">Wallet</a>.</li>
+  <li>The person you named gets an email to sign the letter of authorisation. Nothing moves until it's signed (within 30 days).</li>
+  <li>Follow the status on the same page: checking → waiting for signature → moving → done. Each number shows its move date.</li>
+</ol>
+<p>Calls keep working on your old carrier until the move date. Moved numbers then appear with your other numbers, ready for a call flow.</p>
+<h2>Cost</h2>
+<ul>
+  <li>A one-time porting fee per number, shown on the page before you send. Rupee wallets pay the rupee amount.</li>
+  <li>Each moved number uses one of your plan's included numbers. Beyond those, it's an extra number: the rest of this billing period is taken with the fee, then it's billed with your plan.</li>
+  <li>If you cancel before the numbers start moving, or the request is rejected before any number moves, the whole amount goes back to your Wallet.</li>
+</ul>
+<h2>Good to know</h2>
+<ul>
+  <li>Toll-free numbers and numbers outside the US can't be moved this way yet. <a href="/contact">Contact support</a>.</li>
+  <li>Only the Owner, Company Admins and custom roles with billing access can send porting requests.</li>
+</ul>""",
+            },
+            {
+                "slug": "caller-name",
+                "title": "How do I show my business name on calls?",
+                "summary": "Turn on Caller name and verified calls in Call Management → Numbers & Devices. Your US local numbers then show your business name (up to 15 characters) and your calls are signed as verified, so carriers are less likely to label them as spam. It's free.",
+                "keywords": "caller name cnam caller id display name stir shaken verified calls spam likely",
+                "body": """
+<h2>What you get</h2>
+<ul>
+  <li><strong>Caller name (CNAM):</strong> people you call in the US can see your business name, not just the number.</li>
+  <li><strong>Verified calls (STIR/SHAKEN):</strong> your calls are signed by the carrier as coming from a verified business, which helps keep them from being marked as spam.</li>
+</ul>
+<h2>How to set it up</h2>
+<ol>
+  <li>Open <strong>Call Management → Numbers &amp; Devices → Caller name and verified calls</strong> and choose <strong>Set up</strong>.</li>
+  <li>Check your business details. We fill them in from your business verification; add anything missing, such as your industry and the authorised person's position and phone.</li>
+  <li>Choose the caller name: up to 15 letters, digits, periods, commas or spaces, starting with a letter. It must match your business.</li>
+  <li>Send it. The carrier network reviews your business first, then the caller name and verified calls. This usually takes a few days.</li>
+</ol>
+<p>When it's active, new US local numbers you add are included automatically. Phone carriers can take 2 to 3 days to start showing a new name.</p>
+<h2>Good to know</h2>
+<ul>
+  <li>Works for US local numbers. Canadian and toll-free numbers aren't covered yet.</li>
+  <li>Whether the name shows depends on the phone and carrier of the person you call.</li>
+  <li>If the review asks for changes, the page shows the reason; fix the details and send them again.</li>
+</ul>""",
+            },
+            {
                 "slug": "releasing-numbers",
                 "title": "What happens if we release several numbers?",
                 "summary": "If a company releases 3 or more numbers within 30 days, calling, SMS and number changes are paused for a short review to prevent abuse. Your data stays available.",
@@ -233,6 +306,7 @@ CATS = [
   <li>The review protects the phone network from number churning, which is a common spam pattern.</li>
   <li>During the review, your dashboard, data and recordings stay available.</li>
   <li>You can answer the review from the dashboard.</li>
+  <li>A released number keeps its <a href="/help/included-numbers">number credit</a>: a new number afterwards uses another credit, or is paid from your Wallet as an extra number once your credits are used.</li>
 </ul>""",
             },
         ],
@@ -262,7 +336,7 @@ CATS = [
                 "body": """
 <ul>
   <li>Each company starts with a <strong>General</strong> department and <strong>extension 101</strong>.</li>
-  <li>Give each team member an extension and a department in <strong>Settings → Team</strong>.</li>
+  <li>Give each team member an extension and a department on the <strong>Team</strong> page (<strong>Contacts &amp; Team → Team</strong>).</li>
   <li>Call a teammate by dialling their extension.</li>
   <li>A call flow can ring a single extension, a department or a <a href="/help/user-groups">user group</a>.</li>
 </ul>""",
@@ -281,6 +355,29 @@ CATS = [
 </ul>""",
             },
             {
+                "slug": "desk-phones",
+                "title": "Can I use a desk phone?",
+                "summary": "Yes. Any SIP desk phone or softphone app works. An admin adds it in Call Management → Numbers & Devices → Desk phones and gets its sign-in details. It rings together with the person's browser phone and calls out from their usual number. Desk phones are free.",
+                "keywords": "desk phone sip ip phone yealink polycom softphone hardware handset register",
+                "body": """
+<h2>Add a desk phone</h2>
+<ol>
+  <li>Open <strong>Call Management → Numbers &amp; Devices → Desk phones</strong> and choose <strong>Add desk phone</strong>.</li>
+  <li>Pick who uses it and give it a name, such as Reception desk.</li>
+  <li>Enter the details shown on the phone's SIP account settings: <strong>SIP server</strong>, <strong>user name</strong> (also the auth user name) and <strong>password</strong>. The password is shown only once; choose <strong>New password</strong> if you lose it.</li>
+</ol>
+<p>The page also lists nearer servers (Singapore, Ireland) if your team is far from North America. Use UDP or TCP on port 5060, or TLS on 5061.</p>
+<h2>How it works</h2>
+<ul>
+  <li>The desk phone rings at the same time as the person's browser phone, for call flows and queues. Answering on one stops the others.</li>
+  <li>Calls from the desk phone go out from the person's default number, with the same rules as the browser phone (outgoing calls, countries, Wallet for calls abroad).</li>
+  <li>Dial 2 to 6 digits to ring a colleague's extension.</li>
+  <li>Each person can have up to 3 desk phones.</li>
+</ul>
+<h2>Good to know</h2>
+<p>Hold, transfer, park and conference work from the browser phone. On a desk phone, use the browser for those.</p>""",
+            },
+            {
                 "slug": "minutes",
                 "title": "How do calling minutes work?",
                 "summary": "Each user gets calling minutes every month: 2,000 on Starter, 5,000 on Business and 10,000 on Enterprise. Minutes are checked when each call starts.",
@@ -290,7 +387,7 @@ CATS = [
   <thead><tr><th>Plan</th><th>Minutes per user per month</th></tr></thead>
   <tbody><tr><td>Starter</td><td>2,000</td></tr><tr><td>Business</td><td>5,000</td></tr><tr><td>Enterprise</td><td>10,000</td></tr></tbody>
 </table>
-<p>You can see usage for the current cycle in <strong>Settings → Billing</strong>. A call can be ended when the allowance runs out, so upgrade or add packs before you hit the limit.</p>""",
+<p>You can see usage for the current cycle in <strong>Billing → Subscription</strong>. A call can be ended when the allowance runs out, so upgrade or add packs before you hit the limit.</p>""",
             },
         ],
     },
@@ -390,32 +487,54 @@ CATS = [
             {
                 "slug": "invite-team",
                 "title": "How do I add people to my team?",
-                "summary": "Go to Settings → Team → Team Members, add the person, choose their role and department, and give them an extension. Users come in packs of 3.",
+                "summary": "Go to Contacts & Team → Team → Team Members, add the person, choose their role and department, and give them an extension. Users come in packs of 3.",
                 "keywords": "invite add user team member seat",
                 "body": """
 <ol>
-  <li>Open <strong>Settings → Team</strong>.</li>
+  <li>Open <strong>Contacts &amp; Team → Team</strong> and choose <strong>Add Team Member</strong>.</li>
   <li>Add the team member and choose their <strong>role</strong> and <strong>department</strong>.</li>
   <li>They sign in at the dashboard and can take calls once your business is verified.</li>
 </ol>
 <h2>Need more seats?</h2>
-<p>Add a 3-user pack in <strong>Settings → Billing → Change plan</strong>. Starter covers up to 3 users, Business up to 9 and Enterprise up to 48.</p>""",
+<p>Add a 3-user pack in <strong>Billing → Subscription → Change plan</strong>. Starter covers up to 3 users, Business up to 9 and Enterprise up to 48.</p>""",
             },
             {
                 "slug": "roles",
                 "title": "What roles are there?",
-                "summary": "Company Admin manages the account, numbers, call flows and billing. Supervisor looks after a team. Agent makes and takes calls.",
-                "keywords": "roles admin supervisor agent permissions",
+                "summary": "There are four fixed roles: Owner, Company Admin, Manager and Agent. Admins can also create custom roles that tick exactly what a person may do.",
+                "keywords": "roles owner admin manager supervisor agent permissions",
                 "body": """
 <table>
   <thead><tr><th>Role</th><th>Can</th></tr></thead>
   <tbody>
-    <tr><td>Company Admin</td><td>Manage the account, team, numbers, call flows, billing and security settings.</td></tr>
-    <tr><td>Supervisor</td><td>Look after a team of agents.</td></tr>
-    <tr><td>Agent</td><td>Make and take calls.</td></tr>
+    <tr><td>Owner</td><td>Everything, including live-call listening permissions for others. The company always keeps its Owner.</td></tr>
+    <tr><td>Company Admin</td><td>Manage the account, team, numbers, call flows, billing, Wallet and security settings.</td></tr>
+    <tr><td>Manager</td><td>Look after a team: company reports and wallboard, live calls, everyone's recordings.</td></tr>
+    <tr><td>Agent</td><td>Make and take calls; sees their own calls, texts and reports.</td></tr>
   </tbody>
 </table>
+<p>Need something in between? See <a href="/help/custom-roles">custom roles</a>.</p>
 <p>Sensitive actions, such as publishing a call flow or changing plans, need two-factor sign-in.</p>""",
+            },
+            {
+                "slug": "custom-roles",
+                "title": "Can I create my own roles?",
+                "summary": "Yes. In Team → Roles & Permissions, the Owner and Company Admins can create custom roles and tick exactly what each may do, from 19 permissions in 4 groups.",
+                "keywords": "custom role permissions create role access rights",
+                "body": """
+<h2>Create a role</h2>
+<ol>
+  <li>Open <strong>Team → Roles &amp; Permissions</strong> and create a role. Every permission starts off.</li>
+  <li>Tick what the role may do. Permissions come in four groups: <strong>Calls &amp; texts</strong>, <strong>Reports</strong>, <strong>Team &amp; contacts</strong> and <strong>Setup &amp; money</strong>.</li>
+  <li>Give the role to people from the role menu on the Team page, or invite someone straight into it.</li>
+</ol>
+<h2>Good to know</h2>
+<ul>
+  <li>A custom role starts from Agent: anything you don't tick is off, including outgoing calls and texts.</li>
+  <li>Nobody can give a permission they don't have themselves. Only the Owner can give live-call listening permissions.</li>
+  <li>Roles that handle setup, money or invitations need two-factor sign-in.</li>
+  <li>Creating and changing roles needs two-factor sign-in.</li>
+</ul>""",
             },
             {
                 "slug": "user-groups",
@@ -424,7 +543,7 @@ CATS = [
                 "keywords": "user group ring group weekend",
                 "body": """
 <ul>
-  <li>Create groups in <strong>Settings → User Groups</strong>.</li>
+  <li>Create groups on the <strong>Team</strong> page, in the <strong>User Groups</strong> tab.</li>
   <li>In a call flow, a Ring step can ring every active member of a group.</li>
 </ul>""",
             },
@@ -437,22 +556,30 @@ CATS = [
             {
                 "slug": "call-recording",
                 "title": "Does NetherTech record calls?",
-                "summary": "Only if you turn it on. Recording is off by default, and an admin can turn it on per company, user or call type. Callers hear a consent announcement first.",
-                "keywords": "recording record consent announcement",
+                "summary": "Only if you turn it on. Recording is off by default. In Call Management → Call Settings → Call recording, an admin chooses which calls are recorded and what callers hear first.",
+                "keywords": "recording record consent announcement who can listen",
                 "body": """
+<h2>Choose which calls</h2>
 <ul>
-  <li>Off by default.</li>
-  <li>Turn it on for the whole company, specific users or specific call types.</li>
-  <li>Callers hear a consent announcement before a recorded call.</li>
+  <li><strong>Incoming</strong>, <strong>outgoing</strong> or both (callbacks count as outgoing).</li>
+  <li><strong>All calls</strong>, <strong>chosen numbers</strong> or <strong>chosen people</strong>.</li>
+  <li>Recording starts when someone answers and covers the whole call.</li>
+</ul>
+<h2>The announcement</h2>
+<ul>
+  <li>Turn it on or off. Use the standard sentence, type your own words to be read aloud, or upload your own recording.</li>
+  <li>Incoming callers hear it first; on outgoing calls the person you call hears it when they answer.</li>
   <li>Check the recording rules that apply to your business and your callers' locations.</li>
-</ul>""",
+</ul>
+<h2>Who can listen</h2>
+<p>The Owner, Company Admins and Managers can hear every recording. Everyone else hears only calls they answered, placed or recorded. Recordings are in <strong>Conversations</strong>.</p>""",
             },
             {
                 "slug": "recording-retention",
                 "title": "How long are recordings kept?",
-                "summary": "Recordings are stored in India and deleted after 30 days by default. Each company can choose a different retention period.",
-                "keywords": "retention delete 30 days storage",
-                "body": """<p>Recordings, voicemail and verification documents are stored in India (Mumbai). Your company can change how long recordings are kept.</p>""",
+                "summary": "90 days by default. In Call Settings → Call recording you can choose 30, 90, 180 or 365 days, or keep recordings. They're stored privately in India.",
+                "keywords": "retention delete 30 90 180 365 days keep storage",
+                "body": """<p>Recordings, voicemail and verification documents are stored in India (Mumbai). Recordings older than your chosen period are deleted automatically.</p>""",
             },
             {
                 "slug": "voicemail",
@@ -536,10 +663,31 @@ CATS = [
                 "keywords": "inr rupees razorpay paypal usd gst invoice axis bank",
                 "body": """
 <ul>
-  <li><strong>INR:</strong> Razorpay, with GST and a payment processing fee added at checkout. The rupee price uses the day's reference rate plus ₹1 per US dollar.</li>
+  <li><strong>INR:</strong> Razorpay, with GST and a payment processing fee added at checkout. The rupee price uses the day's reference rate plus ₹3 per US dollar.</li>
   <li><strong>USD:</strong> PayPal.</li>
-  <li><strong>Invoices:</strong> in <strong>Settings → Billing → Invoices &amp; Payment History</strong>.</li>
+  <li><strong>Invoices:</strong> in <strong>Billing → Subscription → Invoices</strong>.</li>
 </ul>""",
+            },
+            {
+                "slug": "wallet",
+                "title": "What is the Wallet?",
+                "summary": "Your company's prepaid balance in Billing → Wallet. It pays for calls abroad, number porting, emergency calling (911) and extra numbers. It's in your account's currency: rupees topped up through Razorpay, or US dollars through PayPal.",
+                "keywords": "wallet balance top up prepaid international calls abroad porting 911 rupees dollars",
+                "body": """
+<h2>What it pays for</h2>
+<ul>
+  <li><strong>Calls to other countries</strong>, at the price per minute shown before you dial.</li>
+  <li><strong><a href="/help/port-numbers">Number porting</a></strong> fees.</li>
+  <li><strong><a href="/help/emergency-calls">Emergency calling (911)</a></strong>, a monthly fee per number.</li>
+  <li><strong><a href="/help/included-numbers">Extra numbers</a></strong> once your number credits are used, including numbers in other countries and replacement numbers, for the rest of the billing period.</li>
+</ul>
+<h2>Topping up</h2>
+<ul>
+  <li><strong>Rupee wallets:</strong> top up ₹500 to ₹50,000 at a time through Razorpay.</li>
+  <li><strong>US dollar wallets:</strong> top up $10 to $500 at a time through PayPal.</li>
+  <li>Prices set in US dollars are converted to rupees at your subscription rate, so you always see the rupee amount before you pay.</li>
+</ul>
+<p>Admins, and custom roles with the top-up permission, can top up. Every top-up and charge is listed on the Wallet page.</p>""",
             },
             {
                 "slug": "yearly-billing",
@@ -551,9 +699,53 @@ CATS = [
             {
                 "slug": "change-plan",
                 "title": "How do I change my plan or add users?",
-                "summary": "Go to Settings → Billing → Change plan. An upgrade applies at once and you pay only the difference for the rest of your billing period. A downgrade applies when the paid period ends.",
+                "summary": "Go to Billing → Subscription → Change plan. An upgrade applies at once and you pay only the difference for the rest of your billing period. A downgrade applies when the paid period ends.",
                 "keywords": "upgrade downgrade change plan add users packs",
                 "body": """<p>Changing plans needs two-factor sign-in. Add or remove 3-user packs in the same place.</p>""",
+            },
+        ],
+    },
+    {
+        "id": "reports", "v": 1, "icon": "chart", "name": "Reports & support",
+        "desc": "Reports, the wallboard and getting help.",
+        "articles": [
+            {
+                "slug": "reports",
+                "title": "Which reports can I see?",
+                "summary": "In Reports → Reports: call volume, team productivity, queues, outcomes and dialler campaigns, and text messages, for up to a year. Download any report as CSV or PDF.",
+                "keywords": "reports analytics csv pdf download call volume productivity queues service level",
+                "body": """
+<h2>The reports</h2>
+<ul>
+  <li><strong>Call volume:</strong> calls by day and hour, answered and missed.</li>
+  <li><strong>Team productivity:</strong> calls and talk time per person.</li>
+  <li><strong>Queues:</strong> waits, abandoned calls and service level against the answer target you choose.</li>
+  <li><strong>Outcomes &amp; dialler campaigns</strong> and <strong>Text messages</strong>.</li>
+</ul>
+<p>Dates and hours follow your company's time zone. Filter by person or number.</p>
+<h2>Who sees what</h2>
+<p>The Owner, Company Admins and Managers see the whole company. Agents see only their own calls, texts and numbers.</p>
+<h2>Downloads</h2>
+<p><strong>CSV</strong> opens straight in Excel. <strong>PDF</strong> is laid out like a statement, with your company logo and details at the top.</p>""",
+            },
+            {
+                "slug": "wallboard",
+                "title": "What is the wallboard?",
+                "summary": "A live screen for the Owner, Admins and Managers in Reports → Wallboard: callers waiting and the longest wait, who's on a call, free or away, and today's figures. It refreshes every 5 seconds and can go full screen.",
+                "keywords": "wallboard live dashboard tv screen queue waiting agents",
+                "body": """<p>Put it on a TV in the office: open <strong>Reports → Wallboard</strong> and choose full screen. Queue names are shown in plain words.</p>""",
+            },
+            {
+                "slug": "contact-support",
+                "title": "How do I get help from support?",
+                "summary": "Open a ticket from Support in the dashboard menu, from support.nethertech.io, or by emailing support. You can reply by email or in the dashboard, and every reply shows in both places.",
+                "keywords": "support ticket help contact email",
+                "body": """
+<ul>
+  <li><strong>In the dashboard:</strong> choose <strong>Support</strong> in the menu, then open a new ticket. Attach screenshots if they help.</li>
+  <li><strong>Without signing in:</strong> use <a href="https://support.nethertech.io">support.nethertech.io</a>.</li>
+  <li>Replies go to the person who opened the ticket and to your company email. Answer by email or in the dashboard; the conversation stays in one place.</li>
+</ul>""",
             },
         ],
     },
@@ -591,9 +783,26 @@ CATS = [
             {
                 "slug": "emergency-calls",
                 "title": "Can I call emergency services with NetherTech?",
-                "summary": "No. NetherTech isn't a replacement for a regular phone line for emergency calls. Always keep another way to reach emergency services.",
-                "keywords": "emergency 112 911 services",
-                "body": """<p>If you run a clinic or similar business, your greeting can tell callers to contact local emergency services in an emergency.</p>""",
+                "summary": "Yes, from US and Canadian numbers, once you register an emergency address on the number in Call Management → Numbers & Devices. Without an address, 911 can't be dialled from NetherTech. Always keep another way to reach emergency services.",
+                "keywords": "emergency 911 933 e911 address 112 services",
+                "body": """
+<h2>Turn on 911 for a number</h2>
+<ol>
+  <li>Open <strong>Call Management → Numbers &amp; Devices → Emergency calling (911)</strong>.</li>
+  <li>Add the street address where the number is used. It's checked against the official address database.</li>
+  <li>Choose the address for each US or Canadian number. The status changes to <strong>911 ready</strong>, usually within minutes.</li>
+  <li>Dial <strong>933</strong> to hear the address registered on your number. It's a free test; please don't test with 911.</li>
+</ol>
+<h2>What happens on a 911 call</h2>
+<ul>
+  <li>Anyone in your company can dial 911, even without outgoing calls turned on.</li>
+  <li>The dispatcher gets the number's registered address. If you're somewhere else, such as working from home, tell them where you are.</li>
+  <li>The company Owner and Admins get an email for each 911 call.</li>
+</ul>
+<h2>Cost</h2>
+<p>Emergency calling is optional, number by number. Each number with an address has a small monthly fee, taken from your <a href="/help/wallet">Wallet</a> when you register it and then every month. If the Wallet can't pay at renewal, the address comes off the number and 911 stops; you get an email, and you can turn it back on after topping up.</p>
+<h2>Other countries</h2>
+<p>Emergency numbers in other countries (such as 112) can't be dialled from NetherTech. If you run a clinic or similar business, your greeting can tell callers to contact local emergency services.</p>""",
             },
         ],
     },

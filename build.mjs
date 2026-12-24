@@ -49,7 +49,7 @@ const signupToken = (plan, per) => {
 };
 const signupHref = (plan, per = site.billing?.default || 'yearly') => (linkSecret ? `${site.signupUrl}?c=${signupToken(plan, per)}` : site.signupUrl);
 
-const numbersText = (p) => `${p.numbersPerPack} business number${p.numbersPerPack > 1 ? 's' : ''} per 3 users`;
+const numbersText = (p) => `${p.numbers} free business number${p.numbers > 1 ? 's' : ''}`;
 
 // Helpers usable in pages as {{@name}}.
 const helpers = {
@@ -63,7 +63,7 @@ const helpers = {
         <p class="plan__bill" data-bill-y="Billed yearly · you save ${site.billing.yearlyDiscountPct}%" data-bill-m="Billed monthly · switch to yearly to save ${site.billing.yearlyDiscountPct}%">Billed yearly · you save ${site.billing.yearlyDiscountPct}%</p>
         <a class="btn ${p.recommended ? 'btn--primary' : 'btn--secondary'} btn--block" href="${signupHref(p.code)}" data-signup-plan="${p.code}">Get ${esc(p.name)}</a>
         <ul class="check-list">
-          <li><strong>${esc(p.users)}</strong>, sold in packs of 3</li>
+          <li><strong>${esc(p.users)}</strong>, each extra user $${p.price} a month</li>
           <li><strong>${p.minutes} minutes</strong> per user / month</li>
           <li><strong>${numbersText(p)}</strong></li>
           <li>Visual call flows and IVR</li>
@@ -123,7 +123,7 @@ const helpers = {
     return `<div class="bill" role="group" aria-label="Billing period"><button type="button" data-bill-pick="monthly" aria-pressed="false">Monthly</button><button type="button" data-bill-pick="yearly" aria-pressed="true">Yearly <span class="bill__save">save ${site.billing.yearlyDiscountPct}%</span></button></div>`;
   },
   plansJson() {
-    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes }) => ({ code, name, price, numbersPerPack, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
+    return esc(JSON.stringify(site.plans.map(({ code, name, price, numbers, minUsers, maxUsers, minutes }) => ({ code, name, price, numbers, minUsers, maxUsers, minutes: Number(String(minutes).replace(/,/g, '')) }))));
   },
   contactLines() {
     const out = [];
@@ -209,6 +209,14 @@ const helpers = {
       .map((k) => `<a href="${s[k]}" target="_blank" rel="noopener" aria-label="NetherTech on ${names[k]}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icons[k]}</svg></a>`);
     return links.length ? `<div class="nf-follow"><b>Follow us</b><div>${links.join('')}</div></div>` : '';
   },
+  // D-118: the yearly discount is set in SKYNET; pages are built with site.json's value and site.js swaps in the live one.
+  pct() { return `<span data-yearly-pct>${site.billing.yearlyDiscountPct}</span>`; },
+  yearly(code) {
+    const p = site.plans.find((x) => x.code === code);
+    if (!p) throw new Error(`Unknown plan ${code}`);
+    const v = Math.round(p.price * (100 - site.billing.yearlyDiscountPct)) / 100;
+    return `<span data-yearly-usd="${p.price}">$${v.toFixed(2)}</span>`;
+  },
   lowPrice() { return String(Math.min(...site.plans.map((p) => p.price))); },
   highPrice() { return String(Math.max(...site.plans.map((p) => p.price))); },
 };
@@ -216,9 +224,9 @@ const helpers = {
 function fill(text, ctx) {
   return text
     .replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => fill(partial(n), ctx))
-    .replace(/\{\{@(\w+)\}\}/g, (_, n) => {
+    .replace(/\{\{@(\w+)(?::([\w-]+))?\}\}/g, (_, n, arg) => {
       if (!helpers[n]) throw new Error(`Unknown helper @${n}`);
-      return helpers[n]();
+      return helpers[n](arg);
     })
     .replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, p) => {
       const v = lookup(p, ctx);

@@ -17,7 +17,7 @@
   <url><loc>https://nethertech.io/call-flows-ivr</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/compare</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/contact</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://nethertech.io/cookie-policy</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/cookie-policy</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nethertech.io/delivery-policy</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/downloads</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/features/</loc><lastmod>2026-12-08</lastmod></url>
@@ -50,8 +50,12 @@
   <url><loc>https://nethertech.io/help/business-hours</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/call-flow-steps</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/call-recording</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/caller-name</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/change-plan</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/contact-support</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/custom-roles</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/data-storage</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/desk-phones</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/emergency-calls</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/extensions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/first-test-call</loc><lastmod>2026-12-08</lastmod></url>
@@ -64,9 +68,11 @@
   <url><loc>https://nethertech.io/help/ivr-menu</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/minutes</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/pay-in-rupees</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/port-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/pricing</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/recording-retention</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/releasing-numbers</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/reports</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/roles</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/sign-up</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/sms-add-on</loc><lastmod>2026-12-08</lastmod></url>
@@ -88,6 +94,8 @@
   <url><loc>https://nethertech.io/help/verification-documents</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/verification-rejected</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/voicemail</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/wallboard</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/help/wallet</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/what-is-a-call-flow</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/what-you-need</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/help/why-verify</loc><lastmod>2026-12-08</lastmod></url>
@@ -110,7 +118,7 @@
   <url><loc>https://nethertech.io/onboarding</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/outbound-dialler</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/pricing</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://nethertech.io/privacy</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nethertech.io/privacy</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nethertech.io/refund-policy</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/security</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nethertech.io/sitemap</loc><lastmod>2026-12-08</lastmod></url>

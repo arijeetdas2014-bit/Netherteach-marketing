@@ -265,7 +265,7 @@
 
   /* ---------- Currency: USD (PayPal) or INR (Razorpay) ----------
      Same rule as the dashboard's checkout: INR uses the day's ECB reference rate
-     (frankfurter) plus a ₹1-per-dollar markup; USD is billed through PayPal. */
+     (frankfurter) plus a ₹3-per-dollar markup; USD is billed through PayPal. */
   const CUR = (() => {
     const fx = (() => { try { return JSON.parse(document.body.dataset.fx || '{}'); } catch (e) { return {}; } })();
     const KEY = 'nt-cur', RK = 'nt-fx';
@@ -288,7 +288,7 @@
     const show = (v, from) => { const c = convert(v, from); return c === null ? money(v, from) : money(c, cur); };
     const note = () => cur === 'USD'
       ? 'Prices in US dollars. You pay through PayPal, and a payment processing fee is added at checkout.'
-      : rate ? `Prices in rupees at today's rate (₹${(rate).toFixed(2)} per dollar, including the ₹${fx.markupInr ?? 1} markup). You pay through Razorpay, with GST and a payment processing fee added at checkout.`
+      : rate ? `Prices in rupees at today's rate (₹${(rate).toFixed(2)} per dollar, including the ₹${fx.markupInr ?? 3} markup). You pay through Razorpay, with GST and a payment processing fee added at checkout.`
         : failed ? 'Today’s exchange rate couldn’t load, so dollar plans are shown in USD. Your exact rupee price is shown at checkout through Razorpay.'
         : 'Loading today’s exchange rate…';
     const render = () => {
@@ -306,7 +306,7 @@
       if (rate || !fx.url) return;
       fetch(fx.url).then((r) => r.json()).then((b) => {
         const ref = +b.rates.INR; if (!(ref > 50 && ref < 200)) throw new Error('rate');
-        rate = Math.round((ref + (fx.markupInr ?? 1)) * 10000) / 10000;
+        rate = Math.round((ref + (fx.markupInr ?? 3)) * 10000) / 10000;
         try { localStorage.setItem(RK, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
         render();
       }).catch(() => { failed = true; render(); });
@@ -320,6 +320,10 @@
     if (needsRate()) load();
     return { get cur() { return cur; }, show, money, convert, on: (f) => listeners.push(f) };
   })();
+
+  /* ---------- D-123: "a browser ran this page" ping, for the site's own page-view counts (no cookie, no id, nothing stored
+     in the browser). Pages fetched by bots that don't run scripts never send it. ---------- */
+  try { if (navigator.webdriver !== true) { if (!(navigator.sendBeacon && navigator.sendBeacon('/_h'))) fetch('/_h', { method: 'POST', keepalive: true, credentials: 'omit' }).catch(() => {}); } } catch (e) {}
 
   /* ---------- Visit tracking (consent first). A random click id, like Google's gclid, ties ads → visits → sign-ups ---------- */
   const TRACK = (() => {
@@ -348,7 +352,7 @@
     };
     const send = (kind, extra) => {
       if (!cid || !endpoint) return;
-      const body = JSON.stringify({ id: cid, kind, consent: true, consentAt: (store.get(CKEY) || {}).at, page: location.pathname, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, ...extra });
+      const body = JSON.stringify({ id: cid, kind, consent: true, consentAt: (store.get(CKEY) || {}).at, page: location.pathname, language: navigator.language, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, webdriver: navigator.webdriver === true, languages: (navigator.languages || []).length, ...extra });
       try { if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
       fetch(endpoint, { method: 'POST', body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
     };
@@ -362,6 +366,21 @@
         send('page', Object.keys(here).length ? { ...here, referrer: document.referrer } : {});
       }
       listeners.forEach((f) => f());
+      engaged();
+    };
+    // A person moves, scrolls, types or touches; most bots do none of these. Sent once per page.
+    let engagedSent = false;
+    const engaged = () => {
+      if (engagedSent) return;
+      const evs = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
+      const t0 = performance.now();
+      const on = () => {
+        if (engagedSent || !cid || document.visibilityState !== 'visible' || performance.now() - t0 < 800) return;
+        engagedSent = true;
+        evs.forEach((e) => removeEventListener(e, on, { capture: true }));
+        send('engaged');
+      };
+      evs.forEach((e) => addEventListener(e, on, { capture: true, passive: true }));
     };
     const decide = (choice) => {
       store.set(CKEY, { choice, at: new Date().toISOString(), v: 1 });
@@ -390,10 +409,13 @@
     return { get id() { return cid; }, on: (f) => listeners.push(f) };
   })();
 
-  /* ---------- Billing period: monthly or yearly (yearly = 15% off voice plans only) ---------- */
+  /* ---------- Billing period: monthly or yearly (yearly discount set in SKYNET, voice plans only) ---------- */
   const BILL = (() => {
     const cfg = (() => { try { return JSON.parse(document.body.dataset.bill || '{}'); } catch (e) { return {}; } })();
-    const off = (cfg.yearlyDiscountPct ?? 15) / 100, KEY = 'nt-bill', listeners = [];
+    // D-118: the discount is set in SKYNET; the page starts with the built value and takes the live one from the dashboard.
+    let off = (cfg.yearlyDiscountPct ?? 10) / 100;
+    const KEY = 'nt-bill', listeners = [];
+    const pctText = () => String(Math.round(off * 10000) / 100);
     let per = null; try { per = localStorage.getItem(KEY); } catch (e) {}
     if (per !== 'monthly' && per !== 'yearly') per = cfg.default === 'monthly' ? 'monthly' : 'yearly';
     const factor = () => (per === 'yearly' ? 1 - off : 1);
@@ -406,7 +428,10 @@
       document.documentElement.dataset.bill = per;
       $$('[data-plan-usd]').forEach((el) => { el.textContent = CUR.show(price(+el.dataset.planUsd), 'USD'); });
       $$('[data-plan-was]').forEach((el) => { el.textContent = CUR.show(+el.dataset.planWas, 'USD'); el.hidden = per !== 'yearly'; });
-      $$('[data-bill-y]').forEach((el) => { el.textContent = (per === 'yearly' ? el.dataset.billY : el.dataset.billM).replace(/\$(\d+(?:\.\d+)?)/g, (m, n) => CUR.show(+n, 'USD')); });
+      $$('[data-bill-y]').forEach((el) => { el.textContent = (per === 'yearly' ? el.dataset.billY : el.dataset.billM).replace(/\d+(?:\.\d+)?%/g, pctText() + '%').replace(/\$(\d+(?:\.\d+)?)/g, (m, n) => CUR.show(+n, 'USD')); });
+      $$('[data-yearly-pct]').forEach((el) => { el.textContent = pctText(); });
+      $$('[data-yearly-usd]').forEach((el) => { el.textContent = CUR.show(Math.round(+el.dataset.yearlyUsd * (1 - off) * 100) / 100, 'USD'); });
+      $$('.bill__save').forEach((el) => { el.textContent = `save ${pctText()}%`; });
       $$('[data-bill-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billPick === per)));
       $$('a[data-signup-plan]').forEach((a) => { a.href = link(a.dataset.signupPlan); });
       listeners.forEach((f) => f());
@@ -417,7 +442,14 @@
       render();
     });
     CUR.on(render); TRACK.on(render); render();
-    return { get per() { return per; }, off, factor, price, link, on: (f) => listeners.push(f) };
+    // Live discount from the dashboard (cached by the server for 5 minutes).
+    try {
+      const base = new URL(signupBase || 'https://dashboard.nethertech.io/signup');
+      fetch(`${base.origin}/api/public/pricing`, { credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+        if (j && Number.isFinite(j.yearlyDiscountPct) && j.yearlyDiscountPct >= 0 && j.yearlyDiscountPct <= 50 && j.yearlyDiscountPct / 100 !== off) { off = j.yearlyDiscountPct / 100; render(); }
+      }).catch(() => {});
+    } catch (e) {}
+    return { get per() { return per; }, get off() { return off; }, factor, price, link, on: (f) => listeners.push(f) };
   })();
 
   const calc = $('[data-calc]');
@@ -428,7 +460,7 @@
     const o = (k) => $(`[data-${k}]`, calc);
     const render = () => {
       users = Math.min(Math.max(users, plan.minUsers), plan.maxUsers);
-      const packs = users / 3;
+      // D-122: per user, at least 3 / 5 / 10; free numbers per plan.
       o('users').textContent = `${users} users`;
       const unit = BILL.price(plan.price), month = Math.round(users * unit * 100) / 100;
       o('total').textContent = CUR.show(month, 'USD');
@@ -437,18 +469,18 @@
         ? `${CUR.show(Math.round(month * 12 * 100) / 100, 'USD')} billed once a year · you save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')}`
         : `Billed monthly · go yearly to save ${CUR.show(Math.round(users * plan.price * 12 * BILL.off * 100) / 100, 'USD')} a year`;
       o('plan-name').textContent = plan.name;
-      o('packs').textContent = `${packs} pack${packs > 1 ? 's' : ''} of 3`;
-      o('numbers').textContent = `${packs * plan.numbersPerPack} included`;
+      if (o('packs')) o('packs').textContent = `At least ${plan.minUsers}`;
+      o('numbers').textContent = `${plan.numbers} free`;
       o('rate').textContent = `${CUR.show(unit, 'USD')} × ${users} users`;
       if (o('minutes')) o('minutes').textContent = `${plan.minutes.toLocaleString('en-US')} per user`;
       o('minus').disabled = users <= plan.minUsers; o('plus').disabled = users >= plan.maxUsers;
-      o('hint').textContent = plan.minUsers === plan.maxUsers ? `${plan.name} is for exactly ${plan.minUsers} users.` : `${plan.name}: ${plan.minUsers} to ${plan.maxUsers} users, in packs of 3.`;
+      o('hint').textContent = `${plan.name}: at least ${plan.minUsers} users; each extra user is ${CUR.show(BILL.price(plan.price), 'USD')} a month.`;
       const cta = o('cta'); cta.href = BILL.link(plan.code); cta.querySelector('span').textContent = `Get ${plan.name}`;
       $$('[data-plan]', calc).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === plan.code)));
     };
     $$('[data-plan]', calc).forEach((b) => b.addEventListener('click', () => { plan = plans.find((p) => p.code === b.dataset.plan); render(); }));
-    o('minus').addEventListener('click', () => { users -= 3; render(); });
-    o('plus').addEventListener('click', () => { users += 3; render(); });
+    o('minus').addEventListener('click', () => { users -= 1; render(); });
+    o('plus').addEventListener('click', () => { users += 1; render(); });
     CUR.on(render); BILL.on(render);
     render();
   }

@@ -5,7 +5,11 @@
 ## Key facts
 - Product: cloud phone system that runs in a web browser; no desk phones or apps required
 - Maker: BeeQ Media Labs (https://beeqmedialabs.com)
-- Plans: Starter $25/user/month (3 users, 2,000 minutes per user, 1 number per 3-user pack); Business $49 (3 to 9 users, 5,000 minutes, 2 numbers per pack); Enterprise $99 (3 to 48 users, 10,000 minutes, 5 numbers per pack)
+- Plans (voice, priced per user per month, monthly billing): Starter $25 (at least 3 users, 2,000 minutes per user), Business $49 (at least 5 users, 5,000 minutes per user), Enterprise $99 (at least 10 users, 10,000 minutes per user); after the minimum, users are added one at a time at the plan's price
+- Yearly billing: pay for 12 months upfront and every voice plan is 10% off (SMS & MMS and other add-ons are not discounted); no refund for the rest of a cancelled year
+- Free business numbers per company: 1 on Starter, 2 on Business, 5 on Enterprise
+- Business SMS & MMS: optional add-on, ₹999 to ₹24,999 per company per month, credits shared by the whole company; needs an active voice plan
+- Numbers: US local numbers today, answered from India in the browser; Indian numbers for businesses registered in India (after carrier approval)
 - Payment: INR through Razorpay (GST added) in India; USD through PayPal elsewhere
 - Sign-up: choose a plan, pick a number, pay, then complete carrier business verification (KYC) within 30 days; full refund if verification is rejected
 - Plan changes: upgrades apply at once (pay the difference for the rest of the month); downgrades apply at the end of the paid month with no refund
@@ -22,7 +26,7 @@
 - [Business SMS & MMS](https://nethertech.io/business-sms): texts and picture messages from your business number, approved templates, safety checks, shared credits (add-on from ₹999 per company per month)
 - [Call Flows & IVR](https://nethertech.io/call-flows-ivr): drag-and-drop call flow builder with business hours, IVR menus, ring groups, queues, voicemail, test calls and publishing
 - [About](https://nethertech.io/about): who builds NetherTech, the roadmap and the team
-- [Knowledge base](https://nethertech.io/help/): 47 answers: V1 setup, verification, numbers, calls, call flows, team, recordings, SMS, billing, security, plus coming-soon and planned V2 features
+- [Knowledge base](https://nethertech.io/help/): 56 answers: V1 setup, verification, numbers, calls, call flows, team, recordings, SMS, billing, security, plus coming-soon and planned V2 features
 - [Contact](https://nethertech.io/contact): talk to sales or support
 - [All features](https://nethertech.io/features/): plus one page per feature under https://nethertech.io/features/ (webphone, call routing, queues, IVR, recording, monitoring, transfer, forwarding, extensions, DND, call waiting, CNAM, call logs, voicemail to text, predictive dialler)
 - [All numbers](https://nethertech.io/numbers/): local, toll-free (800, 833, 844, 855, 866, 877, 888), virtual, international, vanity, porting
@@ -45,6 +49,66 @@
 - [IVR scripts by industry](https://nethertech.io/blog/ivr-scripts-by-industry): copy-ready phone menu greetings for six kinds of business
 - [Cloud PBX vs EPABX](https://nethertech.io/blog/cloud-pbx-vs-epabx): cloud phone system compared with an office exchange and desk phones
 - [DLT and 10DLC explained](https://nethertech.io/blog/dlt-and-10dlc-explained): business SMS registration rules in India and the US
+
+## Help answers
+- [Do I need A2P 10DLC registration to text US numbers?](https://nethertech.io/help/a2p-10dlc)
+- [Can I see who changed what?](https://nethertech.io/help/audit-log)
+- [How do calls work in the browser?](https://nethertech.io/help/browser-phone)
+- [How do I set business hours and holidays?](https://nethertech.io/help/business-hours)
+- [Which steps can a call flow use?](https://nethertech.io/help/call-flow-steps)
+- [Does NetherTech record calls?](https://nethertech.io/help/call-recording)
+- [How do I show my business name on calls?](https://nethertech.io/help/caller-name)
+- [How do I change my plan or add users?](https://nethertech.io/help/change-plan)
+- [How do I get help from support?](https://nethertech.io/help/contact-support)
+- [Can I create my own roles?](https://nethertech.io/help/custom-roles)
+- [Where is my data stored?](https://nethertech.io/help/data-storage)
+- [Can I use a desk phone?](https://nethertech.io/help/desk-phones)
+- [Can I call emergency services with NetherTech?](https://nethertech.io/help/emergency-calls)
+- [What are extensions and departments?](https://nethertech.io/help/extensions)
+- [How do I make my first test call?](https://nethertech.io/help/first-test-call)
+- [What's on the Getting started checklist?](https://nethertech.io/help/getting-started-checklist)
+- [Can I use my own greetings and hold music?](https://nethertech.io/help/greetings-hold-music)
+- [Can I hold, mute, transfer and conference calls?](https://nethertech.io/help/hold-transfer-conference)
+- [How many numbers come with my plan?](https://nethertech.io/help/included-numbers)
+- [Can I get an Indian phone number?](https://nethertech.io/help/indian-numbers)
+- [How do I add people to my team?](https://nethertech.io/help/invite-team)
+- [How do I set up a good IVR menu?](https://nethertech.io/help/ivr-menu)
+- [How do calling minutes work?](https://nethertech.io/help/minutes)
+- [Can I pay in rupees? Who bills me?](https://nethertech.io/help/pay-in-rupees)
+- [Can I bring my existing number to NetherTech?](https://nethertech.io/help/port-numbers)
+- [How much does NetherTech cost?](https://nethertech.io/help/pricing)
+- [How long are recordings kept?](https://nethertech.io/help/recording-retention)
+- [What happens if we release several numbers?](https://nethertech.io/help/releasing-numbers)
+- [Which reports can I see?](https://nethertech.io/help/reports)
+- [What roles are there?](https://nethertech.io/help/roles)
+- [How do I sign up for NetherTech?](https://nethertech.io/help/sign-up)
+- [How does the Business SMS & MMS add-on work?](https://nethertech.io/help/sms-add-on)
+- [Why was my message blocked or held?](https://nethertech.io/help/sms-safety-check)
+- [How do message templates get approved?](https://nethertech.io/help/sms-templates)
+- [How do I test and publish a call flow?](https://nethertech.io/help/test-and-publish)
+- [How do I turn on two-factor sign-in?](https://nethertech.io/help/two-factor)
+- [Can my team in India answer a US number?](https://nethertech.io/help/us-number-from-india)
+- [What are user groups?](https://nethertech.io/help/user-groups)
+- [How long do I have to complete verification?](https://nethertech.io/help/verification-deadline)
+- [Which documents do I need for verification?](https://nethertech.io/help/verification-documents)
+- [What if my verification is rejected?](https://nethertech.io/help/verification-rejected)
+- [Where does voicemail go?](https://nethertech.io/help/voicemail)
+- [What is the wallboard?](https://nethertech.io/help/wallboard)
+- [What is the Wallet?](https://nethertech.io/help/wallet)
+- [What is a call flow?](https://nethertech.io/help/what-is-a-call-flow)
+- [What do I need to use NetherTech?](https://nethertech.io/help/what-you-need)
+- [Why do I have to verify my business?](https://nethertech.io/help/why-verify)
+- [How does yearly billing work?](https://nethertech.io/help/yearly-billing)
+
+## Planned for V2 (not available yet)
+- [AI agent for lead calls and follow-ups](https://nethertech.io/help/v2-ai-agent) (planned for V2, not available yet)
+- [AI call tools: summaries, voicemail-to-text, answering-machine detection](https://nethertech.io/help/v2-ai-call-tools) (planned for V2, not available yet)
+- [AI check for business messages](https://nethertech.io/help/v2-ai-sms-safety) (planned for V2, not available yet)
+- [Desktop, iOS and Android apps](https://nethertech.io/help/v2-apps) (planned for V2, not available yet)
+- [More carriers: Telnyx and Exotel](https://nethertech.io/help/v2-carriers) (planned for V2, not available yet)
+- [HubSpot, Pipedrive and Salesforce connections](https://nethertech.io/help/v2-crm) (planned for V2, not available yet)
+- [Google Sheets, Meta Ads and Google Ads leads](https://nethertech.io/help/v2-lead-sources) (planned for V2, not available yet)
+- [Predictive and progressive dialler](https://nethertech.io/help/v2-predictive-dialler) (planned for V2, not available yet)
 
 ## Legal
 - [Data security](https://nethertech.io/security)
