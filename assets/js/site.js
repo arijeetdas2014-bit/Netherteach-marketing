@@ -265,7 +265,7 @@
 
   /* ---------- Currency: USD (PayPal) or INR (Razorpay) ----------
      Same rule as the dashboard's checkout: INR uses the day's ECB reference rate
-     (frankfurter) plus a ₹1-per-dollar markup; USD is billed through PayPal. */
+     (frankfurter) plus a ₹3-per-dollar markup; USD is billed through PayPal. */
   const CUR = (() => {
     const fx = (() => { try { return JSON.parse(document.body.dataset.fx || '{}'); } catch (e) { return {}; } })();
     const KEY = 'nt-cur', RK = 'nt-fx';
@@ -288,7 +288,7 @@
     const show = (v, from) => { const c = convert(v, from); return c === null ? money(v, from) : money(c, cur); };
     const note = () => cur === 'USD'
       ? 'Prices in US dollars. You pay through PayPal, and a payment processing fee is added at checkout.'
-      : rate ? `Prices in rupees at today's rate (₹${(rate).toFixed(2)} per dollar, including the ₹${fx.markupInr ?? 1} markup). You pay through Razorpay, with GST and a payment processing fee added at checkout.`
+      : rate ? `Prices in rupees at today's rate (₹${(rate).toFixed(2)} per dollar, including the ₹${fx.markupInr ?? 3} markup). You pay through Razorpay, with GST and a payment processing fee added at checkout.`
         : failed ? 'Today’s exchange rate couldn’t load, so dollar plans are shown in USD. Your exact rupee price is shown at checkout through Razorpay.'
         : 'Loading today’s exchange rate…';
     const render = () => {
@@ -306,7 +306,7 @@
       if (rate || !fx.url) return;
       fetch(fx.url).then((r) => r.json()).then((b) => {
         const ref = +b.rates.INR; if (!(ref > 50 && ref < 200)) throw new Error('rate');
-        rate = Math.round((ref + (fx.markupInr ?? 1)) * 10000) / 10000;
+        rate = Math.round((ref + (fx.markupInr ?? 3)) * 10000) / 10000;
         try { localStorage.setItem(RK, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
         render();
       }).catch(() => { failed = true; render(); });

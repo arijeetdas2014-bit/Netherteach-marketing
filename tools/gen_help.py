@@ -663,7 +663,7 @@ CATS = [
                 "keywords": "inr rupees razorpay paypal usd gst invoice axis bank",
                 "body": """
 <ul>
-  <li><strong>INR:</strong> Razorpay, with GST and a payment processing fee added at checkout. The rupee price uses the day's reference rate plus ₹1 per US dollar.</li>
+  <li><strong>INR:</strong> Razorpay, with GST and a payment processing fee added at checkout. The rupee price uses the day's reference rate plus ₹3 per US dollar.</li>
   <li><strong>USD:</strong> PayPal.</li>
   <li><strong>Invoices:</strong> in <strong>Billing → Subscription → Invoices</strong>.</li>
 </ul>""",
