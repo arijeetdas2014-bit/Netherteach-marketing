@@ -20,7 +20,10 @@ function wrapMoney(html) {
       const m = tok.match(SKIP); if (m && !tok.endsWith('/>')) skipUntil = m[1];
       prevTag = tok; return tok;
     }
-    if (skipUntil || PRICE_TAG.test(prevTag)) return tok;
+    if (skipUntil) return tok;
+    // founder, 24 Dec 2026: the trade mark sign after every NetherTech in page text
+    tok = tok.replace(/(?<![A-Za-z])NetherTech(?![A-Za-z0-9™])/g, 'NetherTech™');
+    if (PRICE_TAG.test(prevTag)) return tok;
     return tok
       .replace(/(^|[^\w$&])\$(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\d,]*\d)/g, (all, pre, n, d) => `${pre}<span data-usd="${num(n, d)}" data-auto>$${n}${d || ''}</span>`)
       .replace(/₹ ?(\d{1,3}(?:,\d{2,3})+|\d+)(\.\d+)?(?![\d,]*\d)(?![ -]per[ -](US )?dollar)/g, (all, n, d) => `<span data-inr="${num(n, d)}" data-auto>${all}</span>`);
