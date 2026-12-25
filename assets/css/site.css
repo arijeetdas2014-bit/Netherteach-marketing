@@ -2707,3 +2707,10 @@ html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; 
 @media (prefers-reduced-motion: no-preference) { .xc-card:hover .xc-a { transform: translateY(-3px); } .xc-chip { transition: transform .35s; } }
 @media (max-width: 760px) { .xc-head { flex-direction: column; align-items: flex-start; } .xc-nav { display: none; } .xc-top h3 { font-size: 22px; } }
 /* ===== END Feature carousel */
+
+/* Card illustrations: representational artwork behind the UI chips */
+.xc-viz::before { content: ""; position: absolute; inset: 0; background: var(--art) right center / auto 100% no-repeat; z-index: 1; pointer-events: none; transition: transform .5s ease; }
+.xc-card:hover .xc-viz::before { transform: scale(1.04); }
+.xc-viz .xc-chip { z-index: 2; }
+.xc-viz .xc-b { right: auto; left: 20px; }
+@media (prefers-reduced-motion: reduce) { .xc-viz::before { transition: none; } }
