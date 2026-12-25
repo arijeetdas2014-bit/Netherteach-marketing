@@ -44,6 +44,7 @@
 - [For sales teams](https://nethertech.io/for/sales-teams) · [For support & BPO](https://nethertech.io/for/customer-support) · [For e-commerce](https://nethertech.io/for/ecommerce) · [For real estate](https://nethertech.io/for/real-estate) · [For education](https://nethertech.io/for/education) · [For clinics](https://nethertech.io/for/clinics)
 - [NetherTech vs Aircall](https://nethertech.io/vs/aircall): side-by-side comparison from public pages, checked 7 Dec 2026
 - [NetherTech vs Dialpad](https://nethertech.io/vs/dialpad): side-by-side comparison from public pages, checked 7 Dec 2026
+- [NetherTech vs CallHippo](https://nethertech.io/vs/callhippo): side-by-side comparison from public pages, checked 25 Dec 2026
 
 ## Solutions
 - [Solutions overview](https://nethertech.io/solutions/): cloud telephony, VoIP, hosted PBX and virtual numbers in one platform
