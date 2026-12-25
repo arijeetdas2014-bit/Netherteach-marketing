@@ -12,6 +12,7 @@
   --boss2: linear-gradient(160deg,rgba(106,3,250,.35),rgba(233,2,155,.18)); --boss2-ink: #e6e1f6; --boss2-line: rgba(201,166,255,.3);
   --cta-glow: radial-gradient(closest-side,rgba(138,61,255,.85),rgba(233,2,155,.32) 60%,transparent);
   --foot: linear-gradient(180deg,#120a2c,#05020f 60%); --foot-line: rgba(201,166,255,.35); --foot-glow: 0 -30px 80px -40px rgba(138,61,255,.9) inset;
+  --mark-line: rgba(233,220,255,.17); --mark-glow: #efe3ff; --mark-shadow: rgba(176,110,255,.9);
   --mark: linear-gradient(180deg,#5b5b66 0%,#3f3f48 38%,#27272d 68%,rgba(20,20,24,0) 100%);
   --logo-light: none; --logo-dark: block;
   --fb-bg: #0e0a1f; --fb-pal: #140e2b; --fb-surf: #1b1438; --fb-line: rgba(201,166,255,.16); --fb-dot: rgba(201,166,255,.18); --fb-ink: #ffffff; --fb-muted: #b3acc9;
@@ -36,6 +37,7 @@
   --boss2: linear-gradient(160deg,#efe7ff,#ffe8f6); --boss2-ink: #3d3a52; --boss2-line: #e3d6fb;
   --cta-glow: radial-gradient(closest-side,rgba(138,61,255,.35),rgba(233,2,155,.15) 60%,transparent);
   --foot: linear-gradient(180deg,#f3effc,#ffffff 60%); --foot-line: #e3d6fb; --foot-glow: 0 -30px 80px -50px rgba(138,61,255,.35) inset;
+  --mark-line: rgba(40,16,80,.16); --mark-glow: #8a2cf6; --mark-shadow: rgba(214,60,255,.6);
   --mark: linear-gradient(180deg,#a1a1aa 0%,#c4c4cb 40%,#e4e4e7 70%,rgba(244,244,245,0) 100%);
   --logo-light: block; --logo-dark: none;
   --fb-bg: #f4f6fa; --fb-pal: #fafbfd; --fb-surf: #ffffff; --fb-line: #e3e7ee; --fb-dot: #d9dce6; --fb-ink: #1c2433; --fb-muted: #5b6577;
@@ -2649,3 +2651,21 @@ html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; 
 .dt-avail { max-width: 860px; margin: 28px 0 0; padding: 16px 18px; border-radius: 5px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 15px; line-height: 1.6; }
 .dt-avail b { color: var(--ink); }
 /* ===== END SEO content blocks */
+
+/* ===== Footer wordmark glow and headline typing (25 Dec 2026) */
+/* Outline wordmark with a glowing light that drifts along the letters (follows the pointer when it moves). */
+.nf-mark[data-glow] { --gx: 22%; --gy: 55%; }
+.nf-mark .wordmark--line, .nf-mark .wordmark--glow { background: none; color: transparent; -webkit-text-fill-color: transparent; }
+.nf-mark .wordmark--line { -webkit-text-stroke: 1.2px var(--mark-line); }
+.nf-mark .wordmark--glow { position: absolute; inset: 0; z-index: 2; margin: 0; -webkit-text-stroke: 1.8px var(--mark-glow); filter: drop-shadow(0 0 10px var(--mark-shadow)) drop-shadow(0 0 2px var(--mark-shadow));
+  -webkit-mask-image: radial-gradient(16cqw 12cqw at var(--gx) var(--gy), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); mask-image: radial-gradient(16cqw 12cqw at var(--gx) var(--gy), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); }
+@media (max-width: 760px) { .nf-mark .wordmark--line { -webkit-text-stroke-width: .8px; } .nf-mark .wordmark--glow { -webkit-text-stroke-width: 1.2px; } }
+/* Typing headline: letters are in the page from the start (no layout shift, still read by search engines) and appear one by one. */
+.tw-c { visibility: hidden; }
+.tw-c.on { visibility: visible; }
+.tw-caret { display: inline-block; width: .06em; height: .92em; margin: 0 .02em 0 .03em; vertical-align: -.08em; border-radius: 1px; background: linear-gradient(180deg,#8a2cf6,#e9029b); animation: tw-blink 1s steps(1) infinite; }
+.tw-caret.done { animation: tw-blink 1s steps(1) 3, tw-out .4s ease 3s forwards; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+@keyframes tw-out { to { opacity: 0; width: 0; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-c { visibility: visible; } .tw-caret { display: none; } }
+/* ===== END Footer wordmark glow and headline typing */
