@@ -776,8 +776,7 @@
   }
 
   /* Homepage headline types itself out. The words are already in the page; only their visibility changes. */
-  const typed = $('[data-type]');
-  if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const typeIt = (typed) => {
     const chars = [];
     const walk = (node) => {
       [...node.childNodes].forEach((n) => {
@@ -800,5 +799,20 @@
       setTimeout(step, c.textContent === ' ' ? 30 : 38 + Math.random() * 42);
     };
     setTimeout(step, 450);
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const tio = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) { tio.unobserve(en.target); typeIt(en.target); } }), { threshold: 0.6 });
+    $$('[data-type]').forEach((el) => tio.observe(el));
   }
+
+  /* Feature carousel: arrow buttons scroll one card; they grey out at the ends. */
+  $$('[data-xc-track]').forEach((track) => {
+    const sec = track.closest('section');
+    const prev = sec.querySelector('[data-xc-prev]'), next = sec.querySelector('[data-xc-next]');
+    const step = () => { const c = track.querySelector('.xc-card'); return c ? c.getBoundingClientRect().width + 20 : 400; };
+    const sync = () => { if (!prev) return; prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+    prev && prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next && next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  });
 })();
