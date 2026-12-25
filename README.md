@@ -5,9 +5,9 @@ Standalone corporate marketing website for https://nethertech.io.
 This repository is independent from the NetherTech SaaS dashboard hosted at https://dashboard.nethertech.io. Never place dashboard application code, credentials, environment files, or deployment configuration in this repository.
 
 ## Publishing
-Hostinger serves the `main` branch: the finished pages are committed, so there is no build step on the server. After editing, run `node build.mjs`, commit both the sources and the generated files, and merge to `main`. If the site does not update on its own, deploy `main` again from Hostinger.
+nethertech.io is served from the `main` branch: the finished pages are committed, so there is no build step on the server. After editing, run `node build.mjs`, commit both the sources and the generated files, and merge to `main`.
 
-`./publish.sh` is only needed if Hostinger is ever switched to the `live` branch. It rebuilds the site and pushes every finished file (everything except `src/`, `site.json`, the build and publish scripts and this README) to `live` as a new commit. Don't edit `live` by hand; it is overwritten on every publish.
+**Do not run `./publish.sh` for nethertech.io.** It pushes the built site to the `live` branch, and `live` is auto-deployed by Hostinger to the old misspelt domain's website (checked 25 Dec 2026), not to nethertech.io. Publishing there would replace that site's files, including any redirect to nethertech.io set up in its folder. The script is kept only in case a site is ever pointed at `live` on purpose; it copies every finished file (everything except `src/`, `site.json`, the build and publish scripts and this README).
 
 ## Hosting
 Deploy this repository's `main` branch to the document root for `nethertech.io` only.
