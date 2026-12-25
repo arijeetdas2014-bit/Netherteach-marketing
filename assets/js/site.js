@@ -754,4 +754,51 @@
     const io = new IntersectionObserver((entries) => entries.forEach((en) => setPaused(en.target, !en.isIntersecting)), { rootMargin: '200px 0px' });
     heavy.forEach((el) => io.observe(el));
   }
+
+  /* Footer wordmark: a glow drifts along the letters; it follows the pointer when it moves over the footer. */
+  const mark = $('[data-glow]');
+  if (mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const foot = mark.closest('footer') || mark;
+    let visible = false, follow = 0, raf = 0, t0 = performance.now();
+    const set = (x, y) => { mark.style.setProperty('--gx', x.toFixed(1) + '%'); mark.style.setProperty('--gy', y.toFixed(1) + '%'); };
+    const tick = (now) => {
+      if (!visible) { raf = 0; return; }
+      if (now > follow) { const t = (now - t0) / 1000; set(50 + 44 * Math.sin(t / 2.6), 52 + 22 * Math.sin(t / 1.7)); }
+      raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(mark);
+    foot.addEventListener('pointermove', (e) => {
+      const r = mark.getBoundingClientRect();
+      if (!r.width) return;
+      follow = performance.now() + 1800;
+      set(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)));
+    }, { passive: true });
+  }
+
+  /* Homepage headline types itself out. The words are already in the page; only their visibility changes. */
+  const typed = $('[data-type]');
+  if (typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const chars = [];
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach((ch) => { const c = document.createElement('span'); c.className = 'tw-c'; c.textContent = ch; frag.appendChild(c); chars.push(c); });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    typed.setAttribute('aria-label', typed.textContent.trim());
+    walk(typed);
+    const caret = document.createElement('span');
+    caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    chars[0] && chars[0].before(caret);
+    let i = 0;
+    const step = () => {
+      if (i >= chars.length) { caret.classList.add('done'); return; }
+      const c = chars[i++]; c.classList.add('on'); c.after(caret);
+      setTimeout(step, c.textContent === ' ' ? 30 : 38 + Math.random() * 42);
+    };
+    setTimeout(step, 450);
+  }
 })();
