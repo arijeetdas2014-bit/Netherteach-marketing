@@ -459,21 +459,19 @@
   </div>
 </section>
 
-<section class="section section--alt" style="padding-top:40px" id="pricing">
-  <div class="container priceband">
-    <div class="reveal">
+<section class="section section--alt" id="pricing" aria-labelledby="home-price-h">
+  <div class="container">
+    <div class="section-head center reveal">
       <p class="eyebrow">Priced per person</p>
-      <div class="bill-wrap bill-wrap--left">{{@billSwitch}}</div>
-      <div class="bigprice"><span class="bigprice__n" data-plan-usd="{{@lowPrice}}">${{@lowPrice}}</span><span> /user</span></div>
-      <p class="lead" style="margin-top:24px;max-width:480px">From 3 users. Free business numbers and calling minutes included. No hardware, no setup fees. Pay yearly and save {{@pct}}%.</p>
-      <a class="text-link" href="/pricing">Work out your team's exact price</a>
-      <p class="cur-note" data-cur-note></p>
+      <h2 class="h2" id="home-price-h">Pick your squad size. <span class="serif">We'll handle the calls.</span></h2>
+      <p class="lead">From 3 users. Free business numbers and calling minutes included. No hardware, no setup fees. Pay yearly and save {{@pct}}%.</p>
     </div>
-    <div class="plan-rows reveal" data-delay="1">
-      <a class="plan-row" href="/pricing#starter"><span><b>Starter</b><small>From 3 users · 2,000 min each · 1 free number</small></span><span class="p" data-plan-usd="25">$25</span></a>
-      <a class="plan-row plan-row--hot" href="/pricing#business"><span><b>Business</b><span class="tag">Popular</span><small>From 5 users · 5,000 min each · 2 free numbers</small></span><span class="p" data-plan-usd="49">$49</span></a>
-      <a class="plan-row" href="/pricing#enterprise"><span><b>Enterprise</b><small>From 10 users · 10,000 min each · 5 free numbers</small></span><span class="p" data-plan-usd="99">$99</span></a>
+    <div class="bill-wrap">{{@billSwitch}}</div>
+    <div class="plans reveal" data-delay="1">
+      {{@pricingCards}}
     </div>
+    <p class="center" style="margin-top:28px"><a class="text-link" href="/pricing#calculator">Work out your team's exact price</a></p>
+    <p class="cur-note" style="margin:10px auto 0" data-cur-note></p>
   </div>
 </section>
 
