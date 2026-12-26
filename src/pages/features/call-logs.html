@@ -98,9 +98,18 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="cl-price">
+<section class="section" id="pricing" aria-labelledby="cl-price">
   <div class="container">
-    <p class="dt-avail reveal" id="cl-price"><b>Availability and price.</b> Call logs are included in every NetherTech plan today: Starter $25, Business $49 and Enterprise $99 per user per month, with calling minutes and 1, 2 or 5 free business numbers per company.</p>
+    <div class="section-head center reveal">
+      <p class="eyebrow">Availability and price</p>
+      <h2 class="h2" id="cl-price">Included in <span class="serif">every plan.</span></h2>
+      <p class="lead">Call logs come with every NetherTech plan at no extra cost, along with calling minutes and free business numbers.</p>
+    </div>
+    <div class="bill-wrap">{{@billSwitch}}</div>
+    <div class="plans reveal" data-delay="1">
+      {{@pricingCards}}
+    </div>
+    <p class="cur-note" style="margin:24px auto 0" data-cur-note></p>
   </div>
 </section>
 
