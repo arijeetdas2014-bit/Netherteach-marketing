@@ -267,6 +267,16 @@ const organization = {
 
 const pages = readdirSync(join(root, 'src/pages'), { recursive: true }).filter((f) => f.endsWith('.html'));
 const sitemap = [];
+// D-137: what the live chat AI agent knows: the plain text of every public page and help article, rebuilt with the
+// site, so the agent learns a change as soon as it is published. Read by the NetherTech server (cached for an hour).
+const knowledge = [];
+const pageText = (html) => html
+  .replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<(br|\/p|\/li|\/h[1-6]|\/tr|\/div|\/section|\/dt|\/dd)\b[^>]*>/gi, '\n')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&hellip;/g, '…').replace(/&rarr;/g, '→').replace(/&[a-z]+;/g, ' ')
+  .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 for (const file of pages) {
   const raw = readFileSync(join(root, 'src/pages', file), 'utf8');
   const m = raw.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
@@ -274,6 +284,10 @@ for (const file of pages) {
   const meta = JSON.parse(m[1]);
   const body = fill(raw.slice(m[0].length), { site, page: meta });
   const url = `${site.baseUrl}${meta.path}`;
+  if (!meta.noindex && meta.path !== '/404') {
+    const text = pageText(body.replace(/<aside class="kb-side"[\s\S]*?<\/aside>/, ''));
+    if (text.length > 80) knowledge.push({ url, title: (meta.ogTitle || meta.title).replace(/\s*\|\s*NetherTech( Help)?\s*$/, ''), help: meta.path.startsWith('/help/'), text: text.slice(0, 20000) });
+  }
 
   const webpage = {
     '@type': meta.pageType || 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, inLanguage: 'en',
@@ -344,3 +358,15 @@ ${sitemap.sort((a, b) => a[0].localeCompare(b[0])).map(([u, d]) => `  <url><loc>
 </urlset>
 `);
 console.log('built sitemap.xml');
+
+// D-137: the live chat AI agent's knowledge (see above), plus the plan facts straight from site.json.
+const planFacts = [
+  'NetherTech plans (prices in US dollars per user per month, billed monthly or yearly; prices are also shown in rupees on the website):',
+  ...site.plans.map((p) => `- ${p.name}: $${p.price} per user per month. ${p.users} (up to ${p.maxUsers}). ${p.minutes} minutes per user per month. ${numbersText(p)}. ${p.tagline}.`),
+  `Yearly billing saves ${site.billing?.yearlyDiscountPct ?? 0}% on ${site.billing?.appliesTo ?? 'voice plans'}.`,
+  `Sign up: ${site.signupUrl}. Sign in: ${site.loginUrl}. Book a demo: ${site.baseUrl}/book-a-demo. Pricing: ${site.baseUrl}/pricing. Help centre: https://knowledgebase.nethertech.io.`,
+  `NetherTech is built by ${site.company?.legalName || 'BeeQ Media Labs (OPC) Pvt Ltd'}, India.`,
+].join('\n');
+knowledge.unshift({ url: `${site.baseUrl}/pricing`, title: 'Plans and prices (facts)', help: false, facts: true, text: planFacts });
+writeFileSync(join(root, 'assets', 'ai-knowledge.json'), JSON.stringify({ version: site.version, updated: site.updated, pages: knowledge }));
+console.log(`built assets/ai-knowledge.json (${knowledge.length} pages)`);
