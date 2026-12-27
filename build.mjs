@@ -256,6 +256,7 @@ const organization = {
   slogan: site.tagline,
   description: 'NetherTech is a browser-based cloud phone system (cloud PBX) for businesses: virtual numbers, extensions, visual call flows and business SMS, managed from one dashboard.',
   brand: { '@type': 'Brand', name: site.name },
+  ...(Object.values(site.social || {}).length ? { sameAs: Object.values(site.social) } : {}),
   parentOrganization: { '@type': 'Organization', '@id': `${site.company.url}/#organization`, name: site.company.name, legalName: site.company.legalName, url: site.company.url, address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
   knowsAbout: ['Cloud telephony', 'Cloud PBX', 'Hosted PBX', 'Business phone systems', 'VoIP', 'Call center software', 'Contact center software', 'BPO telephony', 'IVR phone menus', 'Call routing', 'Call recording', 'Business SMS', 'Virtual phone numbers'],
   areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Philippines' }, { '@type': 'Country', name: 'Vietnam' }],

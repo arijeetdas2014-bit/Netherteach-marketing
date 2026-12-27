@@ -139,3 +139,6 @@
 - [Acceptable use policy](https://nethertech.io/acceptable-use)
 - [Cookie policy](https://nethertech.io/cookie-policy)
 - [Service delivery policy](https://nethertech.io/delivery-policy): online service, nothing shipped
+
+## Official profiles
+- [NetherTech on LinkedIn](https://www.linkedin.com/company/nethertech-by-beeq/)

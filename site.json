@@ -276,5 +276,7 @@
     "yearlyDiscountPct": 10,
     "appliesTo": "voice plans only (not SMS/MMS or other add-ons)"
   },
-  "social": {}
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/nethertech-by-beeq/"
+  }
 }
