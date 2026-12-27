@@ -342,6 +342,29 @@
       try { sessionStorage.setItem(LKEY, JSON.stringify(landing)); } catch (e) {}
     }
     const consent = () => (store.get(CKEY) || {}).choice || null;
+    // Google Analytics 4 (G-8B10K6SJ9G, inside container GTM-KKM9RVL4). Loaded only after Accept on the banner that names
+    // Google (choice v2; a v1 "yes" did not mention it, so those visitors are asked again). Ad storage stays off.
+    const GA = { box: 'GTM-KKM9RVL4', id: 'G-8B10K6SJ9G', on: false };
+    const asked = () => ((store.get(CKEY) || {}).v || 0) >= 2;
+    const google = () => {
+      if (GA.on || consent() !== 'accepted' || !asked() || navigator.webdriver === true || !/^(www\.)?nethertech\.io$/.test(location.hostname)) return;
+      GA.on = true;
+      window[`ga-disable-${GA.id}`] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.gtag('js', new Date());
+      const s = document.createElement('script');
+      s.async = true; s.src = `https://www.googletagmanager.com/gtm.js?id=${GA.box}`;
+      document.head.appendChild(s);
+    };
+    const googleOff = () => {
+      window[`ga-disable-${GA.id}`] = true;
+      if (GA.on && window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      GA.on = false;
+      const base = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga(_|$)/.test(n)).forEach((n) => ['', `; domain=.${base}`].forEach((d) => { document.cookie = `${n}=; Max-Age=0; path=/${d}`; }));
+    };
     const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
     let cid = null;
     const current = () => {
@@ -383,10 +406,10 @@
       evs.forEach((e) => addEventListener(e, on, { capture: true, passive: true }));
     };
     const decide = (choice) => {
-      store.set(CKEY, { choice, at: new Date().toISOString(), v: 1 });
+      store.set(CKEY, { choice, at: new Date().toISOString(), v: 2 });
       if (bar) bar.hidden = true;
-      if (choice === 'accepted') start();
-      else { store.del(IKEY); cid = null; listeners.forEach((f) => f()); }
+      if (choice === 'accepted') { if (!cid) start(); google(); }
+      else { store.del(IKEY); cid = null; googleOff(); listeners.forEach((f) => f()); }
     };
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-consent-choice]');
@@ -399,8 +422,8 @@
         send('cta', { plan, billing: document.documentElement.dataset.bill, label: (a.textContent || '').trim().slice(0, 80) });
       }
     });
-    if (consent() === 'accepted') start();
-    else if (!consent() && bar) setTimeout(() => { bar.hidden = false; }, 900);
+    if (consent() === 'accepted') { start(); google(); }
+    if (bar && (!consent() || (consent() === 'accepted' && !asked()))) setTimeout(() => { bar.hidden = false; }, 900);
     // Plain sign-up links (not plan buttons) carry the click id too.
     const decorate = () => $$('a[href^="' + (document.body.dataset.signupUrl || '#none') + '"]:not([data-signup-plan]):not([data-cta])').forEach((a) => {
       try { const u = new URL(a.href); if (cid) u.searchParams.set('cid', cid); else u.searchParams.delete('cid'); a.href = u.toString(); } catch (e) {}
