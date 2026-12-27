@@ -350,7 +350,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wordmark { margin: 64px 0 -0.14em; text-align: center; font: 800 15.2cqw/1 var(--display); letter-spacing: -.05em; white-space: nowrap; background: var(--mark); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; max-width: 1360px; margin: 0 auto; padding: 22px 0 28px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--dim); }
 
-.theme-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); font: 600 13.5px var(--font); cursor: pointer; box-shadow: 0 18px 40px -16px rgba(18,11,46,.6); transition: transform .2s, background .35s; }
+.theme-toggle { position: fixed; left: 20px; bottom: 20px; z-index: 80; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); font: 600 13.5px var(--font); cursor: pointer; box-shadow: 0 18px 40px -16px rgba(18,11,46,.6); transition: transform .2s, background .35s; }
 .theme-toggle:hover { transform: translateY(-2px); }
 .theme-toggle .knob { position: relative; width: 34px; height: 34px; border-radius: 5px; background: linear-gradient(135deg,#6a03fa,#e9029b); overflow: hidden; }
 .theme-toggle .knob svg { position: absolute; left: 8px; top: 8px; width: 18px; height: 18px; color: #fff; transition: transform .5s cubic-bezier(.5,-.4,.3,1.4), opacity .3s; }
@@ -2714,3 +2714,11 @@ html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; 
 .xc-viz .xc-chip { z-index: 2; }
 .xc-viz .xc-b { right: auto; left: 20px; }
 @media (prefers-reduced-motion: reduce) { .xc-viz::before { transition: none; } }
+
+/* Back-to-top button: bottom right, where the theme switch used to be */
+.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 80; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 5px; border: 1px solid var(--line); background: var(--glass-strong, var(--nav)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--ink); cursor: pointer; box-shadow: 0 18px 40px -16px rgba(18,11,46,.6); opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s, background .35s; }
+.to-top.is-on { opacity: 1; transform: none; }
+.to-top:hover { transform: translateY(-2px); background: linear-gradient(135deg,#6a03fa,#e9029b); color: #fff; border-color: transparent; }
+.to-top svg { width: 20px; height: 20px; }
+.to-top[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
