@@ -839,3 +839,18 @@
     track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   });
 })();
+
+// Back-to-top button: appears after scrolling down, smooth-scrolls to the top (plain jump for reduced motion).
+(() => {
+  const b = document.querySelector('[data-to-top]');
+  if (!b) return;
+  b.hidden = false;
+  const show = () => b.classList.toggle('is-on', window.scrollY > 600);
+  show();
+  window.addEventListener('scroll', show, { passive: true });
+  b.addEventListener('click', () => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    const t = document.querySelector('#main'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  });
+})();
