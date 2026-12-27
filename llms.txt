@@ -45,6 +45,7 @@
 - [NetherTech vs Aircall](https://nethertech.io/vs/aircall): side-by-side comparison from public pages, checked 7 Dec 2026
 - [NetherTech vs Dialpad](https://nethertech.io/vs/dialpad): side-by-side comparison from public pages, checked 7 Dec 2026
 - [NetherTech vs CallHippo](https://nethertech.io/vs/callhippo): side-by-side comparison from public pages, checked 25 Dec 2026
+- [NetherTech vs JustCall](https://nethertech.io/vs/justcall): side-by-side comparison from public pages, checked 27 Dec 2026
 
 ## Solutions
 - [Solutions overview](https://nethertech.io/solutions/): cloud telephony, VoIP, hosted PBX and virtual numbers in one platform
