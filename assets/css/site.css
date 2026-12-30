@@ -426,6 +426,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hp { position: absolute; left: -9999px; }
 .form__status { grid-column: 1 / -1; padding: 14px 16px; border-radius: 5px; font-size: 15px; }
 .form__status--ok { background: var(--ok-bg); color: var(--ok); } .form__status--err { background: rgba(229,48,77,.15); color: #e5304d; }
+.form__opt { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--muted); cursor: pointer; }
+.form__opt input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex: none; }
 .form__fine { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); margin: 0; } .form__fine a { color: var(--accent); }
 .lost { min-height: 72vh; display: grid; place-items: center; text-align: center; padding-top: 140px; }
 .lost__code { font: 800 clamp(96px, 16vw, 180px)/1 var(--display); letter-spacing: -.06em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0; }

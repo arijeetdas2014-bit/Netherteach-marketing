@@ -508,6 +508,14 @@
     render();
   }
 
+  /* ---------- D-138: email list sign-ups go to the NetherTech mail centre too (best effort, never blocks the form) ---------- */
+  const mailSignup = (kind, data) => {
+    try {
+      const origin = new URL(document.body.dataset.signupUrl || 'https://dashboard.nethertech.io/signup').origin;
+      fetch(`${origin}/api/v1/public/mail/${kind}`, { method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.pathname }) }).catch(() => {});
+    } catch { /* ignore */ }
+  };
+
   /* ---------- Contact form ---------- */
   const form = $('[data-contact-form]');
   if (form) {
@@ -522,7 +530,12 @@
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) { form.reset(); show(true, "Thanks! Your message is in. We'll get back to you within one business day."); }
+        if (res.ok && data.ok) {
+          // D-138: only people who ticked "product news" are added to NetherTech's email list.
+          const fd = new FormData(form);
+          if (fd.get('news')) mailSignup('lead', { email: fd.get('email'), name: fd.get('name'), company: fd.get('company'), phone: fd.get('phone'), topic: fd.get('topic'), form: /demo/i.test(String(fd.get('topic') || '')) ? 'demo' : 'contact', optIn: true });
+          form.reset(); show(true, "Thanks! Your message is in. We'll get back to you within one business day.");
+        }
         else show(false, data.error || 'Sorry, your message could not be sent. Please try again.');
       } catch { show(false, 'Sorry, your message could not be sent. Please check your connection and try again.'); }
       btn.disabled = false;
@@ -540,7 +553,7 @@
         const r = await fetch(sub.action, { method: 'POST', body: new FormData(sub), headers: { Accept: 'application/json' } });
         const j = await r.json().catch(() => ({}));
         msg.textContent = j.message || (r.ok ? "You're in." : 'Sorry, that did not work. Please try again.');
-        if (r.ok) sub.reset();
+        if (r.ok) { const fd = new FormData(sub); if (!fd.get('website')) mailSignup('subscribe', { email: fd.get('email') }); sub.reset(); }
       } catch { msg.textContent = 'Sorry, that did not work. Please try again.'; }
     });
   }
