@@ -719,7 +719,9 @@
 
   /* ---------- Phone intro: two phones merge into one, then the loop starts ---------- */
   const pstage = $('[data-phone-stage]');
-  if (pstage && !reduced && 'IntersectionObserver' in window) {
+  // Phones, tablets and small screens skip the two-phone intro (too heavy for iOS Safari's graphics memory).
+  const phoneLite = window.matchMedia('(hover: none), (max-width: 1000px)').matches;
+  if (pstage && !reduced && !phoneLite && 'IntersectionObserver' in window) {
     const phoneAnims = () => $$('*', pstage).filter((n) => !n.closest('.ph-ghost, .ph-burst')).flatMap((n) => n.getAnimations ? n.getAnimations().filter((a) => !/ph-merge/.test(a.animationName || '')) : []);
     pstage.classList.add('intro-wait');
     const io = new IntersectionObserver((es) => {
