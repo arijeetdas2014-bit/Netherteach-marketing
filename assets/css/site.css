@@ -2724,3 +2724,13 @@ html[data-cur="USD"] .only-inr, html[data-cur="INR"] .only-usd { display: none; 
 .to-top svg { width: 20px; height: 20px; }
 .to-top[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+/* iPhone / iPad / small screens: lighter phone animation. Safari on iOS ran out of graphics memory on this section
+   (blur filters, frosted glass and two extra 3D phones animating inside a 3D scene) and reloaded the page with
+   "A problem repeatedly occurred". Same animation, without the blurs, glass and intro ghosts. */
+@media (hover: none), (max-width: 1000px) {
+  .phone-stage, .phone-stage * { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .ph-ghost, .ph-burst { display: none !important; }
+  .phone-stage.intro-wait .ph-holder, .phone-stage.intro-wait .ph-shadow { opacity: 1; }
+  .ph-shadow { opacity: .55; }
+}
