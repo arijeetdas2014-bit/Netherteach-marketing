@@ -348,7 +348,9 @@ for (const file of pages) {
   if (meta.nav) html = html.replaceAll(`data-nav="${meta.nav}"`, `data-nav="${meta.nav}" aria-current="page"`);
   mkdirSync(dirname(join(root, meta.out)), { recursive: true });
   writeFileSync(join(root, meta.out), html);
-  if (!meta.noindex) sitemap.push([url, meta.updated || site.updated]);
+  // /help/ pages are served from knowledgebase.nethertech.io (the live server redirects them there and
+  // Google indexes them on that host), so they stay out of this sitemap: a sitemap should list final URLs only.
+  if (!meta.noindex && !meta.path.startsWith('/help/')) sitemap.push([url, meta.updated || site.updated]);
   console.log(`built ${meta.out}`);
 }
 
